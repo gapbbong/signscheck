@@ -3,6 +3,7 @@
 import { useEffect, useState, useRef } from 'react';
 import { db } from '@/lib/firebase';
 import { exportTrimmed } from '@/components/SignaturePad';
+import { drawStampOnCanvas } from '@/lib/stamp-image';
 import { subscribeToConfig, AppConfig } from "@/lib/config-service";
 import { doc, getDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
 import { useParams } from 'next/navigation';
@@ -419,6 +420,20 @@ export default function SignPage() {
         return { offsetX: x, offsetY: y };
     };
 
+    const stampInputRef = useRef<HTMLInputElement>(null);
+    // 도장 파일(PNG/JPG)을 올리면 배경·여백을 정리하고 서명칸 크기에 맞춰 넣는다
+    const handleStampFile = async (file?: File) => {
+        const canvas = canvasRef.current;
+        if (!file || !canvas) return;
+        try {
+            if (await drawStampOnCanvas(file, canvas)) setHasSigned(true);
+            else showToast('도장 이미지를 찾지 못했습니다. 다른 파일을 올려 주세요.', 'error');
+        } catch {
+            showToast('이미지를 읽지 못했습니다. PNG 또는 JPG 파일을 올려 주세요.', 'error');
+        }
+        if (stampInputRef.current) stampInputRef.current.value = '';
+    };
+
     const handleClear = () => {
         const canvas = canvasRef.current;
         if (canvas) {
@@ -713,7 +728,7 @@ export default function SignPage() {
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                             <div>
                                 <h3 style={{ fontSize: '1.15rem', fontWeight: 'bold', color: '#1e40af', margin: 0 }}>{requestData.name}님, 서명해 주세요</h3>
-                                <p style={{ fontSize: '0.85rem', color: '#64748b', margin: '0.35rem 0 0' }}>아래 칸에 꽉 차게 서명해 주세요.</p>
+                                <p style={{ fontSize: '0.85rem', color: '#64748b', margin: '0.35rem 0 0' }}>아래 칸에 꽉 차게 서명하거나, 내 도장 파일(PNG/JPG)을 올려 주세요.</p>
                             </div>
                             <button onClick={() => setShowSignModal(false)} style={{ background: 'none', border: 'none', fontSize: '1.4rem', color: '#94a3b8', cursor: 'pointer', lineHeight: 1 }} aria-label="닫기">×</button>
                         </div>
@@ -753,6 +768,14 @@ export default function SignPage() {
                                 style={{ flex: 1, padding: '0.9rem 0.4rem', backgroundColor: '#eff6ff', color: '#3b82f6', border: '1px solid #bfdbfe', borderRadius: '0.75rem', fontSize: '0.85rem', fontWeight: 'bold', cursor: 'pointer' }}
                             >
                                 ↺ 이전 서명 불러오기
+                            </button>
+                            <input ref={stampInputRef} type="file" accept="image/png,image/jpeg" style={{ display: 'none' }} onChange={e => handleStampFile(e.target.files?.[0])} />
+                            <button
+                                type="button"
+                                onClick={() => stampInputRef.current?.click()}
+                                style={{ flex: 1, padding: '0.9rem 0.4rem', backgroundColor: '#fef2f2', color: '#dc2626', border: '1px solid #fecaca', borderRadius: '0.75rem', fontSize: '0.85rem', fontWeight: 'bold', cursor: 'pointer' }}
+                            >
+                                🔖 도장 파일
                             </button>
                             <button
                                 onClick={handleClear}

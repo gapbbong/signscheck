@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from 'react';
+import { drawStampOnCanvas } from '@/lib/stamp-image';
 
 interface Props {
     onChange: (dataUrl: string | null) => void;
@@ -95,6 +96,17 @@ export default function SignaturePad({ onChange, aspect = 2.2 }: Props) {
         img.src = saved;
     };
 
+    const stampRef = useRef<HTMLInputElement>(null);
+    const loadStamp = async (file: File | undefined) => {
+        const c = canvasRef.current;
+        if (!file || !c) return;
+        try {
+            if (await drawStampOnCanvas(file, c)) { dirty.current = true; onChange(exportTrimmed(c)); }
+            else alert('도장 이미지를 찾지 못했습니다. 다른 파일을 올려 주세요.');
+        } catch { alert('이미지를 읽지 못했습니다. PNG 또는 JPG 파일을 올려 주세요.'); }
+        if (stampRef.current) stampRef.current.value = '';
+    };
+
     return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
             <div style={{ background: '#f1f5f9', border: '2px dashed #cbd5e1', borderRadius: '0.75rem', overflow: 'hidden', aspectRatio: `${ratio}` }}>
@@ -108,6 +120,8 @@ export default function SignaturePad({ onChange, aspect = 2.2 }: Props) {
                 {hasStored && (
                     <button type="button" onClick={loadStored} style={btn('#eff6ff', '#3b82f6', '#bfdbfe')}>↺ 이전 서명 불러오기</button>
                 )}
+                <input ref={stampRef} type="file" accept="image/png,image/jpeg" style={{ display: 'none' }} onChange={e => loadStamp(e.target.files?.[0])} />
+                <button type="button" onClick={() => stampRef.current?.click()} style={btn('#fef2f2', '#dc2626', '#fecaca')}>🔖 도장 파일</button>
                 <button type="button" onClick={clear} style={btn('#f1f5f9', '#475569', '#cbd5e1')}>🧹 다시 쓰기</button>
             </div>
         </div>

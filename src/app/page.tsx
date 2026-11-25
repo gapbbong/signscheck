@@ -19,6 +19,10 @@ import { subscribeToConfig, AppConfig } from "@/lib/config-service";
 import { canCreateMeeting, incrementMeetingCount } from "@/lib/subscription-service";
 import { logMeetingCreated, logBulkAddUsed, logEvent, logUserLogin } from "@/lib/analytics-service";
 
+import DocKindModal from "@/components/DocKindModal";
+import { detectDocKind, DocKind } from "@/lib/doc-kind";
+import { setPendingFile } from "@/lib/pending-file";
+import { useRouter } from "next/navigation";
 import SimulationModal from "@/components/SimulationModal";
 // [SSR Fix] Import PDFPreview dynamically to avoid DOMMatrix error during build
 import dynamic from 'next/dynamic';
@@ -33,6 +37,8 @@ const normalizePhone = (phone: string | null) => {
 export default function Home() {
   const { user, loading: authLoading, signOut } = useAuth();
   const { showToast, confirm: uiConfirm } = useNotification();
+  const router = useRouter();
+  const [kindPrompt, setKindPrompt] = useState<{ fileName: string; detected: DocKind; resolve: (k: DocKind | null) => void } | null>(null);
 
   // State
   const [attendees, setAttendees] = useState<(Attendee & { id: string; selected: boolean; status: string })[]>([]);
@@ -319,7 +325,7 @@ export default function Home() {
     setPdfFile(file);
 
     try {
-      // [New] Check usage limits
+      // 1) 사용 한도 확인
       const usageCheck = await canCreateMeeting(user.uid);
       if (!usageCheck.allowed) {
         showToast(usageCheck.reason || "회의 생성 한도를 초과했습니다.", "error");
@@ -327,52 +333,77 @@ export default function Home() {
         if (ok) {
           window.location.href = "/pricing";
         }
+        setPdfFile(null);
         setIsProcessing(false);
         return;
       }
-      setProgress(15);
+      setProgress(12);
+
+      // 2) 문서 읽기 (업로드 전에 먼저 읽어서 유형부터 판별한다)
+      setProcStage('문서 읽는 중...');
+      setScanActive(true);
+      const items = await extractStructuredTextFromPDF(file);
+      setStructuredItems(items);
+      setProgress(30);
+
+      // 3) 유형 자동 판별 → 사용자가 확인/수정
+      setProcStage('문서 유형 판별 중...');
+      const autoKind = await detectDocKind(file, items);
+      setProgress(40);
+      setScanActive(false);
+      setProcStage('문서 유형 확인 중...');
+      const chosen: DocKind | null = parseMode !== 'auto'
+        ? (parseMode === 'signature' ? 'meeting' : 'roster') // 업로드 전에 유형을 직접 골랐으면 묻지 않는다
+        : await new Promise<DocKind | null>(resolve => setKindPrompt({ fileName: file.name, detected: autoKind, resolve }));
+      setKindPrompt(null);
+      if (!chosen) {
+        setPdfFile(null);
+        setStructuredItems([]);
+        return;
+      }
+
+      // 학생·학부모 서식형은 서식 서명 화면으로 넘긴다 (거기서 서명 칸 위치 확인)
+      if (chosen === 'form' || chosen === 'form-choice') {
+        setPendingFile(file);
+        setPdfFile(null);
+        setStructuredItems([]);
+        router.push(`/forms/pdf?mode=common&from=upload&choice=${chosen === 'form-choice' ? 1 : 0}`);
+        return;
+      }
+
+      const mode: ParseMode = chosen === 'meeting' ? 'signature' : 'roster';
+      setParseMode(mode);
+      setDetectedMode(mode === 'signature' ? 'signature' : 'roster');
+      setProgress(45);
+
+      // 4) PDF 업로드 (가장 오래 걸리는 단계: 실제 전송량에 맞춰 45→75)
       setProcStage('PDF 업로드 중...');
-
-      // [New] Upload PDF to Storage — resumable so the curtain tracks real
-      // byte progress (this is the slowest step). Map upload 0→100% into the
-      // 15→65 band of the overall curtain.
-      console.log("Uploading original PDF to Storage...");
       const pdfUrl = await uploadToBlob('meetings', file, (pct) => {
-        setProgress(15 + Math.round(pct * 50));
+        setProgress(45 + Math.round(pct * 30));
       });
-      console.log("PDF Uploaded, URL:", pdfUrl);
-      setProgress(70);
+      setProgress(78);
 
-      // [New] Create Meeting with PDF URL
+      // 5) 회의 만들기
+      setProcStage('회의 만드는 중...');
       const newMeetingId = await createMeeting(user.uid, user.displayName || "담당자", file.name, pdfUrl);
       setMeetingId(newMeetingId);
-      // setMeetingData will be handled by the onSnapshot listener triggered by setMeetingId
-      console.log("New Meeting Created:", newMeetingId);
-      setProgress(80);
-      setProcStage('문서 읽는 중...');
-      setScanActive(true); // upload done — start the copier sweep
+      setProgress(84);
 
-      const items = await extractStructuredTextFromPDF(file);
-      // [Hybrid] Remember the raw text + auto-detected shape so the user can
-      // switch document-type modes later without re-uploading.
-      setStructuredItems(items);
-      setDetectedMode(detectDocumentType(items));
-      // 업로드 전에 고른 유형(명렬형/회의형)이 있으면 유지, 없으면 자동 감지
-      setProgress(90);
+      // 6) 이름 찾기
       setProcStage('참석자 이름 찾는 중...');
-
-      const names = extractNamesFromStructuredData(items, parseMode);
+      setScanActive(true);
+      const names = extractNamesFromStructuredData(items, mode);
 
       if (names.length === 0) {
         showToast("문서에서 이름을 찾을 수 없습니다.", "error");
         setIsProcessing(false);
         return;
       }
+      setProgress(88);
 
-      // [Curtain] The attendee lookup (phone matching) is a network step with no
-      // sub-progress, so creep 90→99 while it runs to avoid a "frozen at 90%" look.
+      // 7) 전화번호 대조 (네트워크 단계라 88→99로 천천히 올린다)
       setProcStage('전화번호 대조 중...');
-      let creep = 90;
+      let creep = 88;
       const creepTimer = setInterval(() => {
         creep = Math.min(creep + 1, 99);
         setProgress(creep);
@@ -383,14 +414,10 @@ export default function Home() {
       } finally {
         clearInterval(creepTimer);
       }
-      setProgress(100); // [Curtain] fully drawn — overlay fades out on isProcessing=false
+      setProgress(100);
 
-      // [New] Increment usage count
       await incrementMeetingCount(user.uid);
-
-      // [Analytics] Log meeting creation
       await logMeetingCreated(user.uid, newMeetingId, formatted.length, file.size);
-
     } catch (error: any) {
       console.error(error);
       showToast(`분석 실패: ${error.message}`, "error");
@@ -845,6 +872,7 @@ export default function Home() {
   return (
     <main style={{ height: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'hsl(var(--background))', overflow: 'hidden' }}>
       <LoginModal />
+      {kindPrompt && <DocKindModal fileName={kindPrompt.fileName} detected={kindPrompt.detected} onDone={k => kindPrompt.resolve(k)} />}
       <SimulationModal isOpen={showModal} onClose={() => setShowModal(false)} links={simulationLinks} />
 
       <header style={{ position: 'relative', padding: '0.8rem 2rem', borderBottom: '1px solid hsla(var(--glass-border) / 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', backgroundColor: 'rgba(15, 23, 42, 0.4)' }}>

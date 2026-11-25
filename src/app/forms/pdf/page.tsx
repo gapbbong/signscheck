@@ -13,6 +13,7 @@ import {
 } from '@/lib/pdf-form-detect';
 import { composePage, renderFirstPage, studentNoText } from '@/lib/pdf-form-compose';
 import { createPdfFormBatch, getPdfForm, PdfFormStudent } from '@/lib/pdf-form-service';
+import { takePendingFile } from '@/lib/pending-file';
 import { getWaiverRows, WaiverStudentRow } from '@/lib/waiver-service';
 
 const card: React.CSSProperties = { background: 'rgba(30,41,59,0.7)', border: '1px solid #334155', borderRadius: '0.9rem', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.8rem' };
@@ -75,6 +76,10 @@ function PdfFormHost() {
                 if (first) { baseCanvas.current = r.canvas; first = false; }
                 out.push({ file, layout: detectFormLayout(items, r.pageWidth, r.pageHeight), identity: extractIdentity(items), manual: '' });
             }
+            // 메인 화면에서 '참여/불참 없음'으로 확인한 경우 참여/불참 칸은 쓰지 않는다
+            if (new URLSearchParams(window.location.search).get('choice') === '0') {
+                for (const a of out) a.layout = { ...a.layout, fields: a.layout.fields.filter(f => f.kind !== 'choice') };
+            }
             setAnalyzed(out);
             setNudges({});
             if (out[0] && !out[0].layout.fields.some(f => f.kind === 'sign')) {
@@ -85,6 +90,17 @@ function PdfFormHost() {
             showToast('PDF를 읽지 못했습니다.', 'error');
         } finally { setAnalyzing(false); }
     };
+
+    // 메인 화면에서 올린 파일을 이어서 분석 (유형 확인은 거기서 끝남)
+    const pendingTaken = useRef(false);
+    useEffect(() => {
+        if (pendingTaken.current) return;
+        pendingTaken.current = true;
+        if (new URLSearchParams(window.location.search).get('from') !== 'upload') return;
+        const f = takePendingFile();
+        if (f) analyze([f]);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     const onPick = (list: FileList | null) => {
         if (!list || list.length === 0) return;
