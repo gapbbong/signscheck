@@ -803,7 +803,9 @@ export default function Home() {
 
   // Determine current step for UI guidance
   let currentStep = 1; // 1. 파일 업로드 (기본값)
-  if (pdfFile) {
+  if (pdfFile && (isProcessing || kindPrompt || !meetingId)) {
+    currentStep = 0; // 읽기·유형 확인·업로드가 끝나기 전에는 어떤 버튼도 깜빡이지 않는다
+  } else if (pdfFile) {
     if (!meetingData || meetingData.signatureOffsetY === undefined || (meetingData.signatureOffsetY === -4 && meetingData.signatureOffsetX === 0)) {
       currentStep = 2; // 2. 위치 저장
     } else {
