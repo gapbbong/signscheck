@@ -7,6 +7,7 @@ import LoginModal from "@/components/LoginModal";
 import { useAuth } from "@/lib/auth-context";
 import UploadZone from "@/components/UploadZone";
 import StatusBoard from "@/components/StatusBoard";
+import { extractSingleSigner } from '@/lib/pdf-parser';
 import { extractStructuredTextFromPDF, extractNamesFromStructuredData, detectDocumentType, ParseMode, PDFTextItem } from '@/lib/pdf-parser';
 import { fetchAttendeesFromSheet, Attendee } from '@/lib/gas-service';
 import { createSignatureRequest } from '@/lib/signature-service';
@@ -371,7 +372,7 @@ export default function Home() {
         return;
       }
 
-      const mode: ParseMode = chosen === 'meeting' ? 'signature' : 'roster';
+      const mode: ParseMode = chosen === 'roster' ? 'roster' : 'signature';
       setParseMode(mode);
       setDetectedMode(mode === 'signature' ? 'signature' : 'roster');
       setProgress(45);
@@ -392,7 +393,8 @@ export default function Home() {
       // 6) 이름 찾기
       setProcStage('참석자 이름 찾는 중...');
       setScanActive(true);
-      const names = extractNamesFromStructuredData(items, mode);
+      const single = chosen === 'single' ? extractSingleSigner(items) : null;
+      const names = chosen === 'single' ? (single ? [single] : []) : extractNamesFromStructuredData(items, mode);
 
       if (names.length === 0) {
         showToast("문서에서 이름을 찾을 수 없습니다.", "error");

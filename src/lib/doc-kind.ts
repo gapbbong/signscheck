@@ -5,14 +5,15 @@
  *  - form        : 학생/보호자 2명 서명형
  *  - form-choice : 참여/불참 체크 후 학생/보호자 서명형
  */
-import { detectDocumentType, PDFTextItem } from '@/lib/pdf-parser';
+import { detectDocumentType, extractSingleSigner, PDFTextItem } from '@/lib/pdf-parser';
 import { adaptPdfJsItems, detectFormLayout } from '@/lib/pdf-form-detect';
 
-export type DocKind = 'roster' | 'meeting' | 'form' | 'form-choice';
+export type DocKind = 'roster' | 'meeting' | 'single' | 'form' | 'form-choice';
 
 export const DOC_KIND_INFO: Record<DocKind, { label: string; hint: string }> = {
     roster: { label: '명렬형', hint: '교사 전체가 나열된 명단 (서명 열 없음)' },
     meeting: { label: '회의형', hint: '참석자 + 서명 열이 있는 회의록' },
+    single: { label: '서명 1명형', hint: '서명 칸이 하나뿐인 동의서·확인서 (이름 옆 서명)' },
     form: { label: '학생·학부모 2명형', hint: '학생과 보호자가 각각 서명하는 서식' },
     'form-choice': { label: '참석/불참 체크 + 학생·학부모 2명형', hint: '참여/불참을 표시한 뒤 학생과 보호자가 서명하는 서식' },
 };
@@ -40,5 +41,6 @@ export async function detectFormKind(file: File): Promise<'form' | 'form-choice'
 export async function detectDocKind(file: File, items: PDFTextItem[]): Promise<DocKind> {
     const form = await detectFormKind(file);
     if (form) return form;
+    if (extractSingleSigner(items)) return 'single';
     return detectDocumentType(items) === 'signature' ? 'meeting' : 'roster';
 }

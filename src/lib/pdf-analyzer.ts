@@ -238,7 +238,10 @@ export function findNamePosition(
 
     // Rows top → bottom, so the first match is the attendee row, not a later
     // body line that happens to contain the same characters in order.
-    const rowEntries = Object.entries(rows).sort((a, b) => b[1][0].transform[5] - a[1][0].transform[5]);
+    // 같은 이름이 여러 줄에 있으면(인적사항 줄 + 서명 줄) 서명 칸이 있는 줄을 먼저 본다.
+    const hasSignCell = (r: PDFTextItem[]) => r.some(i => SIGN_CELL_MARKERS.has(normalizeText(i.str)));
+    const rowEntries = Object.entries(rows).sort((a, b) =>
+        (Number(hasSignCell(b[1])) - Number(hasSignCell(a[1]))) || (b[1][0].transform[5] - a[1][0].transform[5]));
     for (const [, rowItems] of rowEntries) {
         if (foundPos) break;
         const rowStr = rowItems.map(i => i.str).join('');
@@ -253,12 +256,14 @@ export function findNamePosition(
             const rowByX = [...rowItems].sort((a, b) => a.transform[4] - b.transform[4]);
             let targetItems: PDFTextItem[] = rowByX.filter(i => normalizeText(i.str).includes(cleanTarget));
             if (targetItems.length === 0) {
-                for (let i = 0; i < rowByX.length && targetItems.length === 0; i++) {
+                // 글자 사이에 공백 항목이 끼어 있어도 이름을 찾도록 공백 항목은 건너뛴다
+                const nb = rowByX.filter(it => normalizeText(it.str).length > 0);
+                for (let i = 0; i < nb.length && targetItems.length === 0; i++) {
                     let acc = '';
-                    for (let j = i; j < rowByX.length && j < i + 4; j++) {
-                        acc += normalizeText(rowByX[j].str);
+                    for (let j = i; j < nb.length && j < i + 4; j++) {
+                        acc += normalizeText(nb[j].str);
                         if (acc.includes(cleanTarget)) {
-                            const span = rowByX.slice(i, j + 1);
+                            const span = nb.slice(i, j + 1);
                             const spanW = Math.max(...span.map(s => s.transform[4] + (s.width || 0)))
                                 - Math.min(...span.map(s => s.transform[4]));
                             if (spanW < 90) targetItems = span; // reject scattered false matches

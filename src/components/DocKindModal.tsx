@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { DocKind, DOC_KIND_INFO } from '@/lib/doc-kind';
 
-const ORDER: DocKind[] = ['roster', 'meeting', 'form', 'form-choice'];
+const ORDER: DocKind[] = ['roster', 'meeting', 'single', 'form', 'form-choice'];
 
 /** 자동 판별한 문서 유형을 보여 주고, 맞으면 그대로 진행 / 다르면 골라서 진행 */
 export default function DocKindModal({ fileName, detected, onDone }: { fileName: string; detected: DocKind; onDone: (k: DocKind | null) => void }) {

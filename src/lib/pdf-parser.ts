@@ -408,3 +408,22 @@ function extractNamesFromRawString(text: string): string[] {
     }
     return found;
 }
+
+/**
+ * 서명 칸이 문서 전체에 딱 하나뿐인 동의서형(예: "(피추천인성명)송유찬(서명)").
+ * 서명 칸과 같은 줄에서 괄호 안 설명을 뺀 왼쪽 글자가 한글 이름(2~4자)이면 그 이름을 돌려준다. 아니면 null.
+ */
+export function extractSingleSigner(items: PDFTextItem[]): string | null {
+    const norm = (s: string) => s.replace(/[^a-zA-Z0-9가-힣]/g, '');
+    const markers = items.filter(i => SIGN_CELL_MARKERS.has(norm(i.str)) || SIGN_CELL_MARKERS.has(i.str.replace(/\s+/g, '')));
+    if (markers.length !== 1) return null;
+    const m = markers[0];
+    const left = items
+        .filter(i => i.page === m.page && Math.abs(i.y - m.y) <= 4 && i.x < m.x - 1)
+        .sort((a, b) => a.x - b.x)
+        .map(i => i.str.replace(/\s+/g, ''))
+        .join('');
+    const name = /([가-힣]{2,4})$/.exec(left.replace(/\([^)]*\)?/g, '').replace(/\(+$/, ''));
+    if (!name || BLOCK_NOISE.has(name[1]) || /성명|서명|참석|귀하/.test(name[1])) return null;
+    return name[1];
+}
