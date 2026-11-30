@@ -53,9 +53,31 @@ function offsets(radius: number): [number, number][] {
     return out;
 }
 
+/** 보이는 픽셀의 30% 이상이 뚜렷한 색(채도 높음)이면 도장으로 본다. */
+function isColored(img: HTMLImageElement): boolean {
+    const k = Math.min(1, 200 / Math.max(img.width, img.height));
+    const w = Math.max(1, Math.round(img.width * k)), h = Math.max(1, Math.round(img.height * k));
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const ctx = c.getContext('2d')!;
+    ctx.drawImage(img, 0, 0, w, h);
+    const d = ctx.getImageData(0, 0, w, h).data;
+    let vis = 0, col = 0;
+    for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] < 40) continue;
+        vis++;
+        if (Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) > 60) col++;
+    }
+    return vis > 0 && col / vis >= 0.3;
+}
+
 /** 서명 PNG(dataURL)를 주어진 펜 스타일로 다시 칠한 PNG(dataURL)로 돌려준다. 회전 때문에 크기가 약간 커질 수 있다. */
 export async function stylizeSignature(src: string, style: InkStyle = randomInkStyle()): Promise<string> {
     const img = await load(src);
+
+    // 빨간 도장처럼 색이 있는 이미지는 펜 색으로 다시 칠하지 않고 원본 그대로 쓴다.
+    // (손으로 쓴 서명은 거의 무채색이라 해당 없음)
+    if (isColored(img)) return src;
+
     const pad = 12;
     const W = img.width + pad * 2, H = img.height + pad * 2;
 
