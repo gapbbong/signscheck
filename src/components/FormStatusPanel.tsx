@@ -5,7 +5,7 @@ import { useNotification } from '@/lib/NotificationContext';
 import { WaiverStudentRow } from '@/lib/waiver-service';
 import { ROLE_LABEL, WaiverRole } from '@/lib/waiver-form';
 
-const btnGhost: React.CSSProperties = { background: 'transparent', color: '#ffffff', border: '1px solid #94a3b8', borderRadius: '0.5rem', padding: '0.4rem 0.7rem', fontSize: '0.8125rem', cursor: 'pointer', whiteSpace: 'nowrap' };
+const btnGhost: React.CSSProperties = { background: 'transparent', color: '#ffffff', border: '1px solid #94a3b8', borderRadius: '0.5rem', padding: '0.5rem 0.8rem', fontSize: '0.95rem', cursor: 'pointer', whiteSpace: 'nowrap' };
 
 interface Props {
     formId: string;
@@ -32,7 +32,7 @@ export default function FormStatusPanel({ title, rows, requireOrder, showChoice,
     const link = (id: string) => `${origin}/pdf-sign/${id}`;
     const lines = (role: WaiverRole) =>
         shown.map(r => { const q = r[role]; return q ? `${r.grade}-${r.classNo}-${r.number} ${r.name}\t${link(q.id)}` : ''; }).filter(Boolean).join('\n');
-    const badge = (s?: string) => <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: s === 'signed' ? '#34d399' : '#fbbf24' }}>{s === 'signed' ? '✓ 완료' : '· 대기'}</span>;
+    const badge = (s?: string) => <span style={{ fontSize: '0.95rem', fontWeight: 700, color: s === 'signed' ? '#34d399' : '#fbbf24' }}>{s === 'signed' ? '✓ 완료' : '· 대기'}</span>;
 
     const downloadCsv = () => {
         const head = '학년,반,번호,이름,학생서명,참여여부,학생링크,보호자서명,보호자링크';
@@ -47,7 +47,7 @@ export default function FormStatusPanel({ title, rows, requireOrder, showChoice,
     return (
         <section style={{ background: 'rgba(30,41,59,0.7)', border: '1px solid #334155', borderRadius: '0.9rem', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center' }}>
-                <b>서명 현황 — 완료 {done} / {rows.length}명</b>
+                <b style={{ fontSize: '1.15rem' }}>서명 현황 — 완료 {done} / {rows.length}명</b>
                 <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
                     <button style={btnGhost} onClick={onRefresh}>↻ 새로고침</button>
                     <label style={{ ...btnGhost, display: 'flex', gap: '0.3rem', alignItems: 'center' }}>
@@ -60,7 +60,7 @@ export default function FormStatusPanel({ title, rows, requireOrder, showChoice,
                 </div>
             </div>
             <div style={{ overflowX: 'auto' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '1rem' }}>
                     <thead>
                         <tr style={{ color: '#ffffff', textAlign: 'left', borderBottom: '1px solid #334155' }}>
                             <th style={{ padding: '0.4rem' }}>학년-반-번호</th><th>이름</th>
@@ -77,7 +77,7 @@ export default function FormStatusPanel({ title, rows, requireOrder, showChoice,
                                 <td>{r.student && <button style={btnGhost} onClick={() => copy(link(r.student!.id))}>링크</button>}</td>
                                 <td>{badge(r.guardian?.status)}</td>
                                 <td>{r.guardian && <button style={btnGhost} onClick={() => copy(link(r.guardian!.id))}>링크</button>}</td>
-                                <td>{r.student && <a href={link(r.student.id)} target="_blank" rel="noopener noreferrer" style={{ color: '#dbeafe', fontSize: '0.8125rem' }}>문서 확인·PDF 저장</a>}</td>
+                                <td>{r.student && <a href={link(r.student.id)} target="_blank" rel="noopener noreferrer" style={{ color: '#dbeafe', fontSize: '0.95rem' }}>문서 확인·PDF 저장</a>}</td>
                             </tr>
                         ))}
                     </tbody>
