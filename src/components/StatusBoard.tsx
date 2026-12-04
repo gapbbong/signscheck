@@ -1,5 +1,6 @@
 "use client";
 
+import Spinner from './Spinner';
 import { useState } from "react";
 import { Attendee } from "@/lib/gas-service";
 import { AppConfig } from "@/lib/config-service";
@@ -272,7 +273,7 @@ export default function StatusBoard({ attendees, onToggle, onAdd, onBulkUpdate, 
                                 cursor: 'pointer', fontWeight: 600, opacity: (isSavingTemplate || attendees.length === 0) ? 0.5 : 1
                             }}
                         >
-                            {isSavingTemplate ? "저장 중..." : "💾 현재 명단을 새 템플릿으로 저장"}
+                            {isSavingTemplate ? <Spinner inline label="저장 중..." /> : "💾 현재 명단을 새 템플릿으로 저장"}
                         </button>
                     </div>
                 </div>

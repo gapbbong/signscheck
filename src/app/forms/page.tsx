@@ -1,5 +1,6 @@
 "use client";
 
+import Spinner from '@/components/Spinner';
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/lib/auth-context';
@@ -42,7 +43,7 @@ export default function FormsHome() {
         }
     };
 
-    if (loading) return <div style={{ padding: '2rem', color: '#ffffff' }}>불러오는 중...</div>;
+    if (loading) return <div style={{ padding: '2rem', color: '#ffffff' }}><Spinner label="불러오는 중..." /></div>;
     return (
         <div style={{ minHeight: '100vh', color: '#ffffff', background: '#0f172a' }}>
             <header style={{ padding: '0.8rem 1.5rem', borderBottom: '1px solid #334155', display: 'flex', alignItems: 'center', gap: '1rem' }}>

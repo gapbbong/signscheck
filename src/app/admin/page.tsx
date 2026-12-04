@@ -1,5 +1,6 @@
 "use client";
 
+import Spinner from '@/components/Spinner';
 import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { useRouter } from "next/navigation";
@@ -92,7 +93,7 @@ export default function AdminPage() {
                 background: 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)',
                 color: 'white'
             }}>
-                <div>로딩 중...</div>
+                <Spinner label="로딩 중..." />
             </div>
         );
     }

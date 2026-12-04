@@ -1,5 +1,6 @@
 "use client";
 
+import Spinner from './Spinner';
 import { useEffect, useState } from 'react';
 import { useAuth } from "@/lib/auth-context";
 import { useNotification } from "@/lib/NotificationContext";
@@ -132,7 +133,7 @@ export default function OverviewPanel({ onSelectMeeting, currentMeetingId }: Pro
 
             <div style={{ padding: '1rem' }}>
                 {loading ? (
-                    <div style={{ textAlign: 'center', color: '#64748b', marginTop: '1rem' }}>불러오는 중...</div>
+                    <div style={{ textAlign: 'center', color: '#64748b', marginTop: '1rem' }}><Spinner label="불러오는 중..." /></div>
                 ) : (
                     <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
                         {meetings.map((meeting, index) => (

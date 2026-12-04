@@ -1,5 +1,6 @@
 "use client";
 
+import Spinner from '@/components/Spinner';
 import { useEffect, useState, useCallback } from 'react';
 import { useParams } from 'next/navigation';
 import { doc, getDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
@@ -77,7 +78,7 @@ export default function FormSignPage() {
 
     useEffect(() => { if (id) load(); }, [id, load]);
 
-    if (loading) return <div style={{ ...page, alignItems: 'center', justifyContent: 'center' }}>불러오는 중...</div>;
+    if (loading) return <div style={{ ...page, alignItems: 'center', justifyContent: 'center' }}><Spinner label="불러오는 중..." /></div>;
     if (error || !data) return <div style={{ ...page, alignItems: 'center', justifyContent: 'center', padding: '2rem', textAlign: 'center' }}>{error ?? '요청을 찾을 수 없습니다.'}</div>;
 
     const { role, student, params } = data;
@@ -179,7 +180,7 @@ export default function FormSignPage() {
                         )}
                         <SignaturePad onChange={setSig} />
                         <button onClick={submit} disabled={!canSubmit} style={{ padding: '0.95rem', background: canSubmit ? '#1d4ed8' : '#475569', color: '#fff', border: 'none', borderRadius: '0.75rem', fontSize: '1.125rem', fontWeight: 700, cursor: canSubmit ? 'pointer' : 'not-allowed' }}>
-                            {submitting ? '제출 중...' : '서명 제출하기'}
+                            {submitting ? <Spinner inline label="제출 중..." /> : '서명 제출하기'}
                         </button>
                     </div>
                 </div>

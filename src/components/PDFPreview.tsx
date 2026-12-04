@@ -1,5 +1,6 @@
 "use client";
 
+import Spinner from './Spinner';
 import { useEffect, useRef, useState, ReactNode } from 'react';
 import { PDFDocument } from 'pdf-lib';
 import { db } from '@/lib/firebase';
@@ -497,7 +498,7 @@ export default function PDFPreview({ file, attendees, onConfirm, meetingId, init
                     style={{ width: '100%', backgroundColor: isDownloading ? '#94a3b8' : '#22c55e', color: '#fff', border: 'none', borderRadius: '6px', padding: '0.5rem', cursor: isDownloading ? 'not-allowed' : 'pointer', fontSize: '1rem', fontWeight: 'bold', boxShadow: '0 2px 4px rgba(0,0,0,0.2)' }}
                 >
                     {currentStep === 4 && <span style={{ marginRight: '4px' }}>④</span>}
-                    {isDownloading ? 'Processing...' : '💾 Save PDF'}
+                    {isDownloading ? <Spinner inline label="저장 중..." /> : '💾 Save PDF'}
                 </button>
 
                 {leftColumnFooter && (
@@ -671,7 +672,7 @@ export default function PDFPreview({ file, attendees, onConfirm, meetingId, init
                                 disabled={isSavingOffset}
                                 style={{ width: '100%', padding: '1rem', backgroundColor: isSavingOffset ? '#94a3b8' : '#10b981', color: '#fff', border: 'none', borderRadius: '0.75rem', fontSize: '1.125rem', fontWeight: 'bold', cursor: isSavingOffset ? 'not-allowed' : 'pointer', boxShadow: '0 4px 6px -1px rgba(16, 185, 129, 0.3)', transition: 'all 0.2s' }}
                             >
-                                {isSavingOffset ? '저장 중...' : '✓ 예, 정확합니다 (저장)'}
+                                {isSavingOffset ? <Spinner inline label="저장 중..." /> : '✓ 예, 정확합니다 (저장)'}
                             </button>
 
                             <button

@@ -109,3 +109,7 @@ body { font-size: 1.0625rem; }
 button, input, textarea, select { font-size: 1rem; }
 label, th, td, li, p, span, small { min-height: 0; }
 
+
+/* 로딩 스피너 */
+.ui-spinner { display: inline-block; flex: none; border-style: solid; border-color: currentColor; border-right-color: transparent; border-radius: 50%; animation: uiSpin 0.8s linear infinite; box-sizing: border-box; }
+@keyframes uiSpin { to { transform: rotate(360deg); } }

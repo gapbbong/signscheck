@@ -1,5 +1,6 @@
 "use client";
 
+import Spinner from '@/components/Spinner';
 import { useEffect, useState, useRef } from 'react';
 import { db } from '@/lib/firebase';
 import { exportTrimmed } from '@/components/SignaturePad';
@@ -488,7 +489,7 @@ export default function SignPage() {
         );
     }
 
-    if (loading) return <div style={{ padding: '2rem', color: '#fff', backgroundColor: '#0f172a', height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>데이터를 불러오고 있습니다...</div>;
+    if (loading) return <div style={{ padding: '2rem', color: '#fff', backgroundColor: '#0f172a', height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Spinner label="데이터를 불러오고 있습니다..." /></div>;
     if (!requestData) return <div style={{ padding: '2rem', color: '#fff', backgroundColor: '#0f172a', height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>요청을 찾을 수 없습니다.</div>;
 
     // Submitted full-page view removed for persistent layout v0.6.6
@@ -629,7 +630,7 @@ export default function SignPage() {
                         {!pdfDoc && !pdfLoadingError && isCanvasLoading && (
                             <div style={{ minHeight: '300px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1rem', color: '#94a3b8' }}>
                                 <div className="spinner"></div>
-                                <div>문서를 불러오고 있습니다...</div>
+                                <Spinner label="문서를 불러오고 있습니다..." />
                             </div>
                         )}
                     </div>
@@ -675,7 +676,7 @@ export default function SignPage() {
                                 <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontSize: '1rem', color: '#334155', fontFamily: 'inherit' }}>{txtContent}</pre>
                             ) : requestData.attachmentUrl.toLowerCase().includes('.txt') ? (
                                 <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1rem' }}>
-                                    <div style={{ color: '#94a3b8' }}>텍스트를 불러오고 있습니다...</div>
+                                    <div style={{ color: '#94a3b8' }}><Spinner label="텍스트를 불러오고 있습니다..." /></div>
                                     <a
                                         href={requestData.attachmentUrl}
                                         target="_blank"

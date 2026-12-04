@@ -1,5 +1,6 @@
 "use client";
 
+import Spinner from '@/components/Spinner';
 import { useState, useEffect, useRef } from 'react';
 import ActionBar from "@/components/ActionBar";
 import OverviewPanel from "@/components/OverviewPanel";
@@ -1064,7 +1065,7 @@ export default function Home() {
                   backgroundColor: 'rgba(15, 23, 42, 0.72)', backdropFilter: 'blur(4px)',
                   border: '1px solid rgba(148, 163, 184, 0.25)'
                 }}>
-                  <div style={{ color: '#e2e8f0', fontSize: '1rem', fontWeight: 600 }}>{procStage || (scanActive ? '참석자 이름 스캔 중...' : '처리 중...')}</div>
+                  <div style={{ color: '#e2e8f0', fontSize: '1rem', fontWeight: 600 }}><Spinner inline label={procStage || (scanActive ? '참석자 이름 스캔 중...' : '처리 중...')} /></div>
                   {scanActive ? (
                     <div style={{ marginTop: '0.3rem', color: '#93c5fd', fontSize: '1.75rem', fontWeight: 700, letterSpacing: '-0.02em' }}>{progress}%</div>
                   ) : (

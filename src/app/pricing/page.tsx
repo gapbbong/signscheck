@@ -28,6 +28,7 @@ export default function PricingPage() {
 
 /* [ORIGINAL CODE - Commented out for now]
 
+import Spinner from '@/components/Spinner';
 import { useState } from "react";
 import { useAuth } from "@/lib/auth-context";
 import { useRouter } from "next/navigation";
@@ -228,7 +229,7 @@ export default function PricingPage() {
                                 opacity: isLoading ? 0.7 : 1
                             }}
                         >
-                            {isLoading ? "처리 중..." : "Pro 시작하기 →"}
+                            {isLoading ? <Spinner inline label="처리 중..." /> : "Pro 시작하기 →"}
                         </button>
                     </div>
                 </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Spinner from '@/components/Spinner';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAuth } from '@/lib/auth-context';
@@ -118,7 +119,7 @@ export default function WaiverHostPage() {
 
     const previewStudent = roster.students[0] ?? { grade: 3, classNo: 4, number: 8, name: '박민혁' };
 
-    if (authLoading) return <div style={{ padding: '2rem', color: '#ffffff' }}>불러오는 중...</div>;
+    if (authLoading) return <div style={{ padding: '2rem', color: '#ffffff' }}><Spinner label="불러오는 중..." /></div>;
 
     return (
         <div style={{ minHeight: '100vh', color: '#ffffff', background: '#0f172a' }}>
@@ -192,7 +193,7 @@ export default function WaiverHostPage() {
                             </section>
 
                             <button style={{ ...btnPrimary, opacity: creating || roster.students.length === 0 ? 0.6 : 1 }} disabled={creating || roster.students.length === 0} onClick={handleCreate}>
-                                {creating ? '만드는 중...' : `🚀 ${roster.students.length}명 서명 링크 만들기`}
+                                {creating ? <Spinner inline label="만드는 중..." /> : `🚀 ${roster.students.length}명 서명 링크 만들기`}
                             </button>
                         </>
                     )}

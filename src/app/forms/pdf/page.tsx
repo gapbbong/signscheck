@@ -1,5 +1,6 @@
 "use client";
 
+import Spinner from '@/components/Spinner';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -68,6 +69,7 @@ function PdfFormHost() {
     const [editMode, setEditMode] = useState<'common' | 'each'>('common');
     const [sampleSigs, setSampleSigs] = useState<{ student?: string; guardian?: string }>({});
     const [saving, setSaving] = useState(false);
+    const [editLoading, setEditLoading] = useState(false);
     const baseLayout = formId ? editBase : (analyzed[0]?.layout ?? null);
     const layout = useMemo(() => (baseLayout ? applyNudges(baseLayout, nudges) : null), [baseLayout, nudges]);
 
@@ -244,6 +246,7 @@ function PdfFormHost() {
         setEditBase(null);
         setNudges({});
         setSel(null);
+        setEditLoading(true);
         getFormEditBase(id).then(async b => {
             if (!b) return;
             const r = await renderFirstPage(`/api/proxy-pdf?url=${encodeURIComponent(b.pdfUrl)}`, 900);
@@ -251,7 +254,7 @@ function PdfFormHost() {
             setEditMode(b.mode);
             setSampleSigs(b.sampleSigs);
             setEditBase(b.layout);
-        }).catch(e => { console.error(e); });
+        }).catch(e => { console.error(e); }).finally(() => setEditLoading(false));
     }, [refresh, showToast]);
 
     useEffect(() => {
@@ -375,14 +378,14 @@ function PdfFormHost() {
                 {formId && (
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                         <div style={{ fontSize: '1rem' }}>미리보기에 이미 받은 서명이 들어 있습니다. 끌어서 맞춘 뒤 저장하면 <b>이미 서명한 문서와 앞으로 서명할 문서 모두</b> 새 위치와 크기로 보이고, PDF 저장에도 반영됩니다. 서명 자체는 바뀌지 않습니다.{editMode === 'each' ? ' (학생별 서식은 모든 학생 문서에 같은 이동량을 적용합니다)' : ''}</div>
-                        <div><button style={{ ...btnPrimary, opacity: Object.keys(nudges).length ? 1 : 0.5 }} disabled={saving || Object.keys(nudges).length === 0} onClick={handleSaveLayout}>{saving ? '저장 중...' : '✔ 변경한 위치·크기 저장'}</button></div>
+                        <div><button style={{ ...btnPrimary, opacity: Object.keys(nudges).length ? 1 : 0.5 }} disabled={saving || Object.keys(nudges).length === 0} onClick={handleSaveLayout}>{saving ? <Spinner inline label="저장 중..." /> : '✔ 변경한 위치·크기 저장'}</button></div>
                     </div>
                 )}
             </section>
     ) : null;
 
     const title = mode === 'common' ? '한 장 PDF에 서명 받기 (가정통신문형)' : '학생별 PDF에 서명 받기 (결과보고서형)';
-    if (authLoading) return <div style={{ padding: '2rem', color: '#ffffff' }}>불러오는 중...</div>;
+    if (authLoading) return <div style={{ padding: '2rem', color: '#ffffff' }}><Spinner label="불러오는 중..." /></div>;
 
     return (
         <div style={{ minHeight: '100vh', color: '#ffffff', background: '#0f172a' }}>
@@ -405,6 +408,7 @@ function PdfFormHost() {
                             onRefresh={() => refresh(formId)}
                             onNew={() => { setFormId(null); setRows([]); setAnalyzed([]); setRosterText(''); setEditBase(null); window.history.replaceState(null, '', `?mode=${mode}`); }}
                         />
+                        {editLoading && <section style={card}><Spinner label="서명 위치 조정 화면을 불러오는 중..." /></section>}
                         {editor}
                         </>
                     ) : (
@@ -418,7 +422,7 @@ function PdfFormHost() {
                                     {' '}한글(HWP)은 <b>파일 → 다른 이름으로 저장 → PDF</b>로 저장해서 올려 주세요.
                                 </div>
                                 <input ref={fileRef} type="file" accept=".pdf,application/pdf" multiple={mode === 'each'} style={{ display: 'none' }} onChange={e => onPick(e.target.files)} />
-                                <div><button style={btnPrimary} onClick={() => fileRef.current?.click()}>{analyzing ? '분석 중...' : analyzed.length ? 'PDF 다시 선택' : 'PDF 선택'}</button>
+                                <div><button style={btnPrimary} onClick={() => fileRef.current?.click()}>{analyzing ? <Spinner inline label="분석 중..." /> : analyzed.length ? 'PDF 다시 선택' : 'PDF 선택'}</button>
                                     {analyzed.length > 0 && <span style={{ marginLeft: '0.8rem', fontSize: '1rem', color: '#ffffff' }}>{analyzed.length}개 파일</span>}</div>
                             </section>
 
@@ -475,7 +479,7 @@ function PdfFormHost() {
                             {analyzed.length > 0 && (
                                 <>
                                     <button style={{ ...btnPrimary, opacity: creating || !canCreate ? 0.6 : 1 }} disabled={creating || !canCreate} onClick={handleCreate}>
-                                        {creating ? progress || '만드는 중...' : `🚀 ${mode === 'common' ? roster.students.length : analyzed.length}명 서명 링크 만들기`}
+                                        {creating ? <Spinner inline label={progress || '만드는 중...'} /> : `🚀 ${mode === 'common' ? roster.students.length : analyzed.length}명 서명 링크 만들기`}
                                     </button>
                                 </>
                             )}
@@ -488,5 +492,5 @@ function PdfFormHost() {
 }
 
 export default function Page() {
-    return <Suspense fallback={<div style={{ padding: '2rem', color: '#ffffff' }}>불러오는 중...</div>}><PdfFormHost /></Suspense>;
+    return <Suspense fallback={<div style={{ padding: '2rem', color: '#ffffff' }}><Spinner label="불러오는 중..." /></div>}><PdfFormHost /></Suspense>;
 }

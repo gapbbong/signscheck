@@ -1,5 +1,6 @@
 "use client";
 
+import Spinner from '@/components/Spinner';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { doc, getDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
@@ -117,7 +118,7 @@ export default function PdfSignPage() {
         }).catch(console.error);
     });
 
-    if (loading) return <div style={{ ...page, alignItems: 'center', justifyContent: 'center' }}>불러오는 중...</div>;
+    if (loading) return <div style={{ ...page, alignItems: 'center', justifyContent: 'center' }}><Spinner label="불러오는 중..." /></div>;
     if (error || !data || !view) return <div style={{ ...page, alignItems: 'center', justifyContent: 'center', padding: '2rem', textAlign: 'center' }}>{error ?? '요청을 찾을 수 없습니다.'}</div>;
 
     const { role, layout } = data;
@@ -197,7 +198,7 @@ export default function PdfSignPage() {
 
                 <div style={{ background: '#fff', borderRadius: '0.5rem', boxShadow: '0 1px 4px rgba(0,0,0,0.15)', minHeight: 200, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     {renderError ? <div style={{ padding: '2rem', color: '#7f1d1d' }}>문서를 불러오지 못했습니다. 새로고침해 주세요.</div>
-                        : !baseReady ? <div style={{ padding: '2rem', color: '#0f172a' }}>문서를 불러오고 있습니다...</div> : null}
+                        : !baseReady ? <div style={{ padding: '2rem', color: '#0f172a' }}><Spinner label="문서를 불러오고 있습니다..." /></div> : null}
                     <canvas ref={viewRef} style={{ width: '100%', height: 'auto', display: baseReady ? 'block' : 'none', borderRadius: '0.5rem' }} />
                 </div>
             </main>
@@ -237,7 +238,7 @@ export default function PdfSignPage() {
                             return f && f.kind === 'sign' && f.h > 0 ? f.w / f.h : 2.2;
                         })()} />
                         <button onClick={submit} disabled={!canSubmit} style={{ padding: '0.95rem', background: canSubmit ? '#1d4ed8' : '#475569', color: '#fff', border: 'none', borderRadius: '0.75rem', fontSize: '1.125rem', fontWeight: 700, cursor: canSubmit ? 'pointer' : 'not-allowed' }}>
-                            {submitting ? '제출 중...' : typedName.trim().length < 2 ? '이름을 입력해 주세요' : hasChoice && !choice ? '참여 여부를 선택해 주세요' : '서명 제출하기'}
+                            {submitting ? <Spinner inline label="제출 중..." /> : typedName.trim().length < 2 ? '이름을 입력해 주세요' : hasChoice && !choice ? '참여 여부를 선택해 주세요' : '서명 제출하기'}
                         </button>
                     </div>
                 </div>
