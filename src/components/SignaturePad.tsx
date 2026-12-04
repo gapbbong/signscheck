@@ -160,5 +160,5 @@ export function exportTrimmed(c: HTMLCanvasElement): string {
 
 const btn = (bg: string, color: string, border: string): React.CSSProperties => ({
     flex: 1, padding: '0.8rem 0.4rem', background: bg, color, border: `1px solid ${border}`,
-    borderRadius: '0.75rem', fontSize: '0.85rem', fontWeight: 'bold', cursor: 'pointer',
+    borderRadius: '0.75rem', fontSize: '1rem', fontWeight: 'bold', cursor: 'pointer',
 });

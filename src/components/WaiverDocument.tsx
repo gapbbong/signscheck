@@ -54,7 +54,7 @@ export default function WaiverDocument({ params, student, studentSignature, guar
                 color: '#0f172a',
                 fontFamily: '"Malgun Gothic","Noto Sans KR","Apple SD Gothic Neo",sans-serif',
                 lineHeight: 1.7,
-                fontSize: '0.95rem',
+                fontSize: '1.15rem',
                 padding: 'clamp(1rem, 4vw, 2.5rem)',
                 border: '1px solid #cbd5e1',
                 borderRadius: '0.5rem',
@@ -74,7 +74,7 @@ export default function WaiverDocument({ params, student, studentSignature, guar
                 본인은 ( {params.round} )차 정기시험 결과에 대한 이의 신청을 포기하고, 이로 인해 발생할 수 있는 제반 사항에 대해 이의제기를 하지 않겠습니다.
             </p>
 
-            <div style={{ border: '1px solid #94a3b8', padding: '0.75rem 1rem', fontSize: '0.88em', margin: '0 0 1rem', background: '#f8fafc' }}>
+            <div style={{ border: '1px solid #94a3b8', padding: '0.75rem 1rem', fontSize: '0.92em', margin: '0 0 1rem', background: '#f8fafc' }}>
                 [관련 규정: {params.regulation}]
             </div>
 

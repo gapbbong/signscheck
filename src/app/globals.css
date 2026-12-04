@@ -103,3 +103,9 @@ body {
 /* 어두운 화면에서 입력창 안내 글자가 잘 보이도록 */
 input::placeholder, textarea::placeholder { color: #cbd5e1; opacity: 1; }
 
+
+/* 글자 최소 16px: 글자 크기를 따로 정하지 않은 버튼·입력창도 16px 이상 */
+body { font-size: 1.0625rem; }
+button, input, textarea, select { font-size: 1rem; }
+label, th, td, li, p, span, small { min-height: 0; }
+
