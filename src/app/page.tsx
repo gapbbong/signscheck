@@ -854,20 +854,20 @@ export default function Home() {
       <div style={{ fontSize: '1.3rem', marginBottom: '0.3rem' }}>📎</div>
       {attachmentFile ? (
         <div style={{ position: 'relative', zIndex: 2 }}>
-          <div style={{ fontSize: '0.8rem', color: '#60a5fa', fontWeight: 'bold' }}>파일 선택됨</div>
-          <div style={{ fontSize: '0.7rem', color: '#94a3b8', wordBreak: 'break-all', marginTop: '0.2rem' }}>{attachmentFile.name}</div>
+          <div style={{ fontSize: '0.8125rem', color: '#60a5fa', fontWeight: 'bold' }}>파일 선택됨</div>
+          <div style={{ fontSize: '0.8125rem', color: '#94a3b8', wordBreak: 'break-all', marginTop: '0.2rem' }}>{attachmentFile.name}</div>
           <button
             type="button"
             onClick={(e) => { e.stopPropagation(); e.preventDefault(); handleRemoveAttachment(); }}
-            style={{ marginTop: '0.6rem', padding: '0.25rem 0.7rem', fontSize: '0.7rem', color: '#fff', backgroundColor: '#ef4444', border: 'none', borderRadius: '0.3rem', fontWeight: 'bold', cursor: 'pointer' }}
+            style={{ marginTop: '0.6rem', padding: '0.25rem 0.7rem', fontSize: '0.8125rem', color: '#fff', backgroundColor: '#ef4444', border: 'none', borderRadius: '0.3rem', fontWeight: 'bold', cursor: 'pointer' }}
           >
             파일 삭제하기
           </button>
         </div>
       ) : (
         <div>
-          <div style={{ fontSize: '0.8rem', color: '#e2e8f0', marginBottom: '0.2rem' }}>상세안내 파일 첨부</div>
-          <div style={{ fontSize: '0.68rem', color: '#64748b' }}>여기로 파일을 드래그하거나<br />클릭하여 업로드하세요</div>
+          <div style={{ fontSize: '0.8125rem', color: '#e2e8f0', marginBottom: '0.2rem' }}>상세안내 파일 첨부</div>
+          <div style={{ fontSize: '0.8125rem', color: '#64748b' }}>여기로 파일을 드래그하거나<br />클릭하여 업로드하세요</div>
         </div>
       )}
     </div>
@@ -882,8 +882,8 @@ export default function Home() {
       <header style={{ position: 'relative', padding: '0.8rem 2rem', borderBottom: '1px solid hsla(var(--glass-border) / 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', backgroundColor: 'rgba(15, 23, 42, 0.4)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
           <h1 className="title" style={{ fontSize: '1.2rem', margin: 0, background: 'linear-gradient(to right, #60a5fa, #a855f7)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>SignsCheck</h1>
-          <span style={{ fontSize: '0.7rem', color: '#94a3b8', border: '1px solid #334155', padding: '0.1rem 0.4rem', borderRadius: '12px' }}>PRO</span>
-          <span style={{ fontSize: '0.65rem', color: '#64748b', marginLeft: '0.5rem' }}>v{process.env.NEXT_PUBLIC_APP_VERSION}{process.env.NEXT_PUBLIC_COMMIT ? ` (${process.env.NEXT_PUBLIC_COMMIT})` : ''}</span>
+          <span style={{ fontSize: '0.8125rem', color: '#94a3b8', border: '1px solid #334155', padding: '0.1rem 0.4rem', borderRadius: '12px' }}>PRO</span>
+          <span style={{ fontSize: '0.8125rem', color: '#64748b', marginLeft: '0.5rem' }}>v{process.env.NEXT_PUBLIC_APP_VERSION}{process.env.NEXT_PUBLIC_COMMIT ? ` (${process.env.NEXT_PUBLIC_COMMIT})` : ''}</span>
 
           {/* 문서 유형 선택: 명렬형 / 회의형 / 학생·보호자 서명.
               파일을 열기 전에는 다음 업로드에 쓸 유형을 고르고, 연 뒤에는 바로 다시 인식한다.
@@ -911,7 +911,7 @@ export default function Home() {
                     border: active ? '1px solid #3b82f6' : '1px solid #475569',
                     background: active ? 'rgba(59, 130, 246, 0.25)' : 'transparent',
                     color: active ? '#93c5fd' : '#cbd5e1',
-                    fontSize: '0.8rem',
+                    fontSize: '0.8125rem',
                     fontWeight: active ? 700 : 400,
                     whiteSpace: 'nowrap',
                     cursor: isProcessing ? 'default' : 'pointer',
@@ -926,7 +926,7 @@ export default function Home() {
             <a
               href="/forms"
               title="학생과 보호자가 각각 서명하는 서식 (성적 이의신청 포기원, 가정통신문, 결과보고서 등)"
-              style={{ padding: '0.2rem 0.55rem', borderRadius: '0.35rem', border: '1px solid #475569', color: '#cbd5e1', fontSize: '0.8rem', textDecoration: 'none', whiteSpace: 'nowrap' }}
+              style={{ padding: '0.2rem 0.55rem', borderRadius: '0.35rem', border: '1px solid #475569', color: '#cbd5e1', fontSize: '0.8125rem', textDecoration: 'none', whiteSpace: 'nowrap' }}
             >
               학생·보호자 서명
             </a>
@@ -937,14 +937,14 @@ export default function Home() {
         {pdfFile && (
           <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)', display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
             <h2 style={{ fontSize: '0.95rem', color: '#94a3b8', margin: 0 }}>미리보기 (Live Preview)</h2>
-            <button onClick={handleCloseFile} style={{ backgroundColor: '#ef4444', border: 'none', color: '#fff', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 'bold', padding: '0.35rem 0.9rem', borderRadius: '0.4rem' }}>파일 닫기</button>
+            <button onClick={handleCloseFile} style={{ backgroundColor: '#ef4444', border: 'none', color: '#fff', cursor: 'pointer', fontSize: '0.8125rem', fontWeight: 'bold', padding: '0.35rem 0.9rem', borderRadius: '0.4rem' }}>파일 닫기</button>
           </div>
         )}
-        <div style={{ fontSize: '0.8rem', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '1rem' }}>
+        <div style={{ fontSize: '0.8125rem', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '1rem' }}>
           {user && (
             <>
               <span><strong style={{ color: '#f1f5f9' }}>{user.displayName}</strong></span>
-              <button onClick={signOut} style={{ background: 'none', border: 'none', color: '#64748b', cursor: 'pointer', fontSize: '0.75rem' }}>(Sign Out)</button>
+              <button onClick={signOut} style={{ background: 'none', border: 'none', color: '#64748b', cursor: 'pointer', fontSize: '0.8125rem' }}>(Sign Out)</button>
             </>
           )}
         </div>

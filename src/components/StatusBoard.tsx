@@ -158,14 +158,14 @@ export default function StatusBoard({ attendees, onToggle, onAdd, onBulkUpdate, 
                                     a.click();
                                     URL.revokeObjectURL(url);
                                 }}
-                                style={{ fontSize: '0.8rem', color: '#60a5fa', background: 'none', border: '1px solid #60a5fa', borderRadius: '4px', padding: '2px 8px', cursor: 'pointer' }}
+                                style={{ fontSize: '0.8125rem', color: '#60a5fa', background: 'none', border: '1px solid #60a5fa', borderRadius: '4px', padding: '2px 8px', cursor: 'pointer' }}
                             >
                                 📥 양식 다운로드
                             </button>
                         </div>
                         <p style={{ fontSize: '0.9rem', color: '#94a3b8', marginBottom: '1rem', lineHeight: '1.4' }}>
                             이름과 전화번호를 복사해서 붙여넣으세요.<br />
-                            <span style={{ fontSize: '0.8rem', color: '#64748b' }}>(엑셀에서 복사 가능: A열 이름, B열 전화번호)</span>
+                            <span style={{ fontSize: '0.8125rem', color: '#64748b' }}>(엑셀에서 복사 가능: A열 이름, B열 전화번호)</span>
                         </p>
                         <textarea
                             value={bulkText}
@@ -248,7 +248,7 @@ export default function StatusBoard({ attendees, onToggle, onAdd, onBulkUpdate, 
                                                 }}
                                             >
                                                 <div style={{ fontWeight: 600 }}>{t.name}</div>
-                                                <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>{t.attendees.length}명 저장됨</div>
+                                                <div style={{ fontSize: '0.8125rem', color: '#94a3b8' }}>{t.attendees.length}명 저장됨</div>
                                             </button>
                                             <button
                                                 onClick={() => handleDeleteTemplate(t.id)}
@@ -287,14 +287,14 @@ export default function StatusBoard({ attendees, onToggle, onAdd, onBulkUpdate, 
                         <button
                             onClick={() => setShowTemplateModal(true)}
                             title="템플릿 불러오기/저장"
-                            style={{ fontSize: '0.8rem', color: '#8b5cf6', background: 'none', border: '1px solid #8b5cf6', borderRadius: '4px', padding: '2px 8px', cursor: 'pointer' }}
+                            style={{ fontSize: '0.8125rem', color: '#8b5cf6', background: 'none', border: '1px solid #8b5cf6', borderRadius: '4px', padding: '2px 8px', cursor: 'pointer' }}
                         >
                             📋 템플릿
                         </button>
                         */}
                         <button
                             onClick={() => setShowBulk(true)}
-                            style={{ fontSize: '0.8rem', color: '#60a5fa', background: 'none', border: '1px solid #60a5fa', borderRadius: '4px', padding: '2px 8px', cursor: 'pointer' }}
+                            style={{ fontSize: '0.8125rem', color: '#60a5fa', background: 'none', border: '1px solid #60a5fa', borderRadius: '4px', padding: '2px 8px', cursor: 'pointer' }}
                         >
                             일괄 등록
                         </button>
@@ -304,13 +304,13 @@ export default function StatusBoard({ attendees, onToggle, onAdd, onBulkUpdate, 
                     <div style={{ display: 'flex', gap: '0.5rem' }}>
                         <button
                             onClick={onSelectAll}
-                            style={{ flex: 1, fontSize: '0.72rem', padding: '0.35rem 0.2rem', whiteSpace: 'nowrap', background: 'rgba(59, 130, 246, 0.1)', color: '#60a5fa', border: '1px solid rgba(59, 130, 246, 0.4)', borderRadius: '4px', cursor: 'pointer' }}
+                            style={{ flex: 1, fontSize: '0.8125rem', padding: '0.35rem 0.2rem', whiteSpace: 'nowrap', background: 'rgba(59, 130, 246, 0.1)', color: '#60a5fa', border: '1px solid rgba(59, 130, 246, 0.4)', borderRadius: '4px', cursor: 'pointer' }}
                         >
                             전체 선택
                         </button>
                         <button
                             onClick={onDeselectAll}
-                            style={{ flex: 1, fontSize: '0.72rem', padding: '0.35rem 0.2rem', whiteSpace: 'nowrap', background: 'rgba(100, 116, 139, 0.1)', color: '#94a3b8', border: '1px solid rgba(148, 163, 184, 0.3)', borderRadius: '4px', cursor: 'pointer' }}
+                            style={{ flex: 1, fontSize: '0.8125rem', padding: '0.35rem 0.2rem', whiteSpace: 'nowrap', background: 'rgba(100, 116, 139, 0.1)', color: '#94a3b8', border: '1px solid rgba(148, 163, 184, 0.3)', borderRadius: '4px', cursor: 'pointer' }}
                         >
                             전체 해제
                         </button>
@@ -339,20 +339,20 @@ export default function StatusBoard({ attendees, onToggle, onAdd, onBulkUpdate, 
 
                         <div style={{ flex: 1 }}>
                             <div style={{ fontWeight: 500, color: '#f8fafc' }}>{attendee.name}</div>
-                            <div style={{ fontSize: '0.8rem', color: '#64748b' }}>
+                            <div style={{ fontSize: '0.8125rem', color: '#64748b' }}>
                                 {attendee.phone || ''}
                             </div>
                         </div>
 
                         <div>
                             {attendee.status === 'signed' && (
-                                <span style={{ color: '#10b981', fontSize: '0.8rem', backgroundColor: 'rgba(16, 185, 129, 0.1)', padding: '0.2rem 0.5rem', borderRadius: '4px' }}>서명 완료</span>
+                                <span style={{ color: '#10b981', fontSize: '0.8125rem', backgroundColor: 'rgba(16, 185, 129, 0.1)', padding: '0.2rem 0.5rem', borderRadius: '4px' }}>서명 완료</span>
                             )}
                             {attendee.status === 'sent' && (
-                                <span style={{ color: '#f59e0b', fontSize: '0.8rem', backgroundColor: 'rgba(245, 158, 11, 0.1)', padding: '0.2rem 0.5rem', borderRadius: '4px' }}>전송됨</span>
+                                <span style={{ color: '#f59e0b', fontSize: '0.8125rem', backgroundColor: 'rgba(245, 158, 11, 0.1)', padding: '0.2rem 0.5rem', borderRadius: '4px' }}>전송됨</span>
                             )}
                             {attendee.status === 'pending' && (
-                                <span style={{ color: '#64748b', fontSize: '0.8rem' }}>대기중</span>
+                                <span style={{ color: '#64748b', fontSize: '0.8125rem' }}>대기중</span>
                             )}
                         </div>
                     </div>
@@ -432,7 +432,7 @@ export default function StatusBoard({ attendees, onToggle, onAdd, onBulkUpdate, 
                         <span style={{ whiteSpace: 'nowrap' }}>🚀 {isNewMeetingDisabled ? "제한됨" : (sendCount > 0 ? `${sendCount}명에게 요청 보내기` : '요청 보내기')}</span>
                     </button>
                     {sendCount > 0 && (
-                        <div style={{ fontSize: '0.7rem', color: '#64748b', textAlign: 'center', marginTop: '0.5rem' }}>
+                        <div style={{ fontSize: '0.8125rem', color: '#64748b', textAlign: 'center', marginTop: '0.5rem' }}>
                             이미 전송된 멤버에게는 재전송됩니다.
                         </div>
                     )}

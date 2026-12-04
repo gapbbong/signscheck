@@ -99,3 +99,7 @@ body {
   90%  { opacity: 1; }
   100% { top: 100%; opacity: 0; }
 }
+
+/* 어두운 화면에서 입력창 안내 글자가 잘 보이도록 */
+input::placeholder, textarea::placeholder { color: #cbd5e1; opacity: 1; }
+

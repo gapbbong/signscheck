@@ -109,7 +109,7 @@ export default function SimulationModal({ isOpen, onClose, links }: SimulationMo
                                         padding: '0.3rem 0.8rem',
                                         borderRadius: '0.3rem',
                                         cursor: 'pointer',
-                                        fontSize: '0.8rem'
+                                        fontSize: '0.8125rem'
                                     }}
                                 >
                                     Copy

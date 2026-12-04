@@ -52,7 +52,7 @@ export default function SubscriptionBadge() {
                     <>
                         <span>🆓</span>
                         <span>Free</span>
-                        <span style={{ fontSize: '0.75rem', opacity: 0.7 }}>→ 업그레이드</span>
+                        <span style={{ fontSize: '0.8125rem', opacity: 0.7 }}>→ 업그레이드</span>
                     </>
                 )}
             </div>

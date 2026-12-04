@@ -185,7 +185,7 @@ export default function PricingPage() {
                             color: 'white',
                             padding: '0.25rem 0.75rem',
                             borderRadius: '1rem',
-                            fontSize: '0.75rem',
+                            fontSize: '0.8125rem',
                             fontWeight: 'bold'
                         }}>
                             추천

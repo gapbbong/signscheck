@@ -77,7 +77,7 @@ export default function FormStatusPanel({ title, rows, requireOrder, showChoice,
                                 <td>{r.student && <button style={btnGhost} onClick={() => copy(link(r.student!.id))}>링크</button>}</td>
                                 <td>{badge(r.guardian?.status)}</td>
                                 <td>{r.guardian && <button style={btnGhost} onClick={() => copy(link(r.guardian!.id))}>링크</button>}</td>
-                                <td>{r.student && <a href={link(r.student.id)} target="_blank" rel="noopener noreferrer" style={{ color: '#dbeafe', fontSize: '0.8125rem' }}>문서 보기</a>}</td>
+                                <td>{r.student && <a href={link(r.student.id)} target="_blank" rel="noopener noreferrer" style={{ color: '#dbeafe', fontSize: '0.8125rem' }}>문서 확인·PDF 저장</a>}</td>
                             </tr>
                         ))}
                     </tbody>

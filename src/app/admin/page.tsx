@@ -215,11 +215,11 @@ export default function AdminPage() {
                                     <span style={{ fontWeight: 600 }}>
                                         {getEventIcon(event.eventType)} {getEventLabel(event.eventType)}
                                     </span>
-                                    <span style={{ color: '#94a3b8', fontSize: '0.75rem' }}>
+                                    <span style={{ color: '#94a3b8', fontSize: '0.8125rem' }}>
                                         {event.timestamp.toDate().toLocaleString('ko-KR')}
                                     </span>
                                 </div>
-                                <div style={{ color: '#94a3b8', fontSize: '0.75rem' }}>
+                                <div style={{ color: '#94a3b8', fontSize: '0.8125rem' }}>
                                     User: {event.userId.slice(0, 8)}...
                                     {event.metadata.attendeeCount && ` | ${event.metadata.attendeeCount}명`}
                                     {event.metadata.meetingId && ` | Meeting: ${event.metadata.meetingId.slice(0, 8)}...`}

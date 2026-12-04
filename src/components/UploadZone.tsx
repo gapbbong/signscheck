@@ -60,7 +60,7 @@ export default function UploadZone({ onFileSelected, currentStep = 1 }: Props) {
                     <div>
                         <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem', color: '#10b981' }}>파일 준비 완료!</h3>
                         <p style={{ color: '#ffffff' }}>{file.name}</p>
-                        <p style={{ fontSize: '0.8rem', color: '#64748b' }}>{(file.size / 1024 / 1024).toFixed(2)} MB</p>
+                        <p style={{ fontSize: '0.8125rem', color: '#64748b' }}>{(file.size / 1024 / 1024).toFixed(2)} MB</p>
                     </div>
                 ) : (
                     <div>
@@ -156,7 +156,7 @@ const stepBadgeStyle: React.CSSProperties = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    fontSize: '0.8rem',
+    fontSize: '0.8125rem',
     fontWeight: 'bold',
     flexShrink: 0,
     marginTop: '2px'
@@ -171,6 +171,6 @@ const stepTitleStyle: React.CSSProperties = {
 
 const stepDescStyle: React.CSSProperties = {
     color: '#94a3b8',
-    fontSize: '0.8rem',
+    fontSize: '0.8125rem',
     lineHeight: '1.4'
 };

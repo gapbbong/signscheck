@@ -528,18 +528,18 @@ export default function SignPage() {
                             🚀 나도 받아야 할 서명이 있다면? (무료 시작하기)
                         </a>
                         <p style={{ color: '#047857', fontSize: '0.9rem' }}>아래 미리보기에서 서명 위치를 확인하실 수 있습니다. 확인 후 <b>이 창을 닫아주세요.</b></p>
-                        <span style={{ position: 'absolute', bottom: '5px', right: '10px', fontSize: '0.6rem', color: '#10b981', opacity: 0.5 }}>v{process.env.NEXT_PUBLIC_APP_VERSION}</span>
+                        <span style={{ position: 'absolute', bottom: '5px', right: '10px', fontSize: '0.8125rem', color: '#10b981', opacity: 0.5 }}>v{process.env.NEXT_PUBLIC_APP_VERSION}</span>
                     </div>
                 )}
                 {/* 1. Main PDF Preview */}
                 <div style={{ backgroundColor: '#fff', padding: '1.5rem', borderRadius: '1rem', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', display: 'flex', flexDirection: 'column', gap: '0.8rem', position: 'relative' }}>
                     <label style={{ fontSize: '0.9rem', fontWeight: 'bold', color: '#64748b' }}>
                         서명할 문서 확인 (Preview)
-                        <span style={{ color: '#ef4444', marginLeft: '8px', fontSize: '0.8rem' }}>
+                        <span style={{ color: '#ef4444', marginLeft: '8px', fontSize: '0.8125rem' }}>
                             {submitted ? "※ 서명 위치가 실제와 약간 차이가 있을 수 있습니다" : "※ 서명란은 페이지 맨 아래에 있습니다"}
                         </span>
                         {pdfDoc && !pdfLoadingError && (
-                            <span style={{ display: 'block', color: '#94a3b8', fontSize: '0.75rem', marginTop: '2px', fontWeight: 'normal' }}>
+                            <span style={{ display: 'block', color: '#94a3b8', fontSize: '0.8125rem', marginTop: '2px', fontWeight: 'normal' }}>
                                 손가락 두 개로 확대·축소, 더블탭으로 확대/원복
                             </span>
                         )}
@@ -585,7 +585,7 @@ export default function SignPage() {
                                     style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '0.5rem' }}
                                 />
                                 {numPages > 1 && (
-                                    <span style={{ position: 'absolute', top: '6px', right: '8px', fontSize: '0.7rem', color: '#94a3b8', backgroundColor: 'rgba(255,255,255,0.85)', padding: '1px 6px', borderRadius: '999px', pointerEvents: 'none' }}>
+                                    <span style={{ position: 'absolute', top: '6px', right: '8px', fontSize: '0.8125rem', color: '#94a3b8', backgroundColor: 'rgba(255,255,255,0.85)', padding: '1px 6px', borderRadius: '999px', pointerEvents: 'none' }}>
                                         {idx + 1} / {numPages}
                                     </span>
                                 )}
@@ -645,7 +645,7 @@ export default function SignPage() {
                                 <button
                                     type="button"
                                     onClick={resetZoom}
-                                    style={{ width: '2.2rem', height: '2.2rem', borderRadius: '999px', border: '1px solid #e2e8f0', backgroundColor: 'rgba(255,255,255,0.95)', color: '#334155', fontSize: '0.65rem', fontWeight: 'bold', boxShadow: '0 2px 6px rgba(0,0,0,0.15)', cursor: 'pointer' }}
+                                    style={{ width: '2.2rem', height: '2.2rem', borderRadius: '999px', border: '1px solid #e2e8f0', backgroundColor: 'rgba(255,255,255,0.95)', color: '#334155', fontSize: '0.8125rem', fontWeight: 'bold', boxShadow: '0 2px 6px rgba(0,0,0,0.15)', cursor: 'pointer' }}
                                 >{Math.round(zoom * 100)}%</button>
                             )}
                             <button
@@ -680,7 +680,7 @@ export default function SignPage() {
                                         href={requestData.attachmentUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        style={{ padding: '0.5rem 1rem', backgroundColor: '#3b82f6', color: '#fff', borderRadius: '0.5rem', textDecoration: 'none', fontSize: '0.8rem' }}
+                                        style={{ padding: '0.5rem 1rem', backgroundColor: '#3b82f6', color: '#fff', borderRadius: '0.5rem', textDecoration: 'none', fontSize: '0.8125rem' }}
                                     >
                                         내용이 보이지 않으면 여기를 클릭 (새창)
                                     </a>

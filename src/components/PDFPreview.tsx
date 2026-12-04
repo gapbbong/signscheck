@@ -473,12 +473,12 @@ export default function PDFPreview({ file, attendees, onConfirm, meetingId, init
         >
             {/* CONTROL COLUMN (right of the document) */}
             <div style={{ order: 2, width: '140px', flexShrink: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                <div style={{ fontSize: '12.5px', color: '#cbd5e1', background: 'rgba(30,41,59,0.6)', border: '1px solid #334155', padding: '9px 11px', borderRadius: '6px', lineHeight: 1.6 }}>
+                <div style={{ fontSize: '13px', color: '#cbd5e1', background: 'rgba(30,41,59,0.6)', border: '1px solid #334155', padding: '9px 11px', borderRadius: '6px', lineHeight: 1.6 }}>
                     ⌨️ <b>화살표 키</b>로 서명 위치를 미세조정한 뒤 <b>"위치 저장"</b>을 누르세요.<br />🖱️ 드래그로도 옮길 수 있습니다.
                 </div>
 
-                <button onClick={() => setRotation(prev => (prev + 90) % 360)} style={{ width: '100%', backgroundColor: '#1e293b', color: '#fff', border: '1px solid #334155', borderRadius: '6px', padding: '0.45rem', cursor: 'pointer', fontSize: '0.8rem', whiteSpace: 'nowrap' }}>↻ 회전</button>
-                <button onClick={() => setPositions({})} style={{ width: '100%', backgroundColor: 'rgba(59,130,246,0.85)', color: '#fff', border: 'none', borderRadius: '6px', padding: '0.45rem', cursor: 'pointer', fontSize: '0.8rem', whiteSpace: 'nowrap' }}>↺ 초기화</button>
+                <button onClick={() => setRotation(prev => (prev + 90) % 360)} style={{ width: '100%', backgroundColor: '#1e293b', color: '#fff', border: '1px solid #334155', borderRadius: '6px', padding: '0.45rem', cursor: 'pointer', fontSize: '0.8125rem', whiteSpace: 'nowrap' }}>↻ 회전</button>
+                <button onClick={() => setPositions({})} style={{ width: '100%', backgroundColor: 'rgba(59,130,246,0.85)', color: '#fff', border: 'none', borderRadius: '6px', padding: '0.45rem', cursor: 'pointer', fontSize: '0.8125rem', whiteSpace: 'nowrap' }}>↺ 초기화</button>
                 <button
                     id="btn-save-location"
                     onClick={() => setShowPositionConfirmModal(true)}
@@ -598,7 +598,7 @@ export default function PDFPreview({ file, attendees, onConfirm, meetingId, init
             </div>
 
             {showDebug && (
-                <div style={{ padding: '10px', background: '#f8fafc', borderTop: '1px solid #e2e8f0', fontSize: '10px', fontFamily: 'monospace', maxHeight: '200px', overflowY: 'auto', position: 'absolute', bottom: 0, left: 0, right: 0, zIndex: 1000, backgroundColor: 'white' }}>
+                <div style={{ padding: '10px', background: '#f8fafc', borderTop: '1px solid #e2e8f0', fontSize: '13px', fontFamily: 'monospace', maxHeight: '200px', overflowY: 'auto', position: 'absolute', bottom: 0, left: 0, right: 0, zIndex: 1000, backgroundColor: 'white' }}>
                     <strong>Name Coordinates Dump (v0.8.5):</strong><br />
                     {Object.entries(nameCoordinates).map(([key, val]) => (
                         <div key={key}>
@@ -630,7 +630,7 @@ export default function PDFPreview({ file, attendees, onConfirm, meetingId, init
                                 style={{ width: '100%', padding: '1rem', backgroundColor: '#3b82f6', color: '#fff', border: 'none', borderRadius: '0.75rem', fontSize: '1rem', fontWeight: 'bold', cursor: 'pointer', boxShadow: '0 4px 6px -1px rgba(59, 130, 246, 0.3)', transition: 'all 0.2s' }}
                             >
                                 깔끔하게 저장 (서명만)
-                                <div style={{ fontSize: '0.7rem', fontWeight: 'normal', opacity: 0.8, marginTop: '2px' }}>[Enter / Space] 키로 즉시 다운로드</div>
+                                <div style={{ fontSize: '0.8125rem', fontWeight: 'normal', opacity: 0.8, marginTop: '2px' }}>[Enter / Space] 키로 즉시 다운로드</div>
                             </button>
 
                             <button

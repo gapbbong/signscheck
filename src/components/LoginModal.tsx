@@ -53,7 +53,7 @@ export default function LoginModal() {
                     구글 계정으로 로그인
                 </button>
 
-                <p style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '1.5rem' }}>
+                <p style={{ fontSize: '0.8125rem', color: '#64748b', marginTop: '1.5rem' }}>
                     회의 주최자(교직원) 전용 · 참석자는 로그인 없이 서명 가능합니다
                 </p>
             </div>

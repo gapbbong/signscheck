@@ -139,7 +139,7 @@ export default function OverviewPanel({ onSelectMeeting, currentMeetingId }: Pro
                                         height: '18px',
                                         backgroundColor: '#64748b', // Changed to grey to distinguish
                                         color: '#fff',
-                                        fontSize: '11px',
+                                        fontSize: '13px',
                                         fontWeight: 'bold',
                                         borderRadius: '4px',
                                         display: 'flex',
@@ -155,7 +155,7 @@ export default function OverviewPanel({ onSelectMeeting, currentMeetingId }: Pro
                                 <div style={{ fontSize: '0.95rem', fontWeight: 500, color: '#e2e8f0', marginBottom: '0.3rem', paddingLeft: '10px', paddingRight: '20px' }}>
                                     {meeting.fileName}
                                 </div>
-                                <div style={{ fontSize: '0.8rem', color: '#94a3b8', display: 'flex', justifyContent: 'space-between', paddingLeft: '10px' }}>
+                                <div style={{ fontSize: '0.8125rem', color: '#94a3b8', display: 'flex', justifyContent: 'space-between', paddingLeft: '10px' }}>
                                     <span>{formatDate(meeting.createdAt)}</span>
                                     {currentMeetingId === meeting.id && <span style={{ color: '#60a5fa' }}>Running ●</span>}
                                 </div>
