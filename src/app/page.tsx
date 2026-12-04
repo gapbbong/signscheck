@@ -22,7 +22,7 @@ import { canCreateMeeting, incrementMeetingCount } from "@/lib/subscription-serv
 import { logMeetingCreated, logBulkAddUsed, logEvent, logUserLogin } from "@/lib/analytics-service";
 
 import DocKindModal from "@/components/DocKindModal";
-import { detectDocKind, DocKind } from "@/lib/doc-kind";
+import { detectDocKind, DocKind, DOC_KIND_INFO } from "@/lib/doc-kind";
 import { setPendingFile } from "@/lib/pending-file";
 import { useRouter } from "next/navigation";
 import SimulationModal from "@/components/SimulationModal";
@@ -65,6 +65,8 @@ export default function Home() {
   // chose; parseMode is the user's current selection ('auto' follows detection).
   const [structuredItems, setStructuredItems] = useState<PDFTextItem[]>([]);
   const [parseMode, setParseMode] = useState<ParseMode>('auto');
+  // 업로드 전에 직접 고른 나머지 유형(서명 1명형 / 학생·학부모 2명형 / 참석·불참+2명형)
+  const [forcedKind, setForcedKind] = useState<DocKind | null>(null);
   const [detectedMode, setDetectedMode] = useState<'signature' | 'roster' | null>(null);
 
   // [New] Latest signature offset reported by PDFPreview, so 파일 닫기 can persist
@@ -354,9 +356,12 @@ export default function Home() {
       setProgress(40);
       setScanActive(false);
       setProcStage('문서 유형 확인 중...');
-      const chosen: DocKind | null = parseMode !== 'auto'
-        ? (parseMode === 'signature' ? 'meeting' : 'roster') // 업로드 전에 유형을 직접 골랐으면 묻지 않는다
-        : await new Promise<DocKind | null>(resolve => setKindPrompt({ fileName: file.name, detected: autoKind, resolve }));
+      const chosen: DocKind | null = forcedKind
+        ? forcedKind
+        : parseMode !== 'auto'
+          ? (parseMode === 'signature' ? 'meeting' : 'roster') // 업로드 전에 유형을 직접 골랐으면 묻지 않는다
+          : await new Promise<DocKind | null>(resolve => setKindPrompt({ fileName: file.name, detected: autoKind, resolve }));
+      setForcedKind(null);
       setKindPrompt(null);
       if (!chosen) {
         setPdfFile(null);
@@ -600,6 +605,7 @@ export default function Home() {
     setStructuredItems([]);
     setDetectedMode(null);
     setParseMode('auto');
+    setForcedKind(null);
   };
 
   const handleSendRequests = async () => {
@@ -901,6 +907,7 @@ export default function Home() {
                 <button
                   key={opt.key}
                   onClick={() => {
+                    setForcedKind(null);
                     const next: ParseMode = forced ? 'auto' : opt.key;
                     if (pdfFile) handleChangeParseMode(next); else setParseMode(next);
                   }}
@@ -917,6 +924,37 @@ export default function Home() {
                     whiteSpace: 'nowrap',
                     cursor: isProcessing ? 'default' : 'pointer',
                     opacity: isProcessing ? 0.6 : 1,
+                    transition: 'all 0.15s'
+                  }}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+            {([
+              { key: 'single', label: '서명 1명형', hint: DOC_KIND_INFO.single.hint },
+              { key: 'form', label: '학생·학부모 2명형', hint: DOC_KIND_INFO.form.hint },
+              { key: 'form-choice', label: '참석/불참+2명형', hint: DOC_KIND_INFO['form-choice'].hint },
+            ] as { key: DocKind; label: string; hint: string }[]).map(opt => {
+              const active = forcedKind === opt.key;
+              const locked = isProcessing || !!pdfFile;
+              return (
+                <button
+                  key={opt.key}
+                  onClick={() => { if (active) { setForcedKind(null); } else { setForcedKind(opt.key); setParseMode('auto'); } }}
+                  disabled={locked}
+                  title={locked && pdfFile ? '파일을 닫은 뒤, 올리기 전에 선택하세요' : `${opt.hint} · 다음에 올리는 파일에 적용`}
+                  style={{
+                    padding: '0.2rem 0.55rem',
+                    borderRadius: '0.35rem',
+                    border: active ? '1px solid #3b82f6' : '1px solid #475569',
+                    background: active ? 'rgba(59, 130, 246, 0.25)' : 'transparent',
+                    color: active ? '#93c5fd' : '#cbd5e1',
+                    fontSize: '1rem',
+                    fontWeight: active ? 700 : 400,
+                    whiteSpace: 'nowrap',
+                    cursor: locked ? 'default' : 'pointer',
+                    opacity: locked ? 0.5 : 1,
                     transition: 'all 0.15s'
                   }}
                 >
