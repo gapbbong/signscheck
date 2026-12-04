@@ -12,7 +12,7 @@ import {
     adaptPdfJsItems, applyNudges, detectFormLayout, extractIdentity, FormLayout, FormField, Nudge,
 } from '@/lib/pdf-form-detect';
 import { composePage, renderFirstPage, studentNoText } from '@/lib/pdf-form-compose';
-import { createPdfFormBatch, getPdfForm, PdfFormStudent } from '@/lib/pdf-form-service';
+import { createPdfFormBatch, getPdfForm, getFormEditBase, saveFormLayout, PdfFormStudent } from '@/lib/pdf-form-service';
 import { takePendingFile } from '@/lib/pending-file';
 import { getWaiverRows, WaiverStudentRow } from '@/lib/waiver-service';
 
@@ -63,7 +63,12 @@ function PdfFormHost() {
     const fileRef = useRef<HTMLInputElement>(null);
 
     const roster = useMemo(() => parseRoster(rosterText), [rosterText]);
-    const baseLayout = analyzed[0]?.layout ?? null;
+    // 서명을 받은 뒤 고치기: 저장된 서식의 위치와 문서를 불러와 같은 편집 화면을 쓴다
+    const [editBase, setEditBase] = useState<FormLayout | null>(null);
+    const [editMode, setEditMode] = useState<'common' | 'each'>('common');
+    const [sampleSigs, setSampleSigs] = useState<{ student?: string; guardian?: string }>({});
+    const [saving, setSaving] = useState(false);
+    const baseLayout = formId ? editBase : (analyzed[0]?.layout ?? null);
     const layout = useMemo(() => (baseLayout ? applyNudges(baseLayout, nudges) : null), [baseLayout, nudges]);
 
     // 업로드한 PDF 분석 (브라우저에서만: 파일은 아직 서버로 올라가지 않음)
@@ -117,14 +122,15 @@ function PdfFormHost() {
         const s = roster.students[0] ?? analyzed[0]?.identity ?? { grade: 3, classNo: 4, number: 9, name: '홍길동' };
         composePage(previewRef.current, baseCanvas.current, layout, {
             highlight: 'all',
-            studentSig: null,
+            studentSig: sampleSigs.student ?? null,
+            guardianSig: sampleSigs.guardian ?? null,
             studentSignerName: s.name,
             guardianSignerName: `${s.name.slice(0, 1)}○○`,
             choice: '참여',
             texts: { studentNo: studentNoText(s.grade, s.classNo, s.number), name: s.name, month: '11', day: '3' },
         }).then(() => drawSelection());
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [layout, roster.students, analyzed, sel]);
+    }, [layout, roster.students, analyzed, sel, sampleSigs]);
 
     const nudge = (id: string, dx: number, dy: number) =>
         setNudges(n => {
@@ -235,6 +241,17 @@ function PdfFormHost() {
         setFormId(id);
         setFormMeta({ fileName: f.fileName, hasChoice: !!f.layout?.fields.some(x => x.kind === 'choice'), requireOrder: f.requireOrder });
         refresh(id);
+        setEditBase(null);
+        setNudges({});
+        setSel(null);
+        getFormEditBase(id).then(async b => {
+            if (!b) return;
+            const r = await renderFirstPage(`/api/proxy-pdf?url=${encodeURIComponent(b.pdfUrl)}`, 900);
+            baseCanvas.current = r.canvas;
+            setEditMode(b.mode);
+            setSampleSigs(b.sampleSigs);
+            setEditBase(b.layout);
+        }).catch(e => { console.error(e); });
     }, [refresh, showToast]);
 
     useEffect(() => {
@@ -293,6 +310,77 @@ function PdfFormHost() {
         } finally { setCreating(false); setProgress(''); }
     };
 
+    const handleSaveLayout = async () => {
+        if (!formId || !editBase) return;
+        setSaving(true);
+        try {
+            await saveFormLayout(formId, editMode, editBase, nudges);
+            if (layout) setEditBase(editMode === 'common' ? layout : editBase);
+            if (editMode === 'each') { const b = await getFormEditBase(formId); if (b) setEditBase(b.layout); }
+            setNudges({});
+            showToast('저장했습니다. 서명된 문서에 새 위치와 크기가 반영됩니다.', 'success');
+        } catch (err) {
+            console.error(err);
+            showToast('저장하지 못했습니다. 다시 시도해 주세요.', 'error');
+        } finally { setSaving(false); }
+    };
+
+    const editor = layout ? (
+            <section style={card}>
+                <b>{formId ? '서명 위치·크기 조정 (서명 받은 후에도 가능)' : '2. 서명·표시·글자 위치와 크기 맞추기'}</b>
+                <div style={{ fontSize: '1rem', color: '#ffffff', lineHeight: 1.6 }}>
+                    ① 왼쪽 미리보기에서 <b>맞추고 싶은 곳을 끌어서</b> 옮기세요. (오른쪽 목록을 눌러도 선택됩니다)<br />
+                    ② 선택하면 파란 점선이 생기고, 오른쪽에서 <b>크기 − / +</b>와 <b>세밀 이동(화살표)</b>을 쓸 수 있습니다. 키보드 화살표는 1pt, Shift와 함께 5pt씩 움직입니다.<br />
+                    <span style={{ color: '#ffffff' }}>예시 이름·표시는 실제로는 학생과 보호자가 서명할 때 들어갑니다. 서명은 이름 오른쪽 칸에 들어갑니다.</span>
+                </div>
+                <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 280px', gap: '1rem', alignItems: 'start' }}>
+                    <canvas ref={previewRef} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
+                        style={{ width: '100%', height: 'auto', background: '#fff', borderRadius: '0.4rem', touchAction: 'none' }} />
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                        {layout.fields.filter((f: FormField) => primaryId(f.id) === f.id && (f.kind !== 'text' || f.key === 'studentNo' || f.key === 'month' || f.key === 'day')).map(f => {
+                            const id = f.id;
+                            const on = sel === id;
+                            const k = nudges[id]?.k ?? 1;
+                            return (
+                                <div key={id} onClick={() => setSel(id)} style={{ border: on ? '2px solid #3b82f6' : '1px solid #334155', borderRadius: '0.6rem', padding: '0.55rem 0.7rem', background: on ? 'rgba(59,130,246,0.12)' : 'transparent', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+                                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1rem', fontWeight: 700 }}>
+                                        <span>{FIELD_NAME[id] ?? id}</span>
+                                        <span style={{ color: '#ffffff', fontWeight: 400, fontSize: '1rem' }}>크기 {Math.round(k * 100)}%</span>
+                                    </div>
+                                    {on && (
+                                        <>
+                                            <div style={{ display: 'flex', gap: '0.3rem', alignItems: 'center' }}>
+                                                <span style={{ fontSize: '1rem', color: '#ffffff', width: 34 }}>크기</span>
+                                                <button style={btnGhost} onClick={e => { e.stopPropagation(); resize(id, 1 / 1.1); }}>− 작게</button>
+                                                <button style={btnGhost} onClick={e => { e.stopPropagation(); resize(id, 1.1); }}>+ 크게</button>
+                                            </div>
+                                            <div style={{ display: 'flex', gap: '0.3rem', alignItems: 'center' }}>
+                                                <span style={{ fontSize: '1rem', color: '#ffffff', width: 34 }}>이동</span>
+                                                <button style={btnGhost} onClick={e => { e.stopPropagation(); nudge(id, -1, 0); }} aria-label="왼쪽">←</button>
+                                                <button style={btnGhost} onClick={e => { e.stopPropagation(); nudge(id, 0, -1); }} aria-label="위">↑</button>
+                                                <button style={btnGhost} onClick={e => { e.stopPropagation(); nudge(id, 0, 1); }} aria-label="아래">↓</button>
+                                                <button style={btnGhost} onClick={e => { e.stopPropagation(); nudge(id, 1, 0); }} aria-label="오른쪽">→</button>
+                                            </div>
+                                            <button style={{ ...btnGhost, alignSelf: 'flex-start' }} onClick={e => { e.stopPropagation(); resetField(id); }}>↺ 자동 위치로 되돌리기</button>
+                                        </>
+                                    )}
+                                </div>
+                            );
+                        })}
+                        {!layout.fields.some(f => f.kind === 'choice') && (
+                            <div style={{ fontSize: '1rem', color: '#ffffff' }}>이 서식에는 참여/불참 표가 없어 서명만 받습니다.</div>
+                        )}
+                    </div>
+                </div>
+                {formId && (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                        <div style={{ fontSize: '1rem' }}>미리보기에 이미 받은 서명이 들어 있습니다. 끌어서 맞춘 뒤 저장하면 <b>이미 서명한 문서와 앞으로 서명할 문서 모두</b> 새 위치와 크기로 보이고, PDF 저장에도 반영됩니다. 서명 자체는 바뀌지 않습니다.{editMode === 'each' ? ' (학생별 서식은 모든 학생 문서에 같은 이동량을 적용합니다)' : ''}</div>
+                        <div><button style={{ ...btnPrimary, opacity: Object.keys(nudges).length ? 1 : 0.5 }} disabled={saving || Object.keys(nudges).length === 0} onClick={handleSaveLayout}>{saving ? '저장 중...' : '✔ 변경한 위치·크기 저장'}</button></div>
+                    </div>
+                )}
+            </section>
+    ) : null;
+
     const title = mode === 'common' ? '한 장 PDF에 서명 받기 (가정통신문형)' : '학생별 PDF에 서명 받기 (결과보고서형)';
     if (authLoading) return <div style={{ padding: '2rem', color: '#ffffff' }}>불러오는 중...</div>;
 
@@ -311,11 +399,14 @@ function PdfFormHost() {
             ) : (
                 <main style={{ maxWidth: 1100, margin: '0 auto', padding: '1.25rem', display: 'grid', gap: '1.25rem' }}>
                     {formId && formMeta ? (
+                        <>
                         <FormStatusPanel
                             formId={formId} title={formMeta.fileName} rows={rows} requireOrder={formMeta.requireOrder} showChoice={formMeta.hasChoice}
                             onRefresh={() => refresh(formId)}
-                            onNew={() => { setFormId(null); setRows([]); setAnalyzed([]); setRosterText(''); window.history.replaceState(null, '', `?mode=${mode}`); }}
+                            onNew={() => { setFormId(null); setRows([]); setAnalyzed([]); setRosterText(''); setEditBase(null); window.history.replaceState(null, '', `?mode=${mode}`); }}
                         />
+                        {editor}
+                        </>
                     ) : (
                         <>
                             <section style={card}>
@@ -331,55 +422,7 @@ function PdfFormHost() {
                                     {analyzed.length > 0 && <span style={{ marginLeft: '0.8rem', fontSize: '1rem', color: '#ffffff' }}>{analyzed.length}개 파일</span>}</div>
                             </section>
 
-                            {layout && (
-                                <section style={card}>
-                                    <b>2. 서명·표시·글자 위치와 크기 맞추기</b>
-                                    <div style={{ fontSize: '1rem', color: '#ffffff', lineHeight: 1.6 }}>
-                                        ① 왼쪽 미리보기에서 <b>맞추고 싶은 곳을 끌어서</b> 옮기세요. (오른쪽 목록을 눌러도 선택됩니다)<br />
-                                        ② 선택하면 파란 점선이 생기고, 오른쪽에서 <b>크기 − / +</b>와 <b>세밀 이동(화살표)</b>을 쓸 수 있습니다. 키보드 화살표는 1pt, Shift와 함께 5pt씩 움직입니다.<br />
-                                        <span style={{ color: '#ffffff' }}>예시 이름·표시는 실제로는 학생과 보호자가 서명할 때 들어갑니다. 서명은 이름 오른쪽 칸에 들어갑니다.</span>
-                                    </div>
-                                    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 280px', gap: '1rem', alignItems: 'start' }}>
-                                        <canvas ref={previewRef} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}
-                                            style={{ width: '100%', height: 'auto', background: '#fff', borderRadius: '0.4rem', touchAction: 'none' }} />
-                                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                                            {layout.fields.filter((f: FormField) => primaryId(f.id) === f.id && (f.kind !== 'text' || f.key === 'studentNo' || f.key === 'month' || f.key === 'day')).map(f => {
-                                                const id = f.id;
-                                                const on = sel === id;
-                                                const k = nudges[id]?.k ?? 1;
-                                                return (
-                                                    <div key={id} onClick={() => setSel(id)} style={{ border: on ? '2px solid #3b82f6' : '1px solid #334155', borderRadius: '0.6rem', padding: '0.55rem 0.7rem', background: on ? 'rgba(59,130,246,0.12)' : 'transparent', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-                                                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1rem', fontWeight: 700 }}>
-                                                            <span>{FIELD_NAME[id] ?? id}</span>
-                                                            <span style={{ color: '#ffffff', fontWeight: 400, fontSize: '1rem' }}>크기 {Math.round(k * 100)}%</span>
-                                                        </div>
-                                                        {on && (
-                                                            <>
-                                                                <div style={{ display: 'flex', gap: '0.3rem', alignItems: 'center' }}>
-                                                                    <span style={{ fontSize: '1rem', color: '#ffffff', width: 34 }}>크기</span>
-                                                                    <button style={btnGhost} onClick={e => { e.stopPropagation(); resize(id, 1 / 1.1); }}>− 작게</button>
-                                                                    <button style={btnGhost} onClick={e => { e.stopPropagation(); resize(id, 1.1); }}>+ 크게</button>
-                                                                </div>
-                                                                <div style={{ display: 'flex', gap: '0.3rem', alignItems: 'center' }}>
-                                                                    <span style={{ fontSize: '1rem', color: '#ffffff', width: 34 }}>이동</span>
-                                                                    <button style={btnGhost} onClick={e => { e.stopPropagation(); nudge(id, -1, 0); }} aria-label="왼쪽">←</button>
-                                                                    <button style={btnGhost} onClick={e => { e.stopPropagation(); nudge(id, 0, -1); }} aria-label="위">↑</button>
-                                                                    <button style={btnGhost} onClick={e => { e.stopPropagation(); nudge(id, 0, 1); }} aria-label="아래">↓</button>
-                                                                    <button style={btnGhost} onClick={e => { e.stopPropagation(); nudge(id, 1, 0); }} aria-label="오른쪽">→</button>
-                                                                </div>
-                                                                <button style={{ ...btnGhost, alignSelf: 'flex-start' }} onClick={e => { e.stopPropagation(); resetField(id); }}>↺ 자동 위치로 되돌리기</button>
-                                                            </>
-                                                        )}
-                                                    </div>
-                                                );
-                                            })}
-                                            {!layout.fields.some(f => f.kind === 'choice') && (
-                                                <div style={{ fontSize: '1rem', color: '#ffffff' }}>이 서식에는 참여/불참 표가 없어 서명만 받습니다.</div>
-                                            )}
-                                        </div>
-                                    </div>
-                                </section>
-                            )}
+                            {editor}
 
                             {analyzed.length > 0 && mode === 'common' && (
                                 <section style={card}>
