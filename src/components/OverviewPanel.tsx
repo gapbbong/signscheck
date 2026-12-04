@@ -95,6 +95,13 @@ export default function OverviewPanel({ onSelectMeeting, currentMeetingId }: Pro
         return new Intl.DateTimeFormat('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(date);
     };
 
+    // 회의와 서식을 한 목록에 날짜순(최근 것이 맨 위)으로 보여 준다
+    const toMs = (t: any) => (!t ? 0 : t.toMillis ? t.toMillis() : typeof t === 'number' ? t : new Date(t).getTime() || 0);
+    const merged: ({ t: 'm'; m: Meeting; time: number } | { t: 'f'; f: RecentForm; time: number })[] = [
+        ...meetings.map(m => ({ t: 'm' as const, m, time: toMs(m.createdAt) })),
+        ...forms.map(f => ({ t: 'f' as const, f, time: toMs(f.createdAt) })),
+    ].sort((a, b) => b.time - a.time);
+
     return (
         <section className="glass-panel" style={{ height: 'auto', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
             <style jsx>{`
@@ -136,7 +143,26 @@ export default function OverviewPanel({ onSelectMeeting, currentMeetingId }: Pro
                     <div style={{ textAlign: 'center', color: '#64748b', marginTop: '1rem' }}><Spinner label="불러오는 중..." /></div>
                 ) : (
                     <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-                        {meetings.map((meeting, index) => (
+                        {merged.map(item => {
+                            if (item.t === 'f') {
+                                const f = item.f;
+                                return (
+                                    <li key={`form-${f.id}`} style={{ marginBottom: '0.8rem' }}>
+                                        <Link href={f.formType === 'waiver' ? `/forms/waiver?id=${f.id}` : `/forms/pdf?id=${f.id}`}
+                                            style={{ display: 'block', textDecoration: 'none', color: '#ffffff', padding: '1rem', borderRadius: '0.5rem', background: 'rgba(30,41,59,0.5)', border: '1px solid #334155' }}>
+                                            <div style={{ fontSize: '0.9rem', color: '#bfdbfe', marginBottom: '0.2rem' }}>학생·보호자 서명 서식</div>
+                                            <div style={{ fontWeight: 600 }}>{f.fileName}</div>
+                                            <div style={{ fontSize: '0.95rem' }}>{formatDate(f.createdAt)}</div>
+                                            <ProgressBar p={progress[f.id]} expectedPeople={f.studentCount} />
+                                            <button onClick={e => handleDeleteForm(e, f)} title="이 서식 삭제" aria-label="이 서식 삭제"
+                                                style={{ marginTop: '0.6rem', background: 'transparent', border: '1px solid #fca5a5', color: '#fee2e2', borderRadius: '0.5rem', padding: '0.25rem 0.55rem', cursor: 'pointer', fontSize: '1.1rem' }}>🗑️ 삭제</button>
+                                        </Link>
+                                    </li>
+                                );
+                            }
+                            const meeting = item.m;
+                            const index = meetings.indexOf(meeting);
+                            return (
                             <li
                                 key={meeting.id}
                                 className="meeting-item"
@@ -206,27 +232,12 @@ export default function OverviewPanel({ onSelectMeeting, currentMeetingId }: Pro
                                     🗑️
                                 </button>
                             </li>
-                        ))}
+                            );
+                        })}
                     </ul>
                 )}
 
-                {forms.length > 0 && (
-                    <div style={{ marginTop: '1.2rem' }}>
-                        <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#ffffff', marginBottom: '0.6rem' }}>학생·보호자 서명 서식</div>
-                        {forms.map(f => (
-                            <Link key={f.id} href={f.formType === 'waiver' ? `/forms/waiver?id=${f.id}` : `/forms/pdf?id=${f.id}`}
-                                style={{ display: 'block', textDecoration: 'none', color: '#ffffff', padding: '0.9rem', marginBottom: '0.8rem', borderRadius: '0.5rem', background: 'rgba(30,41,59,0.5)', border: '1px solid #334155' }}>
-                                <div style={{ fontWeight: 600 }}>{f.fileName}</div>
-                                <div style={{ fontSize: '0.95rem' }}>{formatDate(f.createdAt)}</div>
-                                <ProgressBar p={progress[f.id]} expectedPeople={f.studentCount} />
-                                <button onClick={e => handleDeleteForm(e, f)} title="이 서식 삭제" aria-label="이 서식 삭제"
-                                    style={{ marginTop: '0.6rem', background: 'transparent', border: '1px solid #fca5a5', color: '#fee2e2', borderRadius: '0.5rem', padding: '0.25rem 0.55rem', cursor: 'pointer', fontSize: '1.1rem' }}>🗑️ 삭제</button>
-                            </Link>
-                        ))}
-                    </div>
-                )}
-
-                {!loading && meetings.length === 0 && (
+                {!loading && meetings.length === 0 && forms.length === 0 && (
                     <div style={{ textAlign: 'center', color: '#64748b', marginTop: '2rem', fontSize: '1rem' }}>
                         기록된 회의가 없습니다.
                     </div>

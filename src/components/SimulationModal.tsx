@@ -7,9 +7,11 @@ interface SimulationModalProps {
     isOpen: boolean;
     onClose: () => void;
     links: string[];
+    /** 복사할 때 맨 앞에 붙는 문서 파일명 */
+    fileName?: string;
 }
 
-export default function SimulationModal({ isOpen, onClose, links }: SimulationModalProps) {
+export default function SimulationModal({ isOpen, onClose, links, fileName }: SimulationModalProps) {
     const { showToast } = useNotification();
     // Add effect to handle ESC key
     useEffect(() => {
@@ -99,7 +101,8 @@ export default function SimulationModal({ isOpen, onClose, links }: SimulationMo
                                 <button
                                     onClick={() => {
                                         const url = link.split(': ')[1] || link.split(':')[1];
-                                        navigator.clipboard.writeText(url);
+                                        const who = link.split(': ')[0];
+                                        navigator.clipboard.writeText(`${fileName ? `[${fileName}]\n` : ''}${who}님 서명 링크:\n${url}`);
                                         showToast("복사되었습니다!", "success");
                                     }}
                                     style={{
@@ -136,13 +139,14 @@ export default function SimulationModal({ isOpen, onClose, links }: SimulationMo
                                 return nameA.localeCompare(nameB, 'ko');
                             });
 
-                            const allText = sortedLinks.map(l => {
+                            const allBody = sortedLinks.map(l => {
                                 const parts = l.split(': ');
                                 const name = parts[0];
                                 const url = parts[1] || "";
                                 // [Update] Conventional format for best compatibility: Title followed by URL
                                 return `${name}님 서명 링크:\n${url} `;
                             }).join('\n\n') + '\n';
+                            const allText = (fileName ? `[${fileName}]\n\n` : '') + allBody;
 
                             navigator.clipboard.writeText(allText);
                             showToast("메신저 전송 최적화 복사가 완료되었습니다! 📋", "success");

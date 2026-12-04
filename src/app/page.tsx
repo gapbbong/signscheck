@@ -905,7 +905,7 @@ export default function Home() {
     <main style={{ height: '100vh', display: 'flex', flexDirection: 'column', backgroundColor: 'hsl(var(--background))', overflow: 'hidden' }}>
       <LoginModal />
       {kindPrompt && <DocKindModal fileName={kindPrompt.fileName} detected={kindPrompt.detected} onDone={k => kindPrompt.resolve(k)} />}
-      <SimulationModal isOpen={showModal} onClose={() => setShowModal(false)} links={simulationLinks} />
+      <SimulationModal isOpen={showModal} onClose={() => setShowModal(false)} links={simulationLinks} fileName={pdfFile?.name} />
 
       <header style={{ position: 'relative', padding: '0.8rem 2rem', borderBottom: '1px solid hsla(var(--glass-border) / 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', backgroundColor: 'rgba(15, 23, 42, 0.4)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>

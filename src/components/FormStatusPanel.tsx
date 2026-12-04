@@ -31,14 +31,14 @@ export default function FormStatusPanel({ title, rows, requireOrder, showChoice,
     const done = rows.filter(r => r.student?.status === 'signed' && r.guardian?.status === 'signed').length;
     const link = (id: string) => `${origin}/pdf-sign/${id}`;
     const lines = (role: WaiverRole) =>
-        shown.map(r => { const q = r[role]; return q ? `${r.grade}-${r.classNo}-${r.number} ${r.name}\t${link(q.id)}` : ''; }).filter(Boolean).join('\n');
+        `${title}\n` + shown.map(r => { const q = r[role]; return q ? `${r.grade}-${r.classNo}-${r.number} ${r.name}\t${link(q.id)}` : ''; }).filter(Boolean).join('\n');
     // 학생 1명에게 보낼 안내문: 학생 링크 + 부모님(보호자) 링크를 한 묶음으로
     const pairText = (r: WaiverStudentRow) => [
-        `[${r.name} 학생 서명 요청]`,
+        `[${title}] ${r.name} 학생 서명 요청`,
         r.student ? `■ 학생 서명: ${link(r.student.id)}` : '',
         r.guardian ? `■ 부모님(보호자) 서명: ${link(r.guardian.id)}` : '',
     ].filter(Boolean).join('\n');
-    const allPairs = () => shown.map(pairText).join('\n\n');
+    const allPairs = () => `${title}\n\n` + shown.map(pairText).join('\n\n');
     const badge = (s?: string) => <span style={{ fontSize: '1rem', fontWeight: 700, color: s === 'signed' ? '#34d399' : '#fbbf24' }}>{s === 'signed' ? '✓ 완료' : '· 대기'}</span>;
 
     const downloadCsv = () => {
@@ -83,9 +83,9 @@ export default function FormStatusPanel({ title, rows, requireOrder, showChoice,
                                 <td><button style={{ ...btnGhost, background: '#1d4ed8', borderColor: '#1d4ed8', fontWeight: 700 }} onClick={() => copy(pairText(r), `${r.name} 학생+부모님 링크를 복사했습니다.`)}>학생+부모님 복사</button></td>
                                 <td>{badge(r.student?.status)}</td>
                                 {showChoice && <td style={{ color: r.student?.choice === '불참' ? '#f87171' : '#cbd5e1' }}>{r.student?.choice ?? ''}</td>}
-                                <td>{r.student && <button style={btnGhost} onClick={() => copy(link(r.student!.id))}>링크</button>}</td>
+                                <td>{r.student && <button style={btnGhost} onClick={() => copy(`[${title}] ${r.name} 학생\n${link(r.student!.id)}`)}>링크</button>}</td>
                                 <td>{badge(r.guardian?.status)}</td>
-                                <td>{r.guardian && <button style={btnGhost} onClick={() => copy(link(r.guardian!.id))}>링크</button>}</td>
+                                <td>{r.guardian && <button style={btnGhost} onClick={() => copy(`[${title}] ${r.name} 보호자\n${link(r.guardian!.id)}`)}>링크</button>}</td>
                                 <td>{r.student && <a href={link(r.student.id)} target="_blank" rel="noopener noreferrer" style={{ color: '#dbeafe', fontSize: '1rem' }}>문서 확인·PDF 저장</a>}</td>
                             </tr>
                         ))}
