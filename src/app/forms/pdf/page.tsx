@@ -19,7 +19,7 @@ import { getWaiverRows, WaiverStudentRow } from '@/lib/waiver-service';
 const card: React.CSSProperties = { background: 'rgba(30,41,59,0.7)', border: '1px solid #334155', borderRadius: '0.9rem', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.8rem' };
 const input: React.CSSProperties = { background: '#0f172a', color: '#e2e8f0', border: '1px solid #475569', borderRadius: '0.5rem', padding: '0.55rem 0.7rem', fontSize: '0.9rem', width: '100%', boxSizing: 'border-box' };
 const btnPrimary: React.CSSProperties = { background: '#3b82f6', color: '#fff', border: 'none', borderRadius: '0.6rem', padding: '0.8rem 1.2rem', fontWeight: 700, fontSize: '1rem', cursor: 'pointer' };
-const btnGhost: React.CSSProperties = { background: 'transparent', color: '#cbd5e1', border: '1px solid #475569', borderRadius: '0.5rem', padding: '0.35rem 0.6rem', fontSize: '0.8rem', cursor: 'pointer', whiteSpace: 'nowrap' };
+const btnGhost: React.CSSProperties = { background: 'transparent', color: '#cbd5e1', border: '1px solid #475569', borderRadius: '0.5rem', padding: '0.35rem 0.6rem', fontSize: '0.8125rem', cursor: 'pointer', whiteSpace: 'nowrap' };
 
 interface Analyzed {
     file: File;
@@ -233,7 +233,7 @@ function PdfFormHost() {
                         <>
                             <section style={card}>
                                 <b>1. PDF 올리기</b>
-                                <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>
+                                <div style={{ fontSize: '0.8125rem', color: '#94a3b8' }}>
                                     {mode === 'common'
                                         ? '전체 학생에게 같은 문서를 보낼 때. PDF 1장을 올립니다.'
                                         : '학생마다 내용이 다른 문서일 때. 학생 수만큼의 PDF를 한꺼번에 올립니다. (문서 안의 성명과 학년·반·번호로 학생을 자동으로 찾습니다)'}
@@ -247,7 +247,7 @@ function PdfFormHost() {
                             {layout && (
                                 <section style={card}>
                                     <b>2. 서명 칸 위치 확인</b>
-                                    <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>
+                                    <div style={{ fontSize: '0.8125rem', color: '#94a3b8' }}>
                                         자동으로 찾은 위치입니다. 어긋나 있으면 아래 화살표로 {STEP}pt씩 옮겨 주세요. (예시 글자·표시는 실제로는 학생이 서명할 때 들어갑니다)
                                     </div>
                                     <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 260px', gap: '1rem', alignItems: 'start' }}>
@@ -268,7 +268,7 @@ function PdfFormHost() {
                                                 );
                                             })}
                                             {!layout.fields.some(f => f.kind === 'choice') && (
-                                                <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>이 서식에는 참여/불참 표가 없어 서명만 받습니다.</div>
+                                                <div style={{ fontSize: '0.8125rem', color: '#94a3b8' }}>이 서식에는 참여/불참 표가 없어 서명만 받습니다.</div>
                                             )}
                                         </div>
                                     </div>
@@ -278,7 +278,7 @@ function PdfFormHost() {
                             {analyzed.length > 0 && mode === 'common' && (
                                 <section style={card}>
                                     <b>3. 학생 명단</b>
-                                    <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>
+                                    <div style={{ fontSize: '0.8125rem', color: '#94a3b8' }}>
                                         한 줄에 한 명. 엑셀에서 <b>학년·반·번호·이름</b>을 복사해 붙여넣으세요. 학번·성명 빈칸에 자동으로 들어갑니다.
                                     </div>
                                     <textarea style={{ ...input, minHeight: 140, fontFamily: 'monospace' }} value={rosterText} onChange={e => setRosterText(e.target.value)} placeholder={'3\t4\t8\t박민혁\n3\t4\t9\t김하늘'} />
@@ -286,7 +286,7 @@ function PdfFormHost() {
                                         인식 {roster.students.length}명{roster.errors.length ? ` · 오류 ${roster.errors.length}줄` : ''}
                                     </span>
                                     {roster.errors.length > 0 && (
-                                        <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.8rem', color: '#fca5a5' }}>
+                                        <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.8125rem', color: '#fca5a5' }}>
                                             {roster.errors.slice(0, 8).map(er => <li key={er.line}>{er.line}번째 줄 “{er.text}” — {er.reason}</li>)}
                                         </ul>
                                     )}

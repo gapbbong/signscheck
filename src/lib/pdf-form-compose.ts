@@ -9,6 +9,9 @@ import { stylizeSignature } from './signature-style';
 export interface ComposeValues {
     studentSig?: string | null;
     guardianSig?: string | null;
+    /** 서명자가 키보드로 입력한 이름. 이름이 비어 있는 서명 칸에서는 이름을 왼쪽에, 서명을 그 옆(오른쪽)에 넣는다 */
+    studentSignerName?: string | null;
+    guardianSignerName?: string | null;
     choice?: string | null;
     texts?: Partial<Record<TextKey, string>>;
     /** 지금 서명/선택해야 하는 쪽을 초록 점선으로 안내 */
@@ -49,7 +52,26 @@ export async function composePage(
     for (const f of layout.fields) {
         if (f.kind === 'sign') {
             const src = f.role === 'student' ? values.studentSig : values.guardianSig;
-            const x = f.x * scale, y = f.y * scale, w = f.w * scale, h = f.h * scale;
+            let x = f.x * scale, y = f.y * scale, w = f.w * scale, h = f.h * scale;
+            const typed = (f.role === 'student' ? values.studentSignerName : values.guardianSignerName)?.trim();
+            if (typed && f.blank !== false) {
+                // 이름(자판 입력)을 왼쪽에 쓰고, 남은 오른쪽 칸에 서명을 넣는다
+                let size = Math.min(h * 0.62, 12 * scale);
+                ctx.save();
+                ctx.fillStyle = '#111827';
+                ctx.textBaseline = 'middle';
+                ctx.textAlign = 'left';
+                const fam = '"Malgun Gothic","Noto Sans KR","Apple SD Gothic Neo",sans-serif';
+                ctx.font = `${size}px ${fam}`;
+                const maxW = w * 0.5;
+                const tw = ctx.measureText(typed).width;
+                if (tw > maxW) { size = size * maxW / tw; ctx.font = `${size}px ${fam}`; }
+                const nameW = Math.min(ctx.measureText(typed).width, maxW);
+                ctx.fillText(typed, x, y + h / 2);
+                ctx.restore();
+                const used = nameW + 3 * scale;
+                x += used; w -= used;
+            }
             if (src) {
                 const img = await loadImage(values.naturalInk ? await stylizeSignature(src) : src);
                 // 서명판(3:1)을 칸 안에 비율을 지켜 가운데로 맞춘다. 글자와 겹쳐도 비치도록 multiply.
@@ -97,9 +119,9 @@ export async function composePage(
     }
 }
 
-/** 학번 5자리: 학년(1) + 반(2) + 번호(2) */
+/** 학번 4자리: 학년(1) + 반(1) + 번호(2). 반이 10 이상이면 반 자릿수만큼 늘어난다 */
 export function studentNoText(grade: number, classNo: number, number: number): string {
-    return `${grade}${String(classNo).padStart(2, '0')}${String(number).padStart(2, '0')}`;
+    return `${grade}${classNo}${String(number).padStart(2, '0')}`;
 }
 
 /** 서명한 날짜의 월/일 (한국 시간 기준) */

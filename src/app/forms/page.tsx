@@ -43,7 +43,7 @@ export default function FormsHome() {
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                             {recent.map(r => (
                                 <Link key={r.id} href={r.formType === 'waiver' ? `/forms/waiver?id=${r.id}` : `/forms/pdf?id=${r.id}`}
-                                    style={{ color: '#cbd5e1', border: '1px solid #475569', borderRadius: '0.5rem', padding: '0.4rem 0.7rem', fontSize: '0.8rem', textDecoration: 'none' }}>
+                                    style={{ color: '#cbd5e1', border: '1px solid #475569', borderRadius: '0.5rem', padding: '0.4rem 0.7rem', fontSize: '0.8125rem', textDecoration: 'none' }}>
                                     {r.fileName} · {r.createdAt ? new Date(r.createdAt).toLocaleDateString('ko-KR') : ''}
                                 </Link>
                             ))}

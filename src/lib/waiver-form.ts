@@ -57,7 +57,7 @@ export interface RosterResult {
 
 /**
  * 학생 명단 붙여넣기 해석 (한 줄에 한 명, 엑셀 복사(탭)·쉼표·공백 모두 가능).
- *   3 4 8 박민혁 / 3,4,8,박민혁 / 3-4-8 박민혁 / 3학년 4반 8번 박민혁 / 30408 박민혁 / 박민혁 3 4 8
+ *   3 4 8 박민혁 / 3,4,8,박민혁 / 3-4-8 박민혁 / 3학년 4반 8번 박민혁 / 3408 박민혁 / 3408박민혁 / 30408 박민혁 / 박민혁 3 4 8
  */
 export function parseRoster(text: string): RosterResult {
     const students: WaiverStudent[] = [];
@@ -82,6 +82,12 @@ export function parseRoster(text: string): RosterResult {
 
         if (digitGroups.length >= 3) {
             [grade, classNo, number] = digitGroups.slice(0, 3).map(Number);
+        } else if (digitGroups.length === 1 && digitGroups[0].length === 4) {
+            // 학번 4자리: 학년(1) + 반(1) + 번호(2). 이름과 붙어 있어도(3409박민혁) 띄어도 된다
+            const d = digitGroups[0];
+            grade = Number(d.slice(0, 1));
+            classNo = Number(d.slice(1, 2));
+            number = Number(d.slice(2, 4));
         } else if (digitGroups.length === 1 && digitGroups[0].length === 5) {
             const d = digitGroups[0];
             grade = Number(d.slice(0, 1));

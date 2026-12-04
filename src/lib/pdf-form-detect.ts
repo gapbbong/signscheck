@@ -8,7 +8,7 @@ export interface TextItem { str: string; x: number; y: number; w: number; h: num
 
 export type FormRole = 'student' | 'guardian';
 
-export interface SignField { id: string; kind: 'sign'; role: FormRole; x: number; y: number; w: number; h: number; }
+export interface SignField { id: string; kind: 'sign'; role: FormRole; x: number; y: number; w: number; h: number; /** 이름이 비어 있는 칸(false면 이름이 이미 인쇄됨) */ blank?: boolean; }
 export interface ChoiceOption { label: string; cx: number; cy: number; }
 export interface ChoiceField { id: 'choice'; kind: 'choice'; role: 'student'; options: ChoiceOption[]; r: number; }
 export type TextKey = 'studentNo' | 'name' | 'month' | 'day';
@@ -86,6 +86,7 @@ function detectSignFields(lines: Line[]): SignField[] {
             const gap = marker.x0 - before.x1;
             const h = 20;
             let x: number, w: number;
+            const blank = gap >= 40;
             if (gap >= 40) {
                 // 이름이 비어 있는 칸: 칸 안에 가운데 정렬
                 w = Math.min(gap - 6, 84);
@@ -95,7 +96,7 @@ function detectSignFields(lines: Line[]): SignField[] {
                 w = 60;
                 x = marker.x1 + 2 - w;
             }
-            out.push({ id: `sign-${role}`, kind: 'sign', role, x, y: line.yc - h / 2, w, h });
+            out.push({ id: `sign-${role}`, kind: 'sign', role, x, y: line.yc - h / 2, w, h, blank });
         }
     }
     return out;

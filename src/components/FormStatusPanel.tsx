@@ -5,7 +5,7 @@ import { useNotification } from '@/lib/NotificationContext';
 import { WaiverStudentRow } from '@/lib/waiver-service';
 import { ROLE_LABEL, WaiverRole } from '@/lib/waiver-form';
 
-const btnGhost: React.CSSProperties = { background: 'transparent', color: '#cbd5e1', border: '1px solid #475569', borderRadius: '0.5rem', padding: '0.4rem 0.7rem', fontSize: '0.8rem', cursor: 'pointer', whiteSpace: 'nowrap' };
+const btnGhost: React.CSSProperties = { background: 'transparent', color: '#cbd5e1', border: '1px solid #475569', borderRadius: '0.5rem', padding: '0.4rem 0.7rem', fontSize: '0.8125rem', cursor: 'pointer', whiteSpace: 'nowrap' };
 
 interface Props {
     formId: string;
@@ -32,7 +32,7 @@ export default function FormStatusPanel({ title, rows, requireOrder, showChoice,
     const link = (id: string) => `${origin}/pdf-sign/${id}`;
     const lines = (role: WaiverRole) =>
         shown.map(r => { const q = r[role]; return q ? `${r.grade}-${r.classNo}-${r.number} ${r.name}\t${link(q.id)}` : ''; }).filter(Boolean).join('\n');
-    const badge = (s?: string) => <span style={{ fontSize: '0.75rem', fontWeight: 700, color: s === 'signed' ? '#34d399' : '#fbbf24' }}>{s === 'signed' ? '✓ 완료' : '· 대기'}</span>;
+    const badge = (s?: string) => <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: s === 'signed' ? '#34d399' : '#fbbf24' }}>{s === 'signed' ? '✓ 완료' : '· 대기'}</span>;
 
     const downloadCsv = () => {
         const head = '학년,반,번호,이름,학생서명,참여여부,학생링크,보호자서명,보호자링크';
@@ -77,7 +77,7 @@ export default function FormStatusPanel({ title, rows, requireOrder, showChoice,
                                 <td>{r.student && <button style={btnGhost} onClick={() => copy(link(r.student!.id))}>링크</button>}</td>
                                 <td>{badge(r.guardian?.status)}</td>
                                 <td>{r.guardian && <button style={btnGhost} onClick={() => copy(link(r.guardian!.id))}>링크</button>}</td>
-                                <td>{r.student && <a href={link(r.student.id)} target="_blank" rel="noopener noreferrer" style={{ color: '#93c5fd', fontSize: '0.8rem' }}>문서 보기</a>}</td>
+                                <td>{r.student && <a href={link(r.student.id)} target="_blank" rel="noopener noreferrer" style={{ color: '#93c5fd', fontSize: '0.8125rem' }}>문서 보기</a>}</td>
                             </tr>
                         ))}
                     </tbody>

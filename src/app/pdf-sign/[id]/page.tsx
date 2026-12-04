@@ -10,7 +10,7 @@ import { FormLayout } from '@/lib/pdf-form-detect';
 import { canvasToPdfBlob, composePage, monthDayKST, renderFirstPage, studentNoText } from '@/lib/pdf-form-compose';
 import { ROLE_LABEL, WaiverRole, isRole } from '@/lib/waiver-form';
 
-interface Side { status: string; signatureUrl: string | null; choice: string | null; signedAt: Date | null; }
+interface Side { status: string; signatureUrl: string | null; choice: string | null; signedAt: Date | null; signerName: string | null; }
 interface Loaded {
     role: WaiverRole;
     studentName: string;
@@ -29,6 +29,7 @@ const side = (d: Record<string, unknown> | undefined): Side => ({
     signatureUrl: (d?.signatureUrl as string) ?? null,
     choice: (d?.choice as string) ?? null,
     signedAt: (d?.signedAt as { toDate?: () => Date } | undefined)?.toDate?.() ?? null,
+    signerName: (d?.signerName as string) ?? null,
 });
 
 export default function PdfSignPage() {
@@ -44,6 +45,7 @@ export default function PdfSignPage() {
     const [showPad, setShowPad] = useState(false);
     const [sig, setSig] = useState<string | null>(null);
     const [choice, setChoice] = useState<string | null>(null);
+    const [typedName, setTypedName] = useState('');
     const [submitting, setSubmitting] = useState(false);
 
     const baseRef = useRef<HTMLCanvasElement | null>(null);
@@ -96,11 +98,13 @@ export default function PdfSignPage() {
         const waiting = false; // 서명 순서 제한 없음 (학생/보호자 누구든 먼저 가능)
         const studentSig = role === 'student' ? (sig ?? own.signatureUrl) : student?.signatureUrl ?? null;
         const guardianSig = role === 'guardian' ? (sig ?? own.signatureUrl) : guardian?.signatureUrl ?? null;
+        const studentName = role === 'student' ? (typedName.trim() || own.signerName) : student?.signerName ?? null;
+        const guardianName = role === 'guardian' ? (typedName.trim() || own.signerName) : guardian?.signerName ?? null;
         const shownChoice = role === 'student' ? (choice ?? own.choice) : student?.choice ?? null;
         const when = student?.signedAt ?? new Date();
         const { month, day } = monthDayKST(when);
         return {
-            signed, waiting, studentSig, guardianSig, shownChoice,
+            signed, waiting, studentSig, guardianSig, shownChoice, studentName, guardianName,
             texts: { studentNo: studentNoText(data.grade, data.classNo, data.number), name: data.studentName, month, day },
         };
     })();
@@ -108,7 +112,7 @@ export default function PdfSignPage() {
     useEffect(() => {
         if (!data || !view || !baseReady || !baseRef.current || !viewRef.current) return;
         composePage(viewRef.current, baseRef.current, data.layout, {
-            studentSig: view.studentSig, guardianSig: view.guardianSig, choice: view.shownChoice, texts: view.texts,
+            studentSig: view.studentSig, guardianSig: view.guardianSig, studentSignerName: view.studentName, guardianSignerName: view.guardianName, choice: view.shownChoice, texts: view.texts,
             highlight: view.signed || view.waiting ? null : data.role,
         }).catch(console.error);
     });
@@ -118,7 +122,7 @@ export default function PdfSignPage() {
 
     const { role, layout } = data;
     const hasChoice = role === 'student' && layout.fields.some(f => f.kind === 'choice');
-    const canSubmit = !!sig && (!hasChoice || !!choice) && !submitting;
+    const canSubmit = !!sig && typedName.trim().length >= 2 && (!hasChoice || !!choice) && !submitting;
 
     const submit = async () => {
         if (!sig || !canSubmit) return;
@@ -129,6 +133,7 @@ export default function PdfSignPage() {
                 status: 'signed',
                 signedAt: serverTimestamp(),
                 signatureUrl: sig,
+                signerName: typedName.trim(),
                 ...(hasChoice ? { choice } : {}),
                 deviceInfo: navigator.userAgent,
                 userAgent: navigator.userAgent,
@@ -146,7 +151,7 @@ export default function PdfSignPage() {
         // 화면에는 잘 보이는 색으로 보여주고, 저장하는 PDF에만 펜 종류가 무작위인 서명을 넣는다
         const out = document.createElement('canvas');
         await composePage(out, baseRef.current, layout, {
-            studentSig: view.studentSig, guardianSig: view.guardianSig, choice: view.shownChoice, texts: view.texts,
+            studentSig: view.studentSig, guardianSig: view.guardianSig, studentSignerName: view.studentName, guardianSignerName: view.guardianName, choice: view.shownChoice, texts: view.texts,
             highlight: null, naturalInk: true,
         });
         const blob = await canvasToPdfBlob(out, layout.pageWidth, layout.pageHeight);
@@ -186,7 +191,7 @@ export default function PdfSignPage() {
                 )}
                 {!view.signed && !view.waiting && (
                     <div style={{ fontSize: '0.88rem', color: '#64748b', textAlign: 'center' }}>
-                        내용을 읽고, 초록 점선 칸({ROLE_LABEL[role]} 서명란)에 서명이 들어갑니다.{hasChoice ? ' 참여 여부도 선택해 주세요.' : ''}
+                        내용을 읽고, 초록 점선 칸({ROLE_LABEL[role]} 서명란)에 이름(키보드 입력)과 서명이 들어갑니다.{hasChoice ? ' 참여 여부도 선택해 주세요.' : ''}
                     </div>
                 )}
 
@@ -222,13 +227,17 @@ export default function PdfSignPage() {
                                 ))}
                             </div>
                         )}
+                        <div>
+                            <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 700, color: '#334155', marginBottom: '0.3rem' }}>{ROLE_LABEL[role]} 이름 (키보드로 입력)</label>
+                            <input value={typedName} onChange={e => setTypedName(e.target.value)} placeholder={role === 'student' ? '예: 홍길동' : '보호자 이름'} autoComplete="off" style={{ width: '100%', boxSizing: 'border-box', padding: '0.7rem', fontSize: '1rem', border: '1px solid #cbd5e1', borderRadius: '0.5rem' }} />
+                        </div>
                         {/* 서명판 비율 = PDF의 서명 칸 비율 */}
                         <SignaturePad onChange={setSig} aspect={(() => {
                             const f = layout.fields.find(x => x.kind === 'sign' && x.role === role);
                             return f && f.kind === 'sign' && f.h > 0 ? f.w / f.h : 2.2;
                         })()} />
                         <button onClick={submit} disabled={!canSubmit} style={{ padding: '0.95rem', background: canSubmit ? '#3b82f6' : '#94a3b8', color: '#fff', border: 'none', borderRadius: '0.75rem', fontSize: '1rem', fontWeight: 700, cursor: canSubmit ? 'pointer' : 'not-allowed' }}>
-                            {submitting ? '제출 중...' : hasChoice && !choice ? '참여 여부를 선택해 주세요' : '서명 제출하기'}
+                            {submitting ? '제출 중...' : typedName.trim().length < 2 ? '이름을 입력해 주세요' : hasChoice && !choice ? '참여 여부를 선택해 주세요' : '서명 제출하기'}
                         </button>
                     </div>
                 </div>
