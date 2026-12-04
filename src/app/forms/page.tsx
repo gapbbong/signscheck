@@ -3,7 +3,8 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/lib/auth-context';
-import { getRecentWaiverForms, RecentForm } from '@/lib/waiver-service';
+import { getRecentWaiverForms, deleteForm, RecentForm } from '@/lib/waiver-service';
+import { useNotification } from '@/lib/NotificationContext';
 import { getProgressByMeeting, DocProgress } from '@/lib/progress-service';
 import ProgressBar from '@/components/ProgressBar';
 
@@ -15,6 +16,7 @@ const cards = [
 
 export default function FormsHome() {
     const { user, loading } = useAuth();
+    const { confirm, showToast } = useNotification();
     const [recent, setRecent] = useState<RecentForm[]>([]);
     const [progress, setProgress] = useState<Record<string, DocProgress>>({});
 
@@ -23,6 +25,22 @@ export default function FormsHome() {
         getRecentWaiverForms(user.uid).then(setRecent).catch(console.error);
         getProgressByMeeting(user.uid).then(setProgress).catch(console.error);
     }, [user]);
+
+    const remove = async (e: React.MouseEvent, r: RecentForm) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const p = progress[r.id];
+        const ok = await confirm(`"${r.fileName}" 서식을 삭제할까요?\n${p ? `서명 ${p.signed}건이 들어 있습니다. ` : ''}삭제하면 되돌릴 수 없고, 이미 보낸 서명 링크도 작동하지 않습니다.`);
+        if (!ok) return;
+        try {
+            const res = await deleteForm(r.id);
+            setRecent(list => list.filter(x => x.id !== r.id));
+            showToast(res.keptSigned > 0 ? `삭제했습니다. (서명 완료 ${res.keptSigned}건은 보안 규칙상 데이터가 남지만 화면에는 나오지 않습니다)` : '삭제했습니다.', 'success');
+        } catch (err) {
+            console.error(err);
+            showToast('삭제하지 못했습니다. 다시 시도해 주세요.', 'error');
+        }
+    };
 
     if (loading) return <div style={{ padding: '2rem', color: '#ffffff' }}>불러오는 중...</div>;
     return (
@@ -51,6 +69,10 @@ export default function FormsHome() {
                                     <div style={{ fontWeight: 700, fontSize: '1.188rem' }}>{r.fileName}</div>
                                     <div style={{ fontSize: '1rem' }}>{r.createdAt ? new Date(r.createdAt).toLocaleDateString('ko-KR') : ''}</div>
                                     <ProgressBar p={progress[r.id]} expectedPeople={r.studentCount} />
+                                    <button onClick={e => remove(e, r)} title="이 서식 삭제" aria-label="이 서식 삭제"
+                                        style={{ marginTop: '0.7rem', background: 'transparent', border: '1px solid #fca5a5', color: '#fee2e2', borderRadius: '0.5rem', padding: '0.3rem 0.6rem', cursor: 'pointer', fontSize: '1.1rem', display: 'block' }}>
+                                        🗑️ 삭제
+                                    </button>
                                 </Link>
                             ))}
                         </div>

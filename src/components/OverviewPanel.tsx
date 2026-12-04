@@ -6,6 +6,8 @@ import { useNotification } from "@/lib/NotificationContext";
 import { getRecentMeetings, deleteMeeting, Meeting } from "@/lib/meeting-service";
 import { getProgressByMeeting, DocProgress } from "@/lib/progress-service";
 import ProgressBar from "@/components/ProgressBar";
+import Link from 'next/link';
+import { getRecentWaiverForms, deleteForm, RecentForm } from "@/lib/waiver-service";
 
 interface Props {
     onSelectMeeting?: (meetingId: string, fileName: string) => void;
@@ -18,6 +20,7 @@ export default function OverviewPanel({ onSelectMeeting, currentMeetingId }: Pro
     const [meetings, setMeetings] = useState<Meeting[]>([]);
     const [loading, setLoading] = useState(false);
     const [progress, setProgress] = useState<Record<string, DocProgress>>({});
+    const [forms, setForms] = useState<RecentForm[]>([]);
 
     const fetchHistory = async () => {
         if (!user) return;
@@ -26,6 +29,7 @@ export default function OverviewPanel({ onSelectMeeting, currentMeetingId }: Pro
         setMeetings(history);
         setLoading(false);
         getProgressByMeeting(user.uid).then(setProgress).catch(console.error);
+        getRecentWaiverForms(user.uid).then(setForms).catch(console.error);
     };
 
     useEffect(() => {
@@ -66,6 +70,20 @@ export default function OverviewPanel({ onSelectMeeting, currentMeetingId }: Pro
             const { filesFailed } = await deleteMeeting(meetingId);
             if (filesFailed > 0) showToast(`회의는 삭제했지만 저장된 파일 ${filesFailed}개는 지우지 못했습니다.`, 'error');
             fetchHistory(); // Refresh list
+        }
+    };
+
+    const handleDeleteForm = async (e: React.MouseEvent, f: RecentForm) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const ok = await confirm(`"${f.fileName}" 서식을 삭제할까요?\n삭제하면 되돌릴 수 없고, 이미 보낸 서명 링크도 작동하지 않습니다.`);
+        if (!ok) return;
+        try {
+            await deleteForm(f.id);
+            setForms(list => list.filter(x => x.id !== f.id));
+        } catch (err) {
+            console.error(err);
+            showToast('삭제하지 못했습니다. 다시 시도해 주세요.', 'error');
         }
     };
 
@@ -189,6 +207,22 @@ export default function OverviewPanel({ onSelectMeeting, currentMeetingId }: Pro
                             </li>
                         ))}
                     </ul>
+                )}
+
+                {forms.length > 0 && (
+                    <div style={{ marginTop: '1.2rem' }}>
+                        <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#ffffff', marginBottom: '0.6rem' }}>학생·보호자 서명 서식</div>
+                        {forms.map(f => (
+                            <Link key={f.id} href={f.formType === 'waiver' ? `/forms/waiver?id=${f.id}` : `/forms/pdf?id=${f.id}`}
+                                style={{ display: 'block', textDecoration: 'none', color: '#ffffff', padding: '0.9rem', marginBottom: '0.8rem', borderRadius: '0.5rem', background: 'rgba(30,41,59,0.5)', border: '1px solid #334155' }}>
+                                <div style={{ fontWeight: 600 }}>{f.fileName}</div>
+                                <div style={{ fontSize: '0.95rem' }}>{formatDate(f.createdAt)}</div>
+                                <ProgressBar p={progress[f.id]} expectedPeople={f.studentCount} />
+                                <button onClick={e => handleDeleteForm(e, f)} title="이 서식 삭제" aria-label="이 서식 삭제"
+                                    style={{ marginTop: '0.6rem', background: 'transparent', border: '1px solid #fca5a5', color: '#fee2e2', borderRadius: '0.5rem', padding: '0.25rem 0.55rem', cursor: 'pointer', fontSize: '1.1rem' }}>🗑️ 삭제</button>
+                            </Link>
+                        ))}
+                    </div>
                 )}
 
                 {!loading && meetings.length === 0 && (

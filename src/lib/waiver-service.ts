@@ -1,5 +1,7 @@
 import { db } from "./firebase";
-import { collection, doc, getDoc, getDocs, query, where, writeBatch, serverTimestamp } from "firebase/firestore";
+import { collection, doc, getDoc, getDocs, query, where, writeBatch, serverTimestamp, deleteDoc } from "firebase/firestore";
+import { deleteMeeting } from "./meeting-service";
+import { deleteFromBlob, isBlobUrl } from "./blob-storage";
 import { WaiverParams, WaiverRole, WaiverStudent, isRole } from "./waiver-form";
 
 /**
@@ -125,4 +127,27 @@ export async function getRecentWaiverForms(hostUid: string): Promise<RecentForm[
         }))
         .sort((a, b) => b.createdAt - a.createdAt)
         .slice(0, 10);
+}
+
+/**
+ * 서식 한 건 삭제: 요청 문서(학생·보호자) + 올린 PDF 파일 + 서식 문서.
+ * 보안 규칙상 "서명 완료" 요청은 삭제할 수 없으므로 그 문서들은 남고(화면에는 나타나지 않음) 개수만 돌려준다.
+ */
+export async function deleteForm(formId: string): Promise<{ keptSigned: number; filesFailed: number }> {
+    const snap = await getDocs(query(collection(db, "requests"), where("meetingId", "==", formId)));
+    const urls = new Set<string>();
+    let keptSigned = 0;
+    for (const d of snap.docs) {
+        const r = d.data();
+        if (typeof r.pdfUrl === 'string' && r.pdfUrl) urls.add(r.pdfUrl);
+        try { await deleteDoc(d.ref); } catch { keptSigned++; }
+    }
+    let filesFailed = 0;
+    for (const u of urls) {
+        if (!isBlobUrl(u)) continue;
+        if (!(await deleteFromBlob(u))) filesFailed++;
+    }
+    // 회의 문서와 대표 PDF(pdfUrl)는 기존 삭제 함수가 지운다
+    const res = await deleteMeeting(formId);
+    return { keptSigned, filesFailed: filesFailed + res.filesFailed };
 }
