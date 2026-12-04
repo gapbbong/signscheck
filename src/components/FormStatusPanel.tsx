@@ -71,8 +71,8 @@ export default function FormStatusPanel({ title, rows, requireOrder, showChoice,
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '1.125rem' }}>
                     <thead>
                         <tr style={{ color: '#ffffff', textAlign: 'left', borderBottom: '1px solid #334155' }}>
-                            <th style={{ padding: '0.4rem' }}>학년-반-번호</th><th>이름</th>
-                            <th>{ROLE_LABEL.student}</th>{showChoice && <th>참여</th>}<th></th><th>{ROLE_LABEL.guardian}</th><th></th><th>함께 보내기</th><th></th>
+                            <th style={{ padding: '0.4rem' }}>학년-반-번호</th><th>이름</th><th>함께 보내기</th>
+                            <th>{ROLE_LABEL.student}</th>{showChoice && <th>참여</th>}<th></th><th>{ROLE_LABEL.guardian}</th><th></th><th></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -80,12 +80,12 @@ export default function FormStatusPanel({ title, rows, requireOrder, showChoice,
                             <tr key={r.key} style={{ borderBottom: '1px solid #1e293b' }}>
                                 <td style={{ padding: '0.4rem' }}>{r.grade}-{r.classNo}-{r.number}</td>
                                 <td>{r.name}</td>
+                                <td><button style={{ ...btnGhost, background: '#1d4ed8', borderColor: '#1d4ed8', fontWeight: 700 }} onClick={() => copy(pairText(r), `${r.name} 학생+부모님 링크를 복사했습니다.`)}>학생+부모님 복사</button></td>
                                 <td>{badge(r.student?.status)}</td>
                                 {showChoice && <td style={{ color: r.student?.choice === '불참' ? '#f87171' : '#cbd5e1' }}>{r.student?.choice ?? ''}</td>}
                                 <td>{r.student && <button style={btnGhost} onClick={() => copy(link(r.student!.id))}>링크</button>}</td>
                                 <td>{badge(r.guardian?.status)}</td>
                                 <td>{r.guardian && <button style={btnGhost} onClick={() => copy(link(r.guardian!.id))}>링크</button>}</td>
-                                <td><button style={{ ...btnGhost, background: '#1d4ed8', borderColor: '#1d4ed8', fontWeight: 700 }} onClick={() => copy(pairText(r), `${r.name} 학생+부모님 링크를 복사했습니다.`)}>학생+부모님 복사</button></td>
                                 <td>{r.student && <a href={link(r.student.id)} target="_blank" rel="noopener noreferrer" style={{ color: '#dbeafe', fontSize: '1rem' }}>문서 확인·PDF 저장</a>}</td>
                             </tr>
                         ))}
