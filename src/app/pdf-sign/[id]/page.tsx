@@ -47,6 +47,8 @@ export default function PdfSignPage() {
     const [sig, setSig] = useState<string | null>(null);
     const [choice, setChoice] = useState<string | null>(null);
     const [typedName, setTypedName] = useState('');
+    const [editing, setEditing] = useState(false); // 이미 제출한 서명을 고치는 중
+    const [dismissedConflict, setDismissedConflict] = useState('');
     const [submitting, setSubmitting] = useState(false);
 
     const baseRef = useRef<HTMLCanvasElement | null>(null);
@@ -95,17 +97,19 @@ export default function PdfSignPage() {
         const { role, own, pair } = data;
         const student = role === 'student' ? own : pair;
         const guardian = role === 'guardian' ? own : pair;
-        const signed = own.status === 'signed';
+        const submitted = own.status === 'signed';
+        const signed = submitted && !editing; // 고치는 중에는 서명 전 화면처럼 보여 준다
         const waiting = false; // 서명 순서 제한 없음 (학생/보호자 누구든 먼저 가능)
         const studentSig = role === 'student' ? (sig ?? own.signatureUrl) : student?.signatureUrl ?? null;
         const guardianSig = role === 'guardian' ? (sig ?? own.signatureUrl) : guardian?.signatureUrl ?? null;
         const studentName = role === 'student' ? (typedName.trim() || own.signerName) : student?.signerName ?? null;
         const guardianName = role === 'guardian' ? (typedName.trim() || own.signerName) : guardian?.signerName ?? null;
-        const shownChoice = role === 'student' ? (choice ?? own.choice) : student?.choice ?? null;
+        // 학생·보호자 누구든 고른 값을 표시 (두 사람이 같을 때만 제출되므로 한 값으로 보인다)
+        const shownChoice = choice ?? own.choice ?? pair?.choice ?? null;
         const when = student?.signedAt ?? new Date();
         const { month, day } = monthDayKST(when);
         return {
-            signed, waiting, studentSig, guardianSig, shownChoice, studentName, guardianName,
+            signed, submitted, waiting, studentSig, guardianSig, shownChoice, studentName, guardianName,
             texts: { studentNo: studentNoText(data.grade, data.classNo, data.number), name: data.studentName, month, day },
         };
     })();
@@ -122,30 +126,51 @@ export default function PdfSignPage() {
     if (error || !data || !view) return <div style={{ ...page, alignItems: 'center', justifyContent: 'center', padding: '2rem', textAlign: 'center' }}>{error ?? '요청을 찾을 수 없습니다.'}</div>;
 
     const { role, layout } = data;
-    const hasChoice = role === 'student' && layout.fields.some(f => f.kind === 'choice');
-    const canSubmit = !!sig && typedName.trim().length >= 2 && (!hasChoice || !!choice) && !submitting;
+    const hasChoice = layout.fields.some(f => f.kind === 'choice');
+    const myChoice = choice ?? (editing ? data.own.choice : null);
+    const pairChoice = data.pair?.status === 'signed' ? data.pair.choice : null;
+    const otherLabel = role === 'student' ? '보호자' : '학생';
+    // 학생과 보호자의 참여/불참이 다르면 제출할 수 없다
+    const conflict = hasChoice && !!myChoice && !!pairChoice && myChoice !== pairChoice;
+    const conflictKey = `${myChoice}|${pairChoice}`;
+    const hasSig = !!sig || (editing && !!data.own.signatureUrl);
+    const canSubmit = hasSig && typedName.trim().length >= 2 && (!hasChoice || !!myChoice) && !conflict && !submitting;
 
     const submit = async () => {
-        if (!sig || !canSubmit) return;
+        const finalSig = sig ?? (editing ? data.own.signatureUrl : null);
+        if (!finalSig || !canSubmit) return;
         setSubmitting(true);
         try {
-            try { localStorage.setItem('lastSignature', sig); } catch { /* 저장소 사용 불가 */ }
+            try { localStorage.setItem('lastSignature', finalSig); } catch { /* 저장소 사용 불가 */ }
             await updateDoc(doc(db, 'requests', id), {
                 status: 'signed',
                 signedAt: serverTimestamp(),
-                signatureUrl: sig,
+                signatureUrl: finalSig,
                 signerName: typedName.trim(),
-                ...(hasChoice ? { choice } : {}),
+                ...(hasChoice ? { choice: myChoice } : {}),
+                ...(editing ? { editedAt: serverTimestamp() } : {}),
                 deviceInfo: navigator.userAgent,
                 userAgent: navigator.userAgent,
             });
             setShowPad(false);
+            setEditing(false);
+            setSig(null);
+            setChoice(null);
             await load();
         } catch (e) {
             console.error(e);
             showToast('서명 제출에 실패했습니다. 다시 시도해 주세요.', 'error');
         } finally { setSubmitting(false); }
     };
+
+    const startEdit = () => {
+        setEditing(true);
+        setTypedName(data.own.signerName ?? '');
+        setChoice(data.own.choice);
+        setSig(null);
+        setShowPad(true);
+    };
+    const cancelEdit = () => { setEditing(false); setShowPad(false); setSig(null); setChoice(null); };
 
     const download = async () => {
         if (!viewRef.current || !baseRef.current || !view) return;
@@ -182,6 +207,11 @@ export default function PdfSignPage() {
                         <button onClick={download} style={{ marginTop: '0.6rem', padding: '0.5rem 0.9rem', borderRadius: '0.5rem', border: '1px solid #10b981', background: '#fff', color: '#064e3b', fontWeight: 700, cursor: 'pointer' }}>
                             ⬇ 서명된 PDF 저장
                         </button>
+                        <div style={{ marginTop: '0.9rem', paddingTop: '0.8rem', borderTop: '1px solid #a7f3d0' }}>
+                            <div style={{ fontWeight: 700, color: '#064e3b' }}>이미 제출을 완료하셨습니다. 내용을 수정하시겠습니까?</div>
+                            <div style={{ fontSize: '1rem', color: '#064e3b', marginTop: '0.2rem' }}>이름, 참여/불참, 서명을 다시 고쳐서 제출할 수 있습니다.</div>
+                            <button onClick={startEdit} style={{ marginTop: '0.5rem', padding: '0.6rem 1.1rem', borderRadius: '0.5rem', border: 'none', background: '#1d4ed8', color: '#fff', fontWeight: 700, fontSize: '1rem', cursor: 'pointer' }}>✏️ 수정하기</button>
+                        </div>
                     </div>
                 )}
                 {view.waiting && (
@@ -211,18 +241,31 @@ export default function PdfSignPage() {
                 </footer>
             )}
 
+            {conflict && dismissedConflict !== conflictKey && (
+                <div style={{ position: 'fixed', inset: 0, background: 'rgba(15,23,42,0.75)', zIndex: 2000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
+                    <div role="alertdialog" style={{ background: '#fff', borderRadius: '1rem', padding: '1.4rem', width: 'min(460px, 94vw)', display: 'flex', flexDirection: 'column', gap: '0.8rem', border: '3px solid #b91c1c' }}>
+                        <div style={{ fontSize: '1.3rem', fontWeight: 800, color: '#7f1d1d' }}>⚠️ 학생과 보호자의 선택이 다릅니다</div>
+                        <div style={{ fontSize: '1.1rem', color: '#0f172a', lineHeight: 1.6 }}>
+                            {otherLabel}: <b>{pairChoice}</b> / {ROLE_LABEL[role]}: <b>{myChoice}</b><br />
+                            참여 여부가 같아야 제출할 수 있습니다. 가정에서 한 번 더 상의하신 뒤 같은 선택으로 맞춰 주세요.
+                        </div>
+                        <button onClick={() => setDismissedConflict(conflictKey)} style={{ padding: '0.85rem', borderRadius: '0.6rem', border: 'none', background: '#1d4ed8', color: '#fff', fontWeight: 700, fontSize: '1.1rem', cursor: 'pointer' }}>확인 (선택 다시 하기)</button>
+                    </div>
+                </div>
+            )}
+
             {showPad && !view.signed && (
-                <div style={{ position: 'fixed', inset: 0, background: 'rgba(15,23,42,0.6)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }} onClick={() => setShowPad(false)}>
+                <div style={{ position: 'fixed', inset: 0, background: 'rgba(15,23,42,0.6)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }} onClick={() => (editing ? cancelEdit() : setShowPad(false))}>
                     <div style={{ background: '#fff', borderRadius: '1rem', padding: '1.25rem', width: 'min(520px, 94vw)', display: 'flex', flexDirection: 'column', gap: '0.9rem' }} onClick={e => e.stopPropagation()}>
                         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                            <h3 style={{ margin: 0, color: '#1e3a8a' }}>{ROLE_LABEL[role]} 서명</h3>
-                            <button onClick={() => setShowPad(false)} aria-label="닫기" style={{ background: 'none', border: 'none', fontSize: '1.625rem', color: '#0f172a', cursor: 'pointer' }}>×</button>
+                            <h3 style={{ margin: 0, color: '#1e3a8a' }}>{ROLE_LABEL[role]} 서명{editing ? ' 수정' : ''}</h3>
+                            <button onClick={() => (editing ? cancelEdit() : setShowPad(false))} aria-label="닫기" style={{ background: 'none', border: 'none', fontSize: '1.625rem', color: '#0f172a', cursor: 'pointer' }}>×</button>
                         </div>
                         {hasChoice && (
                             <div style={{ display: 'flex', gap: '0.5rem' }}>
                                 {['참여', '불참'].map(o => (
                                     <button key={o} onClick={() => setChoice(o)} style={{ flex: 1, padding: '0.8rem', borderRadius: '0.6rem', fontWeight: 700, fontSize: '1.125rem', cursor: 'pointer',
-                                        border: choice === o ? '2px solid #2563eb' : '1px solid #cbd5e1', background: choice === o ? '#eff6ff' : '#fff', color: choice === o ? '#1d4ed8' : '#334155' }}>
+                                        border: myChoice === o ? '2px solid #2563eb' : '1px solid #cbd5e1', background: myChoice === o ? '#eff6ff' : '#fff', color: myChoice === o ? '#1d4ed8' : '#0f172a' }}>
                                         {o}
                                     </button>
                                 ))}
@@ -238,7 +281,7 @@ export default function PdfSignPage() {
                             return f && f.kind === 'sign' && f.h > 0 ? f.w / f.h : 2.2;
                         })()} />
                         <button onClick={submit} disabled={!canSubmit} style={{ padding: '0.95rem', background: canSubmit ? '#1d4ed8' : '#475569', color: '#fff', border: 'none', borderRadius: '0.75rem', fontSize: '1.125rem', fontWeight: 700, cursor: canSubmit ? 'pointer' : 'not-allowed' }}>
-                            {submitting ? <Spinner inline label="제출 중..." /> : typedName.trim().length < 2 ? '이름을 입력해 주세요' : hasChoice && !choice ? '참여 여부를 선택해 주세요' : '서명 제출하기'}
+                            {submitting ? <Spinner inline label="제출 중..." /> : conflict ? `${otherLabel}와 선택이 달라 제출할 수 없습니다` : typedName.trim().length < 2 ? '이름을 입력해 주세요' : hasChoice && !myChoice ? '참여 여부를 선택해 주세요' : !hasSig ? '서명해 주세요' : editing ? '수정 내용 제출하기' : '서명 제출하기'}
                         </button>
                     </div>
                 </div>

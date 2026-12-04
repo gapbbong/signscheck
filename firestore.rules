@@ -21,7 +21,10 @@ service cloud.firestore {
       
       // Allow host to update everything, attendee to update status/signature if pending
       allow update: if (request.auth != null && request.auth.uid == (resource == null ? request.resource.data.hostUid : resource.data.hostUid)) ||
-                       (resource.data.status == 'pending' && request.resource.data.status == 'signed');
+                       (resource.data.status == 'pending' && request.resource.data.status == 'signed') ||
+                       // 이미 서명한 사람이 같은 링크로 이름·선택·서명을 수정 (다른 필드는 바꿀 수 없음)
+                       (resource.data.status == 'signed' && request.resource.data.status == 'signed' &&
+                        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['signatureUrl', 'signerName', 'choice', 'signedAt', 'editedAt', 'deviceInfo', 'userAgent']));
       
       allow create: if request.auth != null;
       
