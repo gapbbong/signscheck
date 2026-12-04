@@ -67,6 +67,27 @@ export default function Home() {
   const [parseMode, setParseMode] = useState<ParseMode>('auto');
   // 업로드 전에 직접 고른 나머지 유형(서명 1명형 / 학생·학부모 2명형 / 참석·불참+2명형)
   const [forcedKind, setForcedKind] = useState<DocKind | null>(null);
+  // 왼쪽 1단(최근 회의) 너비: 끌어서 조절, 브라우저에 기억
+  const [leftW, setLeftW] = useState(300);
+  const resizeRef = useRef<{ startX: number; startW: number } | null>(null);
+  useEffect(() => {
+    const saved = Number(localStorage.getItem('leftPanelW'));
+    if (saved >= 200 && saved <= 700) setLeftW(saved);
+  }, []);
+  const clampW = (w: number) => Math.min(700, Math.max(200, Math.round(w)));
+  const onResizeDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    resizeRef.current = { startX: e.clientX, startW: leftW };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+  const onResizeMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const r = resizeRef.current;
+    if (r) setLeftW(clampW(r.startW + e.clientX - r.startX));
+  };
+  const onResizeUp = () => {
+    if (resizeRef.current) { try { localStorage.setItem('leftPanelW', String(leftW)); } catch { /* 저장소 사용 불가 */ } }
+    resizeRef.current = null;
+  };
+  const resetLeftW = () => { setLeftW(300); try { localStorage.setItem('leftPanelW', '300'); } catch { /* 저장소 사용 불가 */ } };
   const [detectedMode, setDetectedMode] = useState<'signature' | 'roster' | null>(null);
 
   // [New] Latest signature offset reported by PDFPreview, so 파일 닫기 can persist
@@ -989,8 +1010,9 @@ export default function Home() {
         </div>
       </header>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '240px 1fr 240px', flex: 1, overflow: 'hidden' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: `${leftW}px 1fr 240px`, flex: 1, overflow: 'hidden' }}>
 
+        <div style={{ position: 'relative', height: '100%', minWidth: 0, overflow: 'hidden' }}>
         <aside className="custom-sidebar-scroll" style={{
           borderRight: '1px solid hsla(var(--glass-border) / 0.3)',
           padding: '1rem',
@@ -1011,6 +1033,14 @@ export default function Home() {
             <OverviewPanel onSelectMeeting={handleSelectMeeting} currentMeetingId={meetingId} />
           </div>
         </aside>
+        <div
+          onPointerDown={onResizeDown} onPointerMove={onResizeMove} onPointerUp={onResizeUp} onPointerCancel={onResizeUp} onDoubleClick={resetLeftW}
+          title="끌어서 너비 조절 (더블클릭: 원래대로)" role="separator" aria-orientation="vertical"
+          style={{ position: 'absolute', top: 0, right: 0, width: 10, height: '100%', cursor: 'col-resize', touchAction: 'none', zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+        >
+          <div style={{ width: 4, height: 48, borderRadius: 2, background: '#94a3b8' }} />
+        </div>
+        </div>
 
         <section style={{ backgroundColor: '#0f172a', padding: '0.75rem 1.5rem 1rem', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'flex-start', overflow: 'hidden' }}>
           <div style={{ width: '100%', height: '100%', position: 'relative' }}>
