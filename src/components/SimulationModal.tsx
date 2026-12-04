@@ -11,7 +11,9 @@ interface SimulationModalProps {
     fileName?: string;
 }
 
-export default function SimulationModal({ isOpen, onClose, links, fileName }: SimulationModalProps) {
+export default function SimulationModal({ isOpen, onClose, links, fileName: rawFileName }: SimulationModalProps) {
+    // 학생에게 보내는 메시지이므로 .pdf 같은 확장자는 뺀다
+    const fileName = rawFileName?.replace(/\.[A-Za-z0-9]{1,5}$/, '').trim();
     const { showToast } = useNotification();
     // Add effect to handle ESC key
     useEffect(() => {

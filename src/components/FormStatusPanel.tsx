@@ -18,8 +18,10 @@ interface Props {
 }
 
 /** 학생·보호자 서명 현황 표 + 링크 복사/CSV (PDF 서식형 공용) */
-export default function FormStatusPanel({ title, rows, requireOrder, showChoice, onRefresh, onNew }: Props) {
+export default function FormStatusPanel({ title: rawTitle, rows, requireOrder, showChoice, onRefresh, onNew }: Props) {
     const { showToast } = useNotification();
+    // 학생에게 보내는 메시지이므로 확장자와 "(8명)" 같은 인원 표시는 뺀다 (CSV 파일명 등은 원래 이름 유지)
+    const title = rawTitle.replace(/\.[A-Za-z0-9]{1,5}$/, '').replace(/\s*\(\d+명\)\s*$/, '').trim();
     const [onlyPending, setOnlyPending] = useState(false);
     const origin = typeof window !== 'undefined' ? window.location.origin : '';
 
@@ -47,7 +49,7 @@ export default function FormStatusPanel({ title, rows, requireOrder, showChoice,
             r.student?.status === 'signed' ? '완료' : '대기', r.student?.choice ?? '', r.student ? link(r.student.id) : '',
             r.guardian?.status === 'signed' ? '완료' : '대기', r.guardian ? link(r.guardian.id) : ''].join(','));
         const blob = new Blob(['﻿' + [head, ...body].join('\n')], { type: 'text/csv;charset=utf-8' });
-        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${title}_링크_현황.csv`; a.click();
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `${rawTitle}_링크_현황.csv`; a.click();
         URL.revokeObjectURL(a.href);
     };
 
