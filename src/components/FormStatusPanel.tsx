@@ -32,6 +32,13 @@ export default function FormStatusPanel({ title, rows, requireOrder, showChoice,
     const link = (id: string) => `${origin}/pdf-sign/${id}`;
     const lines = (role: WaiverRole) =>
         shown.map(r => { const q = r[role]; return q ? `${r.grade}-${r.classNo}-${r.number} ${r.name}\t${link(q.id)}` : ''; }).filter(Boolean).join('\n');
+    // 학생 1명에게 보낼 안내문: 학생 링크 + 부모님(보호자) 링크를 한 묶음으로
+    const pairText = (r: WaiverStudentRow) => [
+        `[${r.name} 학생 서명 요청]`,
+        r.student ? `■ 학생 서명: ${link(r.student.id)}` : '',
+        r.guardian ? `■ 부모님(보호자) 서명: ${link(r.guardian.id)}` : '',
+    ].filter(Boolean).join('\n');
+    const allPairs = () => shown.map(pairText).join('\n\n');
     const badge = (s?: string) => <span style={{ fontSize: '1rem', fontWeight: 700, color: s === 'signed' ? '#34d399' : '#fbbf24' }}>{s === 'signed' ? '✓ 완료' : '· 대기'}</span>;
 
     const downloadCsv = () => {
@@ -53,6 +60,7 @@ export default function FormStatusPanel({ title, rows, requireOrder, showChoice,
                     <label style={{ ...btnGhost, display: 'flex', gap: '0.3rem', alignItems: 'center' }}>
                         <input type="checkbox" checked={onlyPending} onChange={e => setOnlyPending(e.target.checked)} />미완료만
                     </label>
+                    <button style={{ ...btnGhost, background: '#1d4ed8', borderColor: '#1d4ed8', fontWeight: 700 }} onClick={() => copy(allPairs(), `학생+부모님 링크를 ${shown.length}명 분 복사했습니다.`)}>학생+부모님 링크 한 번에 복사</button>
                     <button style={btnGhost} onClick={() => copy(lines('student'), '학생 링크를 복사했습니다.')}>학생 링크 전체 복사</button>
                     <button style={btnGhost} onClick={() => copy(lines('guardian'), '보호자 링크를 복사했습니다.')}>보호자 링크 전체 복사</button>
                     <button style={btnGhost} onClick={downloadCsv}>CSV 저장</button>
@@ -64,7 +72,7 @@ export default function FormStatusPanel({ title, rows, requireOrder, showChoice,
                     <thead>
                         <tr style={{ color: '#ffffff', textAlign: 'left', borderBottom: '1px solid #334155' }}>
                             <th style={{ padding: '0.4rem' }}>학년-반-번호</th><th>이름</th>
-                            <th>{ROLE_LABEL.student}</th>{showChoice && <th>참여</th>}<th></th><th>{ROLE_LABEL.guardian}</th><th></th><th></th>
+                            <th>{ROLE_LABEL.student}</th>{showChoice && <th>참여</th>}<th></th><th>{ROLE_LABEL.guardian}</th><th></th><th>함께 보내기</th><th></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -77,6 +85,7 @@ export default function FormStatusPanel({ title, rows, requireOrder, showChoice,
                                 <td>{r.student && <button style={btnGhost} onClick={() => copy(link(r.student!.id))}>링크</button>}</td>
                                 <td>{badge(r.guardian?.status)}</td>
                                 <td>{r.guardian && <button style={btnGhost} onClick={() => copy(link(r.guardian!.id))}>링크</button>}</td>
+                                <td><button style={{ ...btnGhost, background: '#1d4ed8', borderColor: '#1d4ed8', fontWeight: 700 }} onClick={() => copy(pairText(r), `${r.name} 학생+부모님 링크를 복사했습니다.`)}>학생+부모님 복사</button></td>
                                 <td>{r.student && <a href={link(r.student.id)} target="_blank" rel="noopener noreferrer" style={{ color: '#dbeafe', fontSize: '1rem' }}>문서 확인·PDF 저장</a>}</td>
                             </tr>
                         ))}
