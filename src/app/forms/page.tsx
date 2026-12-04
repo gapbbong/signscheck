@@ -20,11 +20,11 @@ export default function FormsHome() {
         getRecentWaiverForms(user.uid).then(setRecent).catch(console.error);
     }, [user]);
 
-    if (loading) return <div style={{ padding: '2rem', color: '#cbd5e1' }}>불러오는 중...</div>;
+    if (loading) return <div style={{ padding: '2rem', color: '#ffffff' }}>불러오는 중...</div>;
     return (
-        <div style={{ minHeight: '100vh', color: '#e2e8f0', background: '#0f172a' }}>
+        <div style={{ minHeight: '100vh', color: '#ffffff', background: '#0f172a' }}>
             <header style={{ padding: '0.8rem 1.5rem', borderBottom: '1px solid #334155', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                <Link href="/" style={{ color: '#93c5fd', textDecoration: 'none', fontSize: '0.9rem' }}>← SignsCheck</Link>
+                <Link href="/" style={{ color: '#dbeafe', textDecoration: 'none', fontSize: '0.9rem' }}>← SignsCheck</Link>
                 <h1 style={{ fontSize: '1.1rem', margin: 0 }}>학생·보호자 서명</h1>
             </header>
             <main style={{ maxWidth: 1000, margin: '0 auto', padding: '1.25rem', display: 'grid', gap: '1.25rem' }}>
@@ -33,7 +33,7 @@ export default function FormsHome() {
                         <Link key={c.href} href={c.href} style={{ textDecoration: 'none', color: 'inherit', background: 'rgba(30,41,59,0.7)', border: '1px solid #334155', borderRadius: '0.9rem', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                             <span style={{ fontSize: '1.8rem' }}>{c.icon}</span>
                             <b>{c.title}</b>
-                            <span style={{ fontSize: '0.85rem', color: '#94a3b8', lineHeight: 1.6 }}>{c.desc}</span>
+                            <span style={{ fontSize: '0.85rem', color: '#ffffff', lineHeight: 1.6 }}>{c.desc}</span>
                         </Link>
                     ))}
                 </div>
@@ -43,7 +43,7 @@ export default function FormsHome() {
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                             {recent.map(r => (
                                 <Link key={r.id} href={r.formType === 'waiver' ? `/forms/waiver?id=${r.id}` : `/forms/pdf?id=${r.id}`}
-                                    style={{ color: '#cbd5e1', border: '1px solid #475569', borderRadius: '0.5rem', padding: '0.4rem 0.7rem', fontSize: '0.8125rem', textDecoration: 'none' }}>
+                                    style={{ color: '#ffffff', border: '1px solid #94a3b8', borderRadius: '0.5rem', padding: '0.4rem 0.7rem', fontSize: '0.8125rem', textDecoration: 'none' }}>
                                     {r.fileName} · {r.createdAt ? new Date(r.createdAt).toLocaleDateString('ko-KR') : ''}
                                 </Link>
                             ))}

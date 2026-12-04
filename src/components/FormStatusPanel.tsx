@@ -5,7 +5,7 @@ import { useNotification } from '@/lib/NotificationContext';
 import { WaiverStudentRow } from '@/lib/waiver-service';
 import { ROLE_LABEL, WaiverRole } from '@/lib/waiver-form';
 
-const btnGhost: React.CSSProperties = { background: 'transparent', color: '#cbd5e1', border: '1px solid #475569', borderRadius: '0.5rem', padding: '0.4rem 0.7rem', fontSize: '0.8125rem', cursor: 'pointer', whiteSpace: 'nowrap' };
+const btnGhost: React.CSSProperties = { background: 'transparent', color: '#ffffff', border: '1px solid #94a3b8', borderRadius: '0.5rem', padding: '0.4rem 0.7rem', fontSize: '0.8125rem', cursor: 'pointer', whiteSpace: 'nowrap' };
 
 interface Props {
     formId: string;
@@ -62,7 +62,7 @@ export default function FormStatusPanel({ title, rows, requireOrder, showChoice,
             <div style={{ overflowX: 'auto' }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem' }}>
                     <thead>
-                        <tr style={{ color: '#94a3b8', textAlign: 'left', borderBottom: '1px solid #334155' }}>
+                        <tr style={{ color: '#ffffff', textAlign: 'left', borderBottom: '1px solid #334155' }}>
                             <th style={{ padding: '0.4rem' }}>학년-반-번호</th><th>이름</th>
                             <th>{ROLE_LABEL.student}</th>{showChoice && <th>참여</th>}<th></th><th>{ROLE_LABEL.guardian}</th><th></th><th></th>
                         </tr>
@@ -77,7 +77,7 @@ export default function FormStatusPanel({ title, rows, requireOrder, showChoice,
                                 <td>{r.student && <button style={btnGhost} onClick={() => copy(link(r.student!.id))}>링크</button>}</td>
                                 <td>{badge(r.guardian?.status)}</td>
                                 <td>{r.guardian && <button style={btnGhost} onClick={() => copy(link(r.guardian!.id))}>링크</button>}</td>
-                                <td>{r.student && <a href={link(r.student.id)} target="_blank" rel="noopener noreferrer" style={{ color: '#93c5fd', fontSize: '0.8125rem' }}>문서 보기</a>}</td>
+                                <td>{r.student && <a href={link(r.student.id)} target="_blank" rel="noopener noreferrer" style={{ color: '#dbeafe', fontSize: '0.8125rem' }}>문서 보기</a>}</td>
                             </tr>
                         ))}
                     </tbody>

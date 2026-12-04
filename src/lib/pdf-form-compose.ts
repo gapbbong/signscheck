@@ -15,7 +15,7 @@ export interface ComposeValues {
     choice?: string | null;
     texts?: Partial<Record<TextKey, string>>;
     /** 지금 서명/선택해야 하는 쪽을 초록 점선으로 안내 */
-    highlight?: FormRole | null;
+    highlight?: FormRole | 'all' | null;
     /** true면 서명을 펜 종류(색·굵기·진하기)가 무작위인 것처럼 바꿔 그린다. PDF 저장 때만 사용 */
     naturalInk?: boolean;
 }
@@ -81,7 +81,7 @@ export async function composePage(
                 ctx.globalCompositeOperation = 'multiply';
                 ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
                 ctx.restore();
-            } else if (values.highlight === f.role) {
+            } else if (values.highlight === 'all' || values.highlight === f.role) {
                 ctx.save();
                 ctx.fillStyle = 'rgba(16,185,129,0.10)';
                 ctx.strokeStyle = '#10b981';
@@ -94,7 +94,7 @@ export async function composePage(
         } else if (f.kind === 'choice') {
             for (const o of f.options) {
                 const selected = values.choice === o.label;
-                const hint = !values.choice && values.highlight === f.role;
+                const hint = !values.choice && (values.highlight === 'all' || values.highlight === f.role);
                 if (!selected && !hint) continue;
                 ctx.save();
                 ctx.beginPath();
@@ -106,7 +106,8 @@ export async function composePage(
                 ctx.restore();
             }
         } else {
-            const text = values.texts?.[f.key];
+            let text = values.texts?.[f.key];
+            if (text && f.skipChars) text = text.slice(f.skipChars);
             if (!text) continue;
             ctx.save();
             ctx.fillStyle = '#111827';

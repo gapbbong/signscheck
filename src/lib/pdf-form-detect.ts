@@ -13,7 +13,7 @@ export interface ChoiceOption { label: string; cx: number; cy: number; }
 export interface ChoiceField { id: 'choice'; kind: 'choice'; role: 'student'; options: ChoiceOption[]; r: number; }
 export type TextKey = 'studentNo' | 'name' | 'month' | 'day';
 /** x는 글자 시작(left) 또는 칸 가운데(center), cy는 줄 세로 중앙 */
-export interface TextField { id: string; kind: 'text'; key: TextKey; x: number; cy: number; align: 'left' | 'center'; size: number; }
+export interface TextField { id: string; kind: 'text'; key: TextKey; x: number; cy: number; align: 'left' | 'center'; size: number; /** 서식에 앞자리가 이미 인쇄된 경우(예: 학번: 3) 그만큼 앞 글자를 건너뛴다 */ skipChars?: number; }
 export type FormField = SignField | ChoiceField | TextField;
 
 export interface FormLayout { pageWidth: number; pageHeight: number; fields: FormField[]; }
@@ -84,7 +84,7 @@ function detectSignFields(lines: Line[]): SignField[] {
             const marker = span(line, start, start + m[0].length);
             const before = start > 0 ? span(line, start - 1, start) : { x0: marker.x0, x1: marker.x0 };
             const gap = marker.x0 - before.x1;
-            const h = 20;
+            const h = 17; // 학생·보호자 줄 간격(약 18pt)보다 작게
             let x: number, w: number;
             const blank = gap >= 40;
             if (gap >= 40) {
@@ -144,7 +144,14 @@ function detectTextFields(lines: Line[]): TextField[] {
             if (!m || out.some(f => f.key === key)) continue;
             if (key === 'name' && /성명.*학년반/.test(line.compact)) continue;
             const e = span(line, m.index, m.index + m[0].length);
-            out.push({ id: `text-${key}`, kind: 'text', key, x: e.x1 + 4, cy: line.yc, align: 'left', size: 11 });
+            // 학번 칸에 "3"처럼 앞자리가 이미 인쇄돼 있으면 그 뒤에서 시작하고 그 글자는 건너뛴다
+            const printed = key === 'studentNo' ? /^\d{1,3}/.exec(line.compact.slice(m.index + m[0].length)) : null;
+            if (printed) {
+                const last = span(line, m.index + m[0].length + printed[0].length - 1, m.index + m[0].length + printed[0].length);
+                out.push({ id: `text-${key}`, kind: 'text', key, x: last.x1 + 1, cy: line.yc, align: 'left', size: 11, skipChars: printed[0].length });
+            } else {
+                out.push({ id: `text-${key}`, kind: 'text', key, x: e.x1 + 4, cy: line.yc, align: 'left', size: 11 });
+            }
         }
         // "2026. . ." 처럼 월·일이 비어 있는 날짜
         const d = /(\d{4})\.\.\./.exec(line.compact);
@@ -152,6 +159,13 @@ function detectTextFields(lines: Line[]): TextField[] {
             const dots = [0, 1, 2].map(k => span(line, d.index + 4 + k, d.index + 5 + k));
             out.push({ id: 'text-month', kind: 'text', key: 'month', x: (dots[0].x1 + dots[1].x0) / 2, cy: line.yc, align: 'center', size: 11 });
             out.push({ id: 'text-day', kind: 'text', key: 'day', x: (dots[1].x1 + dots[2].x0) / 2, cy: line.yc, align: 'center', size: 11 });
+        }
+        // "12월 일" 처럼 월은 찍혀 있고 일만 비어 있는 날짜
+        const md = /(\d{1,2})월일/.exec(line.compact);
+        if (md && !out.some(f => f.key === 'day')) {
+            const mo = span(line, md.index + md[1].length, md.index + md[1].length + 1);
+            const il = span(line, md.index + md[1].length + 1, md.index + md[1].length + 2);
+            if (il.x0 - mo.x1 > 8) out.push({ id: 'text-day', kind: 'text', key: 'day', x: (mo.x1 + il.x0) / 2, cy: line.yc, align: 'center', size: 11 });
         }
     }
     return out;
@@ -180,15 +194,17 @@ export function extractIdentity(items: TextItem[]): Identity | null {
 }
 
 /** 교사가 화살표로 보정한 값(포인트)을 레이아웃에 반영 */
-export function applyNudges(layout: FormLayout, nudges: Record<string, { dx: number; dy: number }>): FormLayout {
+export type Nudge = { dx: number; dy: number; /** 크기 배율(1=원래 크기) */ k?: number };
+export function applyNudges(layout: FormLayout, nudges: Record<string, Nudge>): FormLayout {
     return {
         ...layout,
         fields: layout.fields.map(f => {
             const n = nudges[f.id];
             if (!n) return f;
-            if (f.kind === 'sign') return { ...f, x: f.x + n.dx, y: f.y + n.dy };
-            if (f.kind === 'choice') return { ...f, options: f.options.map(o => ({ ...o, cx: o.cx + n.dx, cy: o.cy + n.dy })) };
-            return { ...f, x: f.x + n.dx, cy: f.cy + n.dy };
+            const k = n.k ?? 1;
+            if (f.kind === 'sign') return { ...f, x: f.x + n.dx - (f.w * k - f.w) / 2, y: f.y + n.dy - (f.h * k - f.h) / 2, w: f.w * k, h: f.h * k };
+            if (f.kind === 'choice') return { ...f, r: f.r * k, options: f.options.map(o => ({ ...o, cx: o.cx + n.dx, cy: o.cy + n.dy })) };
+            return { ...f, x: f.x + n.dx, cy: f.cy + n.dy, size: f.size * k };
         }),
     };
 }
