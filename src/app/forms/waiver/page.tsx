@@ -13,10 +13,10 @@ import {
 } from '@/lib/waiver-service';
 
 const card: React.CSSProperties = { background: 'rgba(30,41,59,0.7)', border: '1px solid #334155', borderRadius: '0.9rem', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.8rem' };
-const input: React.CSSProperties = { background: '#0f172a', color: '#ffffff', border: '1px solid #94a3b8', borderRadius: '0.5rem', padding: '0.55rem 0.7rem', fontSize: '0.9rem', width: '100%', boxSizing: 'border-box' };
-const label: React.CSSProperties = { fontSize: '0.8125rem', color: '#ffffff', display: 'flex', flexDirection: 'column', gap: '0.25rem' };
-const btnPrimary: React.CSSProperties = { background: '#1d4ed8', color: '#fff', border: 'none', borderRadius: '0.6rem', padding: '0.8rem 1.2rem', fontWeight: 700, fontSize: '1rem', cursor: 'pointer' };
-const btnGhost: React.CSSProperties = { background: 'transparent', color: '#ffffff', border: '1px solid #94a3b8', borderRadius: '0.5rem', padding: '0.4rem 0.7rem', fontSize: '0.8125rem', cursor: 'pointer', whiteSpace: 'nowrap' };
+const input: React.CSSProperties = { background: '#0f172a', color: '#ffffff', border: '1px solid #94a3b8', borderRadius: '0.5rem', padding: '0.55rem 0.7rem', fontSize: '1rem', width: '100%', boxSizing: 'border-box' };
+const label: React.CSSProperties = { fontSize: '1rem', color: '#ffffff', display: 'flex', flexDirection: 'column', gap: '0.25rem' };
+const btnPrimary: React.CSSProperties = { background: '#1d4ed8', color: '#fff', border: 'none', borderRadius: '0.6rem', padding: '0.8rem 1.2rem', fontWeight: 700, fontSize: '1.125rem', cursor: 'pointer' };
+const btnGhost: React.CSSProperties = { background: 'transparent', color: '#ffffff', border: '1px solid #94a3b8', borderRadius: '0.5rem', padding: '0.4rem 0.7rem', fontSize: '1rem', cursor: 'pointer', whiteSpace: 'nowrap' };
 
 export default function WaiverHostPage() {
     const { user, loading: authLoading, signInWithGoogle } = useAuth();
@@ -113,7 +113,7 @@ export default function WaiverHostPage() {
     };
 
     const badge = (s?: string) => (
-        <span style={{ fontSize: '0.8125rem', fontWeight: 700, color: s === 'signed' ? '#34d399' : '#fbbf24' }}>{s === 'signed' ? '✓ 완료' : '· 대기'}</span>
+        <span style={{ fontSize: '1rem', fontWeight: 700, color: s === 'signed' ? '#34d399' : '#fbbf24' }}>{s === 'signed' ? '✓ 완료' : '· 대기'}</span>
     );
 
     const previewStudent = roster.students[0] ?? { grade: 3, classNo: 4, number: 8, name: '박민혁' };
@@ -123,8 +123,8 @@ export default function WaiverHostPage() {
     return (
         <div style={{ minHeight: '100vh', color: '#ffffff', background: '#0f172a' }}>
             <header style={{ padding: '0.8rem 1.5rem', borderBottom: '1px solid #334155', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                <Link href="/forms" style={{ color: '#dbeafe', textDecoration: 'none', fontSize: '0.9rem' }}>← 서식 선택</Link>
-                <h1 style={{ fontSize: '1.1rem', margin: 0 }}>성적 이의신청 포기원 · 개인 서식형</h1>
+                <Link href="/forms" style={{ color: '#dbeafe', textDecoration: 'none', fontSize: '1rem' }}>← 서식 선택</Link>
+                <h1 style={{ fontSize: '1.25rem', margin: 0 }}>성적 이의신청 포기원 · 개인 서식형</h1>
             </header>
 
             {!user ? (
@@ -136,7 +136,7 @@ export default function WaiverHostPage() {
                 <main style={{ maxWidth: 1100, margin: '0 auto', padding: '1.25rem', display: 'grid', gap: '1.25rem' }}>
                     {recent.length > 0 && (
                         <section style={card}>
-                            <b style={{ fontSize: '0.9rem' }}>이전에 만든 서식</b>
+                            <b style={{ fontSize: '1rem' }}>이전에 만든 서식</b>
                             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                                 {recent.map(r => (
                                     <button key={r.id} style={{ ...btnGhost, borderColor: r.id === formId ? '#3b82f6' : '#475569' }} onClick={() => (r.formType === 'pdfform' ? (window.location.href = `/forms/pdf?id=${r.id}`) : openForm(r.id))}>
@@ -164,19 +164,19 @@ export default function WaiverHostPage() {
 
                             <section style={card}>
                                 <b>2. 학생 명단</b>
-                                <div style={{ fontSize: '0.8125rem', color: '#ffffff' }}>
+                                <div style={{ fontSize: '1rem', color: '#ffffff' }}>
                                     한 줄에 한 명. 엑셀에서 <b>학년·반·번호·이름</b> 열을 복사해 붙여넣거나 CSV/TXT 파일을 불러오세요. (예: <code>3 4 8 박민혁</code>, <code>3408 박민혁</code>, <code>3408박민혁</code>)
                                 </div>
                                 <textarea style={{ ...input, minHeight: 140, fontFamily: 'monospace' }} value={rosterText} onChange={e => setRosterText(e.target.value)} placeholder={'3\t4\t8\t박민혁\n3\t4\t9\t김하늘'} />
                                 <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', flexWrap: 'wrap' }}>
                                     <input ref={fileRef} type="file" accept=".csv,.txt,.tsv,text/plain" style={{ display: 'none' }} onChange={e => handleFile(e.target.files?.[0])} />
                                     <button style={btnGhost} onClick={() => fileRef.current?.click()}>파일 불러오기</button>
-                                    <span style={{ fontSize: '0.85rem', color: roster.errors.length ? '#f87171' : '#34d399' }}>
+                                    <span style={{ fontSize: '1rem', color: roster.errors.length ? '#f87171' : '#34d399' }}>
                                         인식 {roster.students.length}명{roster.errors.length ? ` · 오류 ${roster.errors.length}줄` : ''}
                                     </span>
                                 </div>
                                 {roster.errors.length > 0 && (
-                                    <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.8125rem', color: '#fee2e2' }}>
+                                    <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '1rem', color: '#fee2e2' }}>
                                         {roster.errors.slice(0, 8).map(er => <li key={er.line}>{er.line}번째 줄 “{er.text}” — {er.reason}</li>)}
                                         {roster.errors.length > 8 && <li>… 외 {roster.errors.length - 8}건</li>}
                                     </ul>
@@ -200,7 +200,7 @@ export default function WaiverHostPage() {
                     {formId && (
                         <section style={card}>
                             <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.6rem', alignItems: 'center' }}>
-                                <b>서명 현황 — 완료 {doneCount} / {rows.length}명 {requireOrder && <span style={{ color: '#ffffff', fontWeight: 400, fontSize: '0.8125rem' }}>(학생 → 보호자 순서)</span>}</b>
+                                <b>서명 현황 — 완료 {doneCount} / {rows.length}명 {requireOrder && <span style={{ color: '#ffffff', fontWeight: 400, fontSize: '1rem' }}>(학생 → 보호자 순서)</span>}</b>
                                 <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
                                     <button style={btnGhost} onClick={() => refresh(formId)}>↻ 새로고침</button>
                                     <label style={{ ...btnGhost, display: 'flex', gap: '0.3rem', alignItems: 'center' }}>
@@ -213,7 +213,7 @@ export default function WaiverHostPage() {
                                 </div>
                             </div>
                             <div style={{ overflowX: 'auto' }}>
-                                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.88rem' }}>
+                                <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '1rem' }}>
                                     <thead>
                                         <tr style={{ color: '#ffffff', textAlign: 'left', borderBottom: '1px solid #334155' }}>
                                             <th style={{ padding: '0.4rem' }}>학년-반-번호</th><th>이름</th>

@@ -34,7 +34,7 @@ export default function LoginModal() {
                 <p style={{ color: '#cbd5e1', marginBottom: '1rem', lineHeight: 1.6 }}>
                     <b>서명 요청을 만들려면 로그인이 필요합니다.</b>
                 </p>
-                <p style={{ color: '#94a3b8', fontSize: '0.9rem', marginBottom: '2rem', lineHeight: 1.7, textAlign: 'left' }}>
+                <p style={{ color: '#94a3b8', fontSize: '1rem', marginBottom: '2rem', lineHeight: 1.7, textAlign: 'left' }}>
                     회의록·참석자 명단 등 <b style={{ color: '#cbd5e1' }}>민감한 정보를 안전하게 보호</b>하기 위해 로그인이 필요합니다.<br />
                     로그인하면 내가 만든 회의·서명 기록이 <b style={{ color: '#cbd5e1' }}>내 계정에만 연결</b>되어, 다른 사람은 볼 수 없습니다.
                 </p>
@@ -49,11 +49,11 @@ export default function LoginModal() {
                         overflow: 'hidden'
                     }}
                 >
-                    <span style={{ fontSize: '1.2rem', marginRight: '0.5rem' }}>G</span>
+                    <span style={{ fontSize: '1.375rem', marginRight: '0.5rem' }}>G</span>
                     구글 계정으로 로그인
                 </button>
 
-                <p style={{ fontSize: '0.8125rem', color: '#64748b', marginTop: '1.5rem' }}>
+                <p style={{ fontSize: '1rem', color: '#64748b', marginTop: '1.5rem' }}>
                     회의 주최자(교직원) 전용 · 참석자는 로그인 없이 서명 가능합니다
                 </p>
             </div>

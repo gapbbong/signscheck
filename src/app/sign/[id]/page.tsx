@@ -496,7 +496,7 @@ export default function SignPage() {
     return (
         <div style={{ minHeight: '100vh', backgroundColor: '#f8fafc', display: 'flex', flexDirection: 'column', color: '#0f172a' }}>
             <header style={{ padding: '1.5rem', borderBottom: '1px solid #e2e8f0', backgroundColor: '#fff', textAlign: 'center' }}>
-                <h1 style={{ fontSize: '1.25rem', fontWeight: 'bold', color: '#3b82f6' }}>
+                <h1 style={{ fontSize: '1.438rem', fontWeight: 'bold', color: '#3b82f6' }}>
                     {requestData.name}님에게 서명 요청 왔습니다.
                 </h1>
             </header>
@@ -523,23 +523,23 @@ export default function SignPage() {
                 {submitted && (
                     <div style={{ backgroundColor: '#ecfdf5', border: '1px solid #10b981', padding: '1.5rem', borderRadius: '1rem', textAlign: 'center', display: 'flex', flexDirection: 'column', gap: '0.5rem', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.1)', position: 'relative' }}>
                         <div style={{ fontSize: '2rem' }}>✅</div>
-                        <h2 style={{ fontSize: '1.25rem', fontWeight: 'bold', color: '#065f46' }}>서명이 성공적으로 제출되었습니다!</h2>
-                        <a href="/" target="_blank" style={{ margin: '0.5rem 0', padding: '0.75rem', backgroundColor: '#3b82f6', color: '#fff', borderRadius: '0.5rem', textDecoration: 'none', fontWeight: 'bold', fontSize: '0.95rem', boxShadow: '0 2px 4px rgba(59,130,246,0.3)', transition: 'transform 0.2s', display: 'inline-block' }}>
+                        <h2 style={{ fontSize: '1.438rem', fontWeight: 'bold', color: '#065f46' }}>서명이 성공적으로 제출되었습니다!</h2>
+                        <a href="/" target="_blank" style={{ margin: '0.5rem 0', padding: '0.75rem', backgroundColor: '#3b82f6', color: '#fff', borderRadius: '0.5rem', textDecoration: 'none', fontWeight: 'bold', fontSize: '1rem', boxShadow: '0 2px 4px rgba(59,130,246,0.3)', transition: 'transform 0.2s', display: 'inline-block' }}>
                             🚀 나도 받아야 할 서명이 있다면? (무료 시작하기)
                         </a>
-                        <p style={{ color: '#047857', fontSize: '0.9rem' }}>아래 미리보기에서 서명 위치를 확인하실 수 있습니다. 확인 후 <b>이 창을 닫아주세요.</b></p>
-                        <span style={{ position: 'absolute', bottom: '5px', right: '10px', fontSize: '0.8125rem', color: '#10b981', opacity: 0.5 }}>v{process.env.NEXT_PUBLIC_APP_VERSION}</span>
+                        <p style={{ color: '#047857', fontSize: '1rem' }}>아래 미리보기에서 서명 위치를 확인하실 수 있습니다. 확인 후 <b>이 창을 닫아주세요.</b></p>
+                        <span style={{ position: 'absolute', bottom: '5px', right: '10px', fontSize: '1rem', color: '#10b981', opacity: 0.5 }}>v{process.env.NEXT_PUBLIC_APP_VERSION}</span>
                     </div>
                 )}
                 {/* 1. Main PDF Preview */}
                 <div style={{ backgroundColor: '#fff', padding: '1.5rem', borderRadius: '1rem', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', display: 'flex', flexDirection: 'column', gap: '0.8rem', position: 'relative' }}>
-                    <label style={{ fontSize: '0.9rem', fontWeight: 'bold', color: '#64748b' }}>
+                    <label style={{ fontSize: '1rem', fontWeight: 'bold', color: '#64748b' }}>
                         서명할 문서 확인 (Preview)
-                        <span style={{ color: '#ef4444', marginLeft: '8px', fontSize: '0.8125rem' }}>
+                        <span style={{ color: '#ef4444', marginLeft: '8px', fontSize: '1rem' }}>
                             {submitted ? "※ 서명 위치가 실제와 약간 차이가 있을 수 있습니다" : "※ 서명란은 페이지 맨 아래에 있습니다"}
                         </span>
                         {pdfDoc && !pdfLoadingError && (
-                            <span style={{ display: 'block', color: '#94a3b8', fontSize: '0.8125rem', marginTop: '2px', fontWeight: 'normal' }}>
+                            <span style={{ display: 'block', color: '#94a3b8', fontSize: '1rem', marginTop: '2px', fontWeight: 'normal' }}>
                                 손가락 두 개로 확대·축소, 더블탭으로 확대/원복
                             </span>
                         )}
@@ -585,7 +585,7 @@ export default function SignPage() {
                                     style={{ width: '100%', height: 'auto', display: 'block', borderRadius: '0.5rem' }}
                                 />
                                 {numPages > 1 && (
-                                    <span style={{ position: 'absolute', top: '6px', right: '8px', fontSize: '0.8125rem', color: '#94a3b8', backgroundColor: 'rgba(255,255,255,0.85)', padding: '1px 6px', borderRadius: '999px', pointerEvents: 'none' }}>
+                                    <span style={{ position: 'absolute', top: '6px', right: '8px', fontSize: '1rem', color: '#94a3b8', backgroundColor: 'rgba(255,255,255,0.85)', padding: '1px 6px', borderRadius: '999px', pointerEvents: 'none' }}>
                                         {idx + 1} / {numPages}
                                     </span>
                                 )}
@@ -645,13 +645,13 @@ export default function SignPage() {
                                 <button
                                     type="button"
                                     onClick={resetZoom}
-                                    style={{ width: '2.2rem', height: '2.2rem', borderRadius: '999px', border: '1px solid #e2e8f0', backgroundColor: 'rgba(255,255,255,0.95)', color: '#334155', fontSize: '0.8125rem', fontWeight: 'bold', boxShadow: '0 2px 6px rgba(0,0,0,0.15)', cursor: 'pointer' }}
+                                    style={{ width: '2.2rem', height: '2.2rem', borderRadius: '999px', border: '1px solid #e2e8f0', backgroundColor: 'rgba(255,255,255,0.95)', color: '#334155', fontSize: '1rem', fontWeight: 'bold', boxShadow: '0 2px 6px rgba(0,0,0,0.15)', cursor: 'pointer' }}
                                 >{Math.round(zoom * 100)}%</button>
                             )}
                             <button
                                 type="button"
                                 onClick={() => setZoom(z => Math.min(4, z + 0.5))}
-                                style={{ width: '2.2rem', height: '2.2rem', borderRadius: '999px', border: '1px solid #e2e8f0', backgroundColor: 'rgba(255,255,255,0.95)', color: '#334155', fontSize: '1.2rem', lineHeight: 1, boxShadow: '0 2px 6px rgba(0,0,0,0.15)', cursor: 'pointer' }}
+                                style={{ width: '2.2rem', height: '2.2rem', borderRadius: '999px', border: '1px solid #e2e8f0', backgroundColor: 'rgba(255,255,255,0.95)', color: '#334155', fontSize: '1.375rem', lineHeight: 1, boxShadow: '0 2px 6px rgba(0,0,0,0.15)', cursor: 'pointer' }}
                             >＋</button>
                             <button
                                 type="button"
@@ -660,7 +660,7 @@ export default function SignPage() {
                                     if (next === 1) setPan({ x: 0, y: 0 });
                                     return next;
                                 })}
-                                style={{ width: '2.2rem', height: '2.2rem', borderRadius: '999px', border: '1px solid #e2e8f0', backgroundColor: 'rgba(255,255,255,0.95)', color: '#334155', fontSize: '1.2rem', lineHeight: 1, boxShadow: '0 2px 6px rgba(0,0,0,0.15)', cursor: 'pointer' }}
+                                style={{ width: '2.2rem', height: '2.2rem', borderRadius: '999px', border: '1px solid #e2e8f0', backgroundColor: 'rgba(255,255,255,0.95)', color: '#334155', fontSize: '1.375rem', lineHeight: 1, boxShadow: '0 2px 6px rgba(0,0,0,0.15)', cursor: 'pointer' }}
                             >－</button>
                         </div>
                     )}
@@ -669,10 +669,10 @@ export default function SignPage() {
                 {/* 2. Attachment (Embedded) - Hide after submission */}
                 {requestData.attachmentUrl && !submitted && (
                     <div style={{ backgroundColor: '#fff', padding: '1.5rem', borderRadius: '1rem', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
-                        <label style={{ fontSize: '0.9rem', fontWeight: 'bold', color: '#64748b' }}>첨부파일 (안내문)</label>
+                        <label style={{ fontSize: '1rem', fontWeight: 'bold', color: '#64748b' }}>첨부파일 (안내문)</label>
                         <div style={{ width: '100%', minHeight: '100px', height: 'auto', maxHeight: '400px', backgroundColor: '#f8fafc', borderRadius: '0.5rem', border: '1px solid #e2e8f0', overflow: 'auto', padding: '1rem' }}>
                             {txtContent ? (
-                                <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontSize: '0.9rem', color: '#334155', fontFamily: 'inherit' }}>{txtContent}</pre>
+                                <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontSize: '1rem', color: '#334155', fontFamily: 'inherit' }}>{txtContent}</pre>
                             ) : requestData.attachmentUrl.toLowerCase().includes('.txt') ? (
                                 <div style={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '1rem' }}>
                                     <div style={{ color: '#94a3b8' }}>텍스트를 불러오고 있습니다...</div>
@@ -680,7 +680,7 @@ export default function SignPage() {
                                         href={requestData.attachmentUrl}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        style={{ padding: '0.5rem 1rem', backgroundColor: '#3b82f6', color: '#fff', borderRadius: '0.5rem', textDecoration: 'none', fontSize: '0.8125rem' }}
+                                        style={{ padding: '0.5rem 1rem', backgroundColor: '#3b82f6', color: '#fff', borderRadius: '0.5rem', textDecoration: 'none', fontSize: '1rem' }}
                                     >
                                         내용이 보이지 않으면 여기를 클릭 (새창)
                                     </a>
@@ -694,7 +694,7 @@ export default function SignPage() {
                             )}
                         </div>
                         <div style={{ textAlign: 'center', padding: '0.5rem' }}>
-                            <a href={requestData.attachmentUrl} download target="_blank" rel="noopener noreferrer" style={{ color: '#3b82f6', textDecoration: 'none', fontWeight: 'bold', fontSize: '0.9rem' }}>
+                            <a href={requestData.attachmentUrl} download target="_blank" rel="noopener noreferrer" style={{ color: '#3b82f6', textDecoration: 'none', fontWeight: 'bold', fontSize: '1rem' }}>
                                 💾 원본 다운로드
                             </a>
                         </div>
@@ -708,7 +708,7 @@ export default function SignPage() {
                 <footer style={{ padding: '1.5rem', backgroundColor: '#fff', borderTop: '1px solid #e2e8f0', position: 'sticky', bottom: 0, boxShadow: '0 -2px 8px rgba(0,0,0,0.06)' }}>
                     <button
                         onClick={() => setShowSignModal(true)}
-                        style={{ display: 'block', width: '100%', maxWidth: '1000px', margin: '0 auto', padding: '1rem', backgroundColor: '#3b82f6', color: '#fff', border: 'none', borderRadius: '0.75rem', fontSize: '1.1rem', fontWeight: 'bold', cursor: 'pointer', boxShadow: '0 2px 6px rgba(59,130,246,0.35)' }}
+                        style={{ display: 'block', width: '100%', maxWidth: '1000px', margin: '0 auto', padding: '1rem', backgroundColor: '#3b82f6', color: '#fff', border: 'none', borderRadius: '0.75rem', fontSize: '1.25rem', fontWeight: 'bold', cursor: 'pointer', boxShadow: '0 2px 6px rgba(59,130,246,0.35)' }}
                     >
                         ✔ 위 내용(첨부파일 포함) 모두 확인함 · 서명하기
                     </button>
@@ -727,10 +727,10 @@ export default function SignPage() {
                     >
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                             <div>
-                                <h3 style={{ fontSize: '1.15rem', fontWeight: 'bold', color: '#1e40af', margin: 0 }}>{requestData.name}님, 서명해 주세요</h3>
-                                <p style={{ fontSize: '0.85rem', color: '#64748b', margin: '0.35rem 0 0' }}>아래 칸에 꽉 차게 서명하거나, 내 도장 파일(PNG/JPG)을 올려 주세요.</p>
+                                <h3 style={{ fontSize: '1.313rem', fontWeight: 'bold', color: '#1e40af', margin: 0 }}>{requestData.name}님, 서명해 주세요</h3>
+                                <p style={{ fontSize: '1rem', color: '#64748b', margin: '0.35rem 0 0' }}>아래 칸에 꽉 차게 서명하거나, 내 도장 파일(PNG/JPG)을 올려 주세요.</p>
                             </div>
-                            <button onClick={() => setShowSignModal(false)} style={{ background: 'none', border: 'none', fontSize: '1.4rem', color: '#94a3b8', cursor: 'pointer', lineHeight: 1 }} aria-label="닫기">×</button>
+                            <button onClick={() => setShowSignModal(false)} style={{ background: 'none', border: 'none', fontSize: '1.625rem', color: '#94a3b8', cursor: 'pointer', lineHeight: 1 }} aria-label="닫기">×</button>
                         </div>
 
                         <div style={{ backgroundColor: '#f1f5f9', borderRadius: '0.75rem', border: '2px dashed #cbd5e1', overflow: 'hidden', position: 'relative', aspectRatio: '2.2 / 1' }}>
@@ -765,7 +765,7 @@ export default function SignPage() {
                                         img.src = saved;
                                     } else { showToast("저장된 서명이 없습니다.", "error"); }
                                 }}
-                                style={{ flex: 1, padding: '0.9rem 0.4rem', backgroundColor: '#eff6ff', color: '#3b82f6', border: '1px solid #bfdbfe', borderRadius: '0.75rem', fontSize: '0.85rem', fontWeight: 'bold', cursor: 'pointer' }}
+                                style={{ flex: 1, padding: '0.9rem 0.4rem', backgroundColor: '#eff6ff', color: '#3b82f6', border: '1px solid #bfdbfe', borderRadius: '0.75rem', fontSize: '1rem', fontWeight: 'bold', cursor: 'pointer' }}
                             >
                                 ↺ 이전 서명 불러오기
                             </button>
@@ -773,20 +773,20 @@ export default function SignPage() {
                             <button
                                 type="button"
                                 onClick={() => stampInputRef.current?.click()}
-                                style={{ flex: 1, padding: '0.9rem 0.4rem', backgroundColor: '#fef2f2', color: '#dc2626', border: '1px solid #fecaca', borderRadius: '0.75rem', fontSize: '0.85rem', fontWeight: 'bold', cursor: 'pointer' }}
+                                style={{ flex: 1, padding: '0.9rem 0.4rem', backgroundColor: '#fef2f2', color: '#dc2626', border: '1px solid #fecaca', borderRadius: '0.75rem', fontSize: '1rem', fontWeight: 'bold', cursor: 'pointer' }}
                             >
                                 🔖 도장 파일
                             </button>
                             <button
                                 onClick={handleClear}
-                                style={{ flex: 1, padding: '0.9rem 0.4rem', backgroundColor: '#f1f5f9', color: '#475569', border: '1px solid #cbd5e1', borderRadius: '0.75rem', fontSize: '0.85rem', fontWeight: 'bold', cursor: 'pointer' }}
+                                style={{ flex: 1, padding: '0.9rem 0.4rem', backgroundColor: '#f1f5f9', color: '#475569', border: '1px solid #cbd5e1', borderRadius: '0.75rem', fontSize: '1rem', fontWeight: 'bold', cursor: 'pointer' }}
                             >
                                 🧹 깨끗이(다시)
                             </button>
                             <button
                                 onClick={handleSubmit}
                                 disabled={!hasSigned}
-                                style={{ flex: 1.4, padding: '0.9rem 0.4rem', backgroundColor: hasSigned ? '#3b82f6' : '#94a3b8', color: '#fff', border: 'none', borderRadius: '0.75rem', fontSize: '0.9rem', fontWeight: 'bold', cursor: hasSigned ? 'pointer' : 'not-allowed' }}
+                                style={{ flex: 1.4, padding: '0.9rem 0.4rem', backgroundColor: hasSigned ? '#3b82f6' : '#94a3b8', color: '#fff', border: 'none', borderRadius: '0.75rem', fontSize: '1rem', fontWeight: 'bold', cursor: hasSigned ? 'pointer' : 'not-allowed' }}
                             >
                                 서명 제출하기
                             </button>

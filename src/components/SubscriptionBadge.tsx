@@ -39,7 +39,7 @@ export default function SubscriptionBadge() {
                 border: isPro ? 'none' : '1px solid rgba(255, 255, 255, 0.2)',
                 cursor: 'pointer',
                 transition: 'all 0.2s',
-                fontSize: '0.85rem',
+                fontSize: '1rem',
                 fontWeight: 600,
                 color: 'white'
             }}>
@@ -52,7 +52,7 @@ export default function SubscriptionBadge() {
                     <>
                         <span>🆓</span>
                         <span>Free</span>
-                        <span style={{ fontSize: '0.8125rem', opacity: 0.7 }}>→ 업그레이드</span>
+                        <span style={{ fontSize: '1rem', opacity: 0.7 }}>→ 업그레이드</span>
                     </>
                 )}
             </div>

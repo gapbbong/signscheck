@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { useAuth } from "@/lib/auth-context";
 import { useNotification } from "@/lib/NotificationContext";
 import { getRecentMeetings, deleteMeeting, Meeting } from "@/lib/meeting-service";
+import { getProgressByMeeting, DocProgress } from "@/lib/progress-service";
+import ProgressBar from "@/components/ProgressBar";
 
 interface Props {
     onSelectMeeting?: (meetingId: string, fileName: string) => void;
@@ -15,6 +17,7 @@ export default function OverviewPanel({ onSelectMeeting, currentMeetingId }: Pro
     const { confirm, showToast } = useNotification();
     const [meetings, setMeetings] = useState<Meeting[]>([]);
     const [loading, setLoading] = useState(false);
+    const [progress, setProgress] = useState<Record<string, DocProgress>>({});
 
     const fetchHistory = async () => {
         if (!user) return;
@@ -22,6 +25,7 @@ export default function OverviewPanel({ onSelectMeeting, currentMeetingId }: Pro
         const history = await getRecentMeetings(user.uid);
         setMeetings(history);
         setLoading(false);
+        getProgressByMeeting(user.uid).then(setProgress).catch(console.error);
     };
 
     useEffect(() => {
@@ -104,8 +108,8 @@ export default function OverviewPanel({ onSelectMeeting, currentMeetingId }: Pro
             `}</style>
 
             <div style={{ padding: '1.5rem', borderBottom: '1px solid hsla(var(--glass-border) / 0.5)' }}>
-                <h2 style={{ fontSize: '1.2rem', fontWeight: 600, color: '#f8fafc' }}>최근 회의</h2>
-                <p style={{ fontSize: '0.85rem', color: '#94a3b8' }}>History & Sessions</p>
+                <h2 style={{ fontSize: '1.375rem', fontWeight: 600, color: '#f8fafc' }}>최근 회의</h2>
+                <p style={{ fontSize: '1rem', color: '#94a3b8' }}>History & Sessions</p>
             </div>
 
             <div style={{ padding: '1rem' }}>
@@ -139,7 +143,7 @@ export default function OverviewPanel({ onSelectMeeting, currentMeetingId }: Pro
                                         height: '18px',
                                         backgroundColor: '#64748b', // Changed to grey to distinguish
                                         color: '#fff',
-                                        fontSize: '13px',
+                                        fontSize: '16px',
                                         fontWeight: 'bold',
                                         borderRadius: '4px',
                                         display: 'flex',
@@ -152,12 +156,15 @@ export default function OverviewPanel({ onSelectMeeting, currentMeetingId }: Pro
                                     </div>
                                 )}
 
-                                <div style={{ fontSize: '0.95rem', fontWeight: 500, color: '#e2e8f0', marginBottom: '0.3rem', paddingLeft: '10px', paddingRight: '20px' }}>
+                                <div style={{ fontSize: '1rem', fontWeight: 500, color: '#e2e8f0', marginBottom: '0.3rem', paddingLeft: '10px', paddingRight: '20px' }}>
                                     {meeting.fileName}
                                 </div>
-                                <div style={{ fontSize: '0.8125rem', color: '#94a3b8', display: 'flex', justifyContent: 'space-between', paddingLeft: '10px' }}>
+                                <div style={{ fontSize: '1rem', color: '#94a3b8', display: 'flex', justifyContent: 'space-between', paddingLeft: '10px' }}>
                                     <span>{formatDate(meeting.createdAt)}</span>
                                     {currentMeetingId === meeting.id && <span style={{ color: '#60a5fa' }}>Running ●</span>}
+                                </div>
+                                <div style={{ paddingLeft: '10px' }}>
+                                    <ProgressBar p={progress[meeting.id]} expectedPeople={(() => { try { return JSON.parse(meeting.attendees || '[]').length; } catch { return 0; } })()} />
                                 </div>
 
                                 {/* Delete Button */}
@@ -185,7 +192,7 @@ export default function OverviewPanel({ onSelectMeeting, currentMeetingId }: Pro
                 )}
 
                 {!loading && meetings.length === 0 && (
-                    <div style={{ textAlign: 'center', color: '#64748b', marginTop: '2rem', fontSize: '0.9rem' }}>
+                    <div style={{ textAlign: 'center', color: '#64748b', marginTop: '2rem', fontSize: '1rem' }}>
                         기록된 회의가 없습니다.
                     </div>
                 )}

@@ -114,7 +114,7 @@ export default function PricingPage() {
                     <h1 style={{ fontSize: '2.5rem', fontWeight: 'bold', color: 'white', marginBottom: '1rem' }}>
                         SignsUp 가격 플랜
                     </h1>
-                    <p style={{ fontSize: '1.1rem', color: '#94a3b8' }}>
+                    <p style={{ fontSize: '1.25rem', color: '#94a3b8' }}>
                         필요에 맞는 플랜을 선택하세요
                     </p>
                 </div>
@@ -129,10 +129,10 @@ export default function PricingPage() {
                         padding: '2rem',
                         color: 'white'
                     }}>
-                        <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '0.5rem' }}>Free</h2>
+                        <h2 style={{ fontSize: '1.75rem', fontWeight: 'bold', marginBottom: '0.5rem' }}>Free</h2>
                         <div style={{ fontSize: '2.5rem', fontWeight: 'bold', marginBottom: '1rem' }}>
                             ₩0
-                            <span style={{ fontSize: '1rem', fontWeight: 'normal', color: '#94a3b8' }}>/월</span>
+                            <span style={{ fontSize: '1.125rem', fontWeight: 'normal', color: '#94a3b8' }}>/월</span>
                         </div>
 
                         <ul style={{ listStyle: 'none', padding: 0, marginBottom: '2rem' }}>
@@ -185,30 +185,30 @@ export default function PricingPage() {
                             color: 'white',
                             padding: '0.25rem 0.75rem',
                             borderRadius: '1rem',
-                            fontSize: '0.8125rem',
+                            fontSize: '1rem',
                             fontWeight: 'bold'
                         }}>
                             추천
                         </div>
 
-                        <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '0.5rem' }}>Pro</h2>
+                        <h2 style={{ fontSize: '1.75rem', fontWeight: 'bold', marginBottom: '0.5rem' }}>Pro</h2>
                         <div style={{ fontSize: '2.5rem', fontWeight: 'bold', marginBottom: '1rem' }}>
                             ₩4,900
-                            <span style={{ fontSize: '1rem', fontWeight: 'normal', opacity: 0.8 }}>/월</span>
+                            <span style={{ fontSize: '1.125rem', fontWeight: 'normal', opacity: 0.8 }}>/월</span>
                         </div>
 
                         <ul style={{ listStyle: 'none', padding: 0, marginBottom: '2rem' }}>
                             <li style={{ padding: '0.5rem 0', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                                <span style={{ fontSize: '1.2rem' }}>✓</span> <strong>무제한 회의</strong>
+                                <span style={{ fontSize: '1.375rem' }}>✓</span> <strong>무제한 회의</strong>
                             </li>
                             <li style={{ padding: '0.5rem 0', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                                <span style={{ fontSize: '1.2rem' }}>✓</span> <strong>무제한 참석자</strong>
+                                <span style={{ fontSize: '1.375rem' }}>✓</span> <strong>무제한 참석자</strong>
                             </li>
                             <li style={{ padding: '0.5rem 0', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                                <span style={{ fontSize: '1.2rem' }}>✓</span> 템플릿 기능 (향후)
+                                <span style={{ fontSize: '1.375rem' }}>✓</span> 템플릿 기능 (향후)
                             </li>
                             <li style={{ padding: '0.5rem 0', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                                <span style={{ fontSize: '1.2rem' }}>✓</span> 우선 지원
+                                <span style={{ fontSize: '1.375rem' }}>✓</span> 우선 지원
                             </li>
                         </ul>
 
@@ -224,7 +224,7 @@ export default function PricingPage() {
                                 borderRadius: '0.5rem',
                                 cursor: isLoading ? 'not-allowed' : 'pointer',
                                 fontWeight: 'bold',
-                                fontSize: '1rem',
+                                fontSize: '1.125rem',
                                 opacity: isLoading ? 0.7 : 1
                             }}
                         >
@@ -235,7 +235,7 @@ export default function PricingPage() {
 
                 <div style={{ textAlign: 'center', marginTop: '3rem', color: '#94a3b8' }}>
                     <p>💳 카카오페이, 네이버페이, 토스페이, 신용카드 결제 가능</p>
-                    <p style={{ fontSize: '0.9rem', marginTop: '0.5rem' }}>언제든지 구독을 취소할 수 있습니다.</p>
+                    <p style={{ fontSize: '1rem', marginTop: '0.5rem' }}>언제든지 구독을 취소할 수 있습니다.</p>
                 </div>
             </div>
         </div>

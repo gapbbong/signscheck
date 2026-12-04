@@ -139,7 +139,7 @@ export default function AdminPage() {
                     padding: '1.5rem',
                     marginBottom: '2rem'
                 }}>
-                    <h2 style={{ fontSize: '1.25rem', fontWeight: 'bold', marginBottom: '1rem' }}>
+                    <h2 style={{ fontSize: '1.438rem', fontWeight: 'bold', marginBottom: '1rem' }}>
                         사용자 활동 통계
                     </h2>
                     <div style={{ overflowX: 'auto' }}>
@@ -155,12 +155,12 @@ export default function AdminPage() {
                             <tbody>
                                 {userStats.map(stat => (
                                     <tr key={stat.userId} style={{ borderBottom: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                                        <td style={{ padding: '0.75rem', fontSize: '0.85rem', fontFamily: 'monospace' }}>
+                                        <td style={{ padding: '0.75rem', fontSize: '1rem', fontFamily: 'monospace' }}>
                                             {stat.userId.slice(0, 8)}...
                                         </td>
                                         <td style={{ padding: '0.75rem' }}>{stat.totalMeetings}</td>
                                         <td style={{ padding: '0.75rem' }}>{stat.totalEvents}</td>
-                                        <td style={{ padding: '0.75rem', fontSize: '0.85rem' }}>
+                                        <td style={{ padding: '0.75rem', fontSize: '1rem' }}>
                                             {stat.lastActivity.toLocaleDateString('ko-KR')} {stat.lastActivity.toLocaleTimeString('ko-KR')}
                                         </td>
                                     </tr>
@@ -179,7 +179,7 @@ export default function AdminPage() {
                     padding: '1.5rem'
                 }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-                        <h2 style={{ fontSize: '1.25rem', fontWeight: 'bold' }}>
+                        <h2 style={{ fontSize: '1.438rem', fontWeight: 'bold' }}>
                             이벤트 로그 ({filteredEvents.length})
                         </h2>
                         <select
@@ -208,18 +208,18 @@ export default function AdminPage() {
                                 style={{
                                     padding: '0.75rem',
                                     borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
-                                    fontSize: '0.85rem'
+                                    fontSize: '1rem'
                                 }}
                             >
                                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
                                     <span style={{ fontWeight: 600 }}>
                                         {getEventIcon(event.eventType)} {getEventLabel(event.eventType)}
                                     </span>
-                                    <span style={{ color: '#94a3b8', fontSize: '0.8125rem' }}>
+                                    <span style={{ color: '#94a3b8', fontSize: '1rem' }}>
                                         {event.timestamp.toDate().toLocaleString('ko-KR')}
                                     </span>
                                 </div>
-                                <div style={{ color: '#94a3b8', fontSize: '0.8125rem' }}>
+                                <div style={{ color: '#94a3b8', fontSize: '1rem' }}>
                                     User: {event.userId.slice(0, 8)}...
                                     {event.metadata.attendeeCount && ` | ${event.metadata.attendeeCount}명`}
                                     {event.metadata.meetingId && ` | Meeting: ${event.metadata.meetingId.slice(0, 8)}...`}
@@ -243,7 +243,7 @@ function MetricCard({ title, value, icon }: { title: string; value: number; icon
             padding: '1.5rem'
         }}>
             <div style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>{icon}</div>
-            <div style={{ fontSize: '0.85rem', color: '#94a3b8', marginBottom: '0.25rem' }}>{title}</div>
+            <div style={{ fontSize: '1rem', color: '#94a3b8', marginBottom: '0.25rem' }}>{title}</div>
             <div style={{ fontSize: '2rem', fontWeight: 'bold' }}>{value.toLocaleString()}</div>
         </div>
     );

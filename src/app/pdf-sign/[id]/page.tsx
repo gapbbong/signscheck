@@ -165,7 +165,7 @@ export default function PdfSignPage() {
     return (
         <div style={page}>
             <header style={{ padding: '1.1rem', background: '#fff', borderBottom: '1px solid #e2e8f0', textAlign: 'center' }}>
-                <h1 style={{ fontSize: '1.05rem', margin: 0, color: '#1d4ed8' }}>
+                <h1 style={{ fontSize: '1.188rem', margin: 0, color: '#1d4ed8' }}>
                     {data.studentName} 학생 · {data.title} · {ROLE_LABEL[role]} 서명
                 </h1>
             </header>
@@ -173,9 +173,9 @@ export default function PdfSignPage() {
             <main style={{ flex: 1, padding: '1rem', maxWidth: 820, margin: '0 auto', width: '100%', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 {view.signed && (
                     <div style={{ background: '#ecfdf5', border: '1px solid #10b981', borderRadius: '0.9rem', padding: '1.1rem', textAlign: 'center' }}>
-                        <div style={{ fontSize: '1.8rem' }}>✅</div>
+                        <div style={{ fontSize: '2.063rem' }}>✅</div>
                         <b style={{ color: '#064e3b' }}>{ROLE_LABEL[role]} 서명이 제출되었습니다.</b>
-                        <div style={{ fontSize: '0.88rem', color: '#064e3b', marginTop: '0.3rem' }}>
+                        <div style={{ fontSize: '1rem', color: '#064e3b', marginTop: '0.3rem' }}>
                             {role === 'student' ? '이제 보호자님께 보호자용 링크를 전달해 주세요.' : '아래에서 서명 위치를 확인하고 창을 닫아 주세요.'}
                         </div>
                         <button onClick={download} style={{ marginTop: '0.6rem', padding: '0.5rem 0.9rem', borderRadius: '0.5rem', border: '1px solid #10b981', background: '#fff', color: '#064e3b', fontWeight: 700, cursor: 'pointer' }}>
@@ -190,7 +190,7 @@ export default function PdfSignPage() {
                     </div>
                 )}
                 {!view.signed && !view.waiting && (
-                    <div style={{ fontSize: '0.88rem', color: '#0f172a', textAlign: 'center' }}>
+                    <div style={{ fontSize: '1rem', color: '#0f172a', textAlign: 'center' }}>
                         내용을 읽고, 초록 점선 칸({ROLE_LABEL[role]} 서명란)에 이름(키보드 입력)과 서명이 들어갑니다.{hasChoice ? ' 참여 여부도 선택해 주세요.' : ''}
                     </div>
                 )}
@@ -204,7 +204,7 @@ export default function PdfSignPage() {
 
             {!view.signed && !view.waiting && (
                 <footer style={{ position: 'sticky', bottom: 0, padding: '1rem', background: '#fff', borderTop: '1px solid #e2e8f0' }}>
-                    <button onClick={() => setShowPad(true)} disabled={!baseReady} style={{ display: 'block', width: '100%', maxWidth: 820, margin: '0 auto', padding: '1rem', background: baseReady ? '#1d4ed8' : '#475569', color: '#fff', border: 'none', borderRadius: '0.75rem', fontSize: '1.05rem', fontWeight: 700, cursor: baseReady ? 'pointer' : 'not-allowed' }}>
+                    <button onClick={() => setShowPad(true)} disabled={!baseReady} style={{ display: 'block', width: '100%', maxWidth: 820, margin: '0 auto', padding: '1rem', background: baseReady ? '#1d4ed8' : '#475569', color: '#fff', border: 'none', borderRadius: '0.75rem', fontSize: '1.188rem', fontWeight: 700, cursor: baseReady ? 'pointer' : 'not-allowed' }}>
                         ✔ 내용을 확인했습니다 · 서명하기
                     </button>
                 </footer>
@@ -215,12 +215,12 @@ export default function PdfSignPage() {
                     <div style={{ background: '#fff', borderRadius: '1rem', padding: '1.25rem', width: 'min(520px, 94vw)', display: 'flex', flexDirection: 'column', gap: '0.9rem' }} onClick={e => e.stopPropagation()}>
                         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                             <h3 style={{ margin: 0, color: '#1e3a8a' }}>{ROLE_LABEL[role]} 서명</h3>
-                            <button onClick={() => setShowPad(false)} aria-label="닫기" style={{ background: 'none', border: 'none', fontSize: '1.4rem', color: '#0f172a', cursor: 'pointer' }}>×</button>
+                            <button onClick={() => setShowPad(false)} aria-label="닫기" style={{ background: 'none', border: 'none', fontSize: '1.625rem', color: '#0f172a', cursor: 'pointer' }}>×</button>
                         </div>
                         {hasChoice && (
                             <div style={{ display: 'flex', gap: '0.5rem' }}>
                                 {['참여', '불참'].map(o => (
-                                    <button key={o} onClick={() => setChoice(o)} style={{ flex: 1, padding: '0.8rem', borderRadius: '0.6rem', fontWeight: 700, fontSize: '1rem', cursor: 'pointer',
+                                    <button key={o} onClick={() => setChoice(o)} style={{ flex: 1, padding: '0.8rem', borderRadius: '0.6rem', fontWeight: 700, fontSize: '1.125rem', cursor: 'pointer',
                                         border: choice === o ? '2px solid #2563eb' : '1px solid #cbd5e1', background: choice === o ? '#eff6ff' : '#fff', color: choice === o ? '#1d4ed8' : '#334155' }}>
                                         {o}
                                     </button>
@@ -228,15 +228,15 @@ export default function PdfSignPage() {
                             </div>
                         )}
                         <div>
-                            <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.3rem' }}>{ROLE_LABEL[role]} 이름 (키보드로 입력)</label>
-                            <input value={typedName} onChange={e => setTypedName(e.target.value)} placeholder={role === 'student' ? '예: 홍길동' : '보호자 이름'} autoComplete="off" style={{ width: '100%', boxSizing: 'border-box', padding: '0.7rem', fontSize: '1rem', border: '1px solid #cbd5e1', borderRadius: '0.5rem' }} />
+                            <label style={{ display: 'block', fontSize: '1rem', fontWeight: 700, color: '#0f172a', marginBottom: '0.3rem' }}>{ROLE_LABEL[role]} 이름 (키보드로 입력)</label>
+                            <input value={typedName} onChange={e => setTypedName(e.target.value)} placeholder={role === 'student' ? '예: 홍길동' : '보호자 이름'} autoComplete="off" style={{ width: '100%', boxSizing: 'border-box', padding: '0.7rem', fontSize: '1.125rem', border: '1px solid #cbd5e1', borderRadius: '0.5rem' }} />
                         </div>
                         {/* 서명판 비율 = PDF의 서명 칸 비율 */}
                         <SignaturePad onChange={setSig} aspect={(() => {
                             const f = layout.fields.find(x => x.kind === 'sign' && x.role === role);
                             return f && f.kind === 'sign' && f.h > 0 ? f.w / f.h : 2.2;
                         })()} />
-                        <button onClick={submit} disabled={!canSubmit} style={{ padding: '0.95rem', background: canSubmit ? '#1d4ed8' : '#475569', color: '#fff', border: 'none', borderRadius: '0.75rem', fontSize: '1rem', fontWeight: 700, cursor: canSubmit ? 'pointer' : 'not-allowed' }}>
+                        <button onClick={submit} disabled={!canSubmit} style={{ padding: '0.95rem', background: canSubmit ? '#1d4ed8' : '#475569', color: '#fff', border: 'none', borderRadius: '0.75rem', fontSize: '1.125rem', fontWeight: 700, cursor: canSubmit ? 'pointer' : 'not-allowed' }}>
                             {submitting ? '제출 중...' : typedName.trim().length < 2 ? '이름을 입력해 주세요' : hasChoice && !choice ? '참여 여부를 선택해 주세요' : '서명 제출하기'}
                         </button>
                     </div>

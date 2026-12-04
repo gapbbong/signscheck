@@ -473,18 +473,18 @@ export default function PDFPreview({ file, attendees, onConfirm, meetingId, init
         >
             {/* CONTROL COLUMN (right of the document) */}
             <div style={{ order: 2, width: '140px', flexShrink: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
-                <div style={{ fontSize: '13px', color: '#cbd5e1', background: 'rgba(30,41,59,0.6)', border: '1px solid #334155', padding: '9px 11px', borderRadius: '6px', lineHeight: 1.6 }}>
+                <div style={{ fontSize: '16px', color: '#cbd5e1', background: 'rgba(30,41,59,0.6)', border: '1px solid #334155', padding: '9px 11px', borderRadius: '6px', lineHeight: 1.6 }}>
                     ⌨️ <b>화살표 키</b>로 서명 위치를 미세조정한 뒤 <b>"위치 저장"</b>을 누르세요.<br />🖱️ 드래그로도 옮길 수 있습니다.
                 </div>
 
-                <button onClick={() => setRotation(prev => (prev + 90) % 360)} style={{ width: '100%', backgroundColor: '#1e293b', color: '#fff', border: '1px solid #334155', borderRadius: '6px', padding: '0.45rem', cursor: 'pointer', fontSize: '0.8125rem', whiteSpace: 'nowrap' }}>↻ 회전</button>
-                <button onClick={() => setPositions({})} style={{ width: '100%', backgroundColor: 'rgba(59,130,246,0.85)', color: '#fff', border: 'none', borderRadius: '6px', padding: '0.45rem', cursor: 'pointer', fontSize: '0.8125rem', whiteSpace: 'nowrap' }}>↺ 초기화</button>
+                <button onClick={() => setRotation(prev => (prev + 90) % 360)} style={{ width: '100%', backgroundColor: '#1e293b', color: '#fff', border: '1px solid #334155', borderRadius: '6px', padding: '0.45rem', cursor: 'pointer', fontSize: '1rem', whiteSpace: 'nowrap' }}>↻ 회전</button>
+                <button onClick={() => setPositions({})} style={{ width: '100%', backgroundColor: 'rgba(59,130,246,0.85)', color: '#fff', border: 'none', borderRadius: '6px', padding: '0.45rem', cursor: 'pointer', fontSize: '1rem', whiteSpace: 'nowrap' }}>↺ 초기화</button>
                 <button
                     id="btn-save-location"
                     onClick={() => setShowPositionConfirmModal(true)}
                     disabled={!meetingId}
                     className={currentStep === 2 ? "btn-pulse" : ""}
-                    style={{ width: '100%', backgroundColor: meetingId ? (currentStep === 2 ? '#3b82f6' : '#10b981') : '#94a3b8', color: '#fff', border: 'none', borderRadius: '6px', padding: '0.5rem', cursor: meetingId ? 'pointer' : 'not-allowed', fontSize: '0.85rem', fontWeight: 'bold', boxShadow: '0 2px 4px rgba(0,0,0,0.2)' }}
+                    style={{ width: '100%', backgroundColor: meetingId ? (currentStep === 2 ? '#3b82f6' : '#10b981') : '#94a3b8', color: '#fff', border: 'none', borderRadius: '6px', padding: '0.5rem', cursor: meetingId ? 'pointer' : 'not-allowed', fontSize: '1rem', fontWeight: 'bold', boxShadow: '0 2px 4px rgba(0,0,0,0.2)' }}
                 >
                     {currentStep === 2 && <span style={{ marginRight: '4px' }}>②</span>}
                     {isSavingOffset ? "저장됨!" : "위치 저장"}
@@ -494,7 +494,7 @@ export default function PDFPreview({ file, attendees, onConfirm, meetingId, init
                     onClick={() => setShowExportModal(true)}
                     disabled={isDownloading}
                     className={currentStep === 4 ? "btn-pulse" : ""}
-                    style={{ width: '100%', backgroundColor: isDownloading ? '#94a3b8' : '#22c55e', color: '#fff', border: 'none', borderRadius: '6px', padding: '0.5rem', cursor: isDownloading ? 'not-allowed' : 'pointer', fontSize: '0.85rem', fontWeight: 'bold', boxShadow: '0 2px 4px rgba(0,0,0,0.2)' }}
+                    style={{ width: '100%', backgroundColor: isDownloading ? '#94a3b8' : '#22c55e', color: '#fff', border: 'none', borderRadius: '6px', padding: '0.5rem', cursor: isDownloading ? 'not-allowed' : 'pointer', fontSize: '1rem', fontWeight: 'bold', boxShadow: '0 2px 4px rgba(0,0,0,0.2)' }}
                 >
                     {currentStep === 4 && <span style={{ marginRight: '4px' }}>④</span>}
                     {isDownloading ? 'Processing...' : '💾 Save PDF'}
@@ -598,7 +598,7 @@ export default function PDFPreview({ file, attendees, onConfirm, meetingId, init
             </div>
 
             {showDebug && (
-                <div style={{ padding: '10px', background: '#f8fafc', borderTop: '1px solid #e2e8f0', fontSize: '13px', fontFamily: 'monospace', maxHeight: '200px', overflowY: 'auto', position: 'absolute', bottom: 0, left: 0, right: 0, zIndex: 1000, backgroundColor: 'white' }}>
+                <div style={{ padding: '10px', background: '#f8fafc', borderTop: '1px solid #e2e8f0', fontSize: '16px', fontFamily: 'monospace', maxHeight: '200px', overflowY: 'auto', position: 'absolute', bottom: 0, left: 0, right: 0, zIndex: 1000, backgroundColor: 'white' }}>
                     <strong>Name Coordinates Dump (v0.8.5):</strong><br />
                     {Object.entries(nameCoordinates).map(([key, val]) => (
                         <div key={key}>
@@ -620,29 +620,29 @@ export default function PDFPreview({ file, attendees, onConfirm, meetingId, init
                     <div style={{ backgroundColor: '#fff', padding: '2rem', borderRadius: '1.25rem', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)', maxWidth: '450px', width: '90%', display: 'flex', flexDirection: 'column', gap: '1.5rem', animation: 'popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)' }} onClick={e => e.stopPropagation()}>
                         <div style={{ textAlign: 'center' }}>
                             <div style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>📄</div>
-                            <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold', color: '#1e293b', marginBottom: '0.5rem' }}>PDF 저장 옵션 선택</h3>
-                            <p style={{ color: '#64748b', fontSize: '0.9rem', lineHeight: '1.6' }}>서명 부가정보(IP, 기기 정보 등) 없이<br /><b>서명 이미지만 깔끔하게</b> 저장하시겠습니까?</p>
+                            <h3 style={{ fontSize: '1.438rem', fontWeight: 'bold', color: '#1e293b', marginBottom: '0.5rem' }}>PDF 저장 옵션 선택</h3>
+                            <p style={{ color: '#64748b', fontSize: '1rem', lineHeight: '1.6' }}>서명 부가정보(IP, 기기 정보 등) 없이<br /><b>서명 이미지만 깔끔하게</b> 저장하시겠습니까?</p>
                         </div>
 
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                             <button
                                 onClick={() => handleDownload(false)}
-                                style={{ width: '100%', padding: '1rem', backgroundColor: '#3b82f6', color: '#fff', border: 'none', borderRadius: '0.75rem', fontSize: '1rem', fontWeight: 'bold', cursor: 'pointer', boxShadow: '0 4px 6px -1px rgba(59, 130, 246, 0.3)', transition: 'all 0.2s' }}
+                                style={{ width: '100%', padding: '1rem', backgroundColor: '#3b82f6', color: '#fff', border: 'none', borderRadius: '0.75rem', fontSize: '1.125rem', fontWeight: 'bold', cursor: 'pointer', boxShadow: '0 4px 6px -1px rgba(59, 130, 246, 0.3)', transition: 'all 0.2s' }}
                             >
                                 깔끔하게 저장 (서명만)
-                                <div style={{ fontSize: '0.8125rem', fontWeight: 'normal', opacity: 0.8, marginTop: '2px' }}>[Enter / Space] 키로 즉시 다운로드</div>
+                                <div style={{ fontSize: '1rem', fontWeight: 'normal', opacity: 0.8, marginTop: '2px' }}>[Enter / Space] 키로 즉시 다운로드</div>
                             </button>
 
                             <button
                                 onClick={() => handleDownload(true)}
-                                style={{ width: '100%', padding: '0.85rem', backgroundColor: '#f1f5f9', color: '#475569', border: 'none', borderRadius: '0.75rem', fontSize: '0.9rem', fontWeight: '600', cursor: 'pointer' }}
+                                style={{ width: '100%', padding: '0.85rem', backgroundColor: '#f1f5f9', color: '#475569', border: 'none', borderRadius: '0.75rem', fontSize: '1rem', fontWeight: '600', cursor: 'pointer' }}
                             >
                                 인증 정보 포함 저장
                             </button>
 
                             <button
                                 onClick={() => setShowExportModal(false)}
-                                style={{ width: '100%', padding: '0.5rem', backgroundColor: 'transparent', color: '#94a3b8', border: 'none', borderRadius: '0.75rem', fontSize: '0.85rem', cursor: 'pointer', textDecoration: 'underline' }}
+                                style={{ width: '100%', padding: '0.5rem', backgroundColor: 'transparent', color: '#94a3b8', border: 'none', borderRadius: '0.75rem', fontSize: '1rem', cursor: 'pointer', textDecoration: 'underline' }}
                             >
                                 취소
                             </button>
@@ -656,9 +656,9 @@ export default function PDFPreview({ file, attendees, onConfirm, meetingId, init
                     <div style={{ backgroundColor: '#fff', padding: '2rem', borderRadius: '1.25rem', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)', maxWidth: '450px', width: '90%', display: 'flex', flexDirection: 'column', gap: '1.5rem', animation: 'popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)' }} onClick={e => e.stopPropagation()}>
                         <div style={{ textAlign: 'center' }}>
                             <div style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>📍</div>
-                            <h3 style={{ fontSize: '1.25rem', fontWeight: 'bold', color: '#1e293b', marginBottom: '0.5rem' }}>서명 위치 확인</h3>
-                            <p style={{ color: '#64748b', fontSize: '0.9rem', lineHeight: '1.6' }}>현재 설정된 서명 위치가 정확한가요?<br /><b>이 위치가 참석자들에게도 동일하게 적용됩니다.</b></p>
-                            <div style={{ marginTop: '1rem', padding: '0.75rem', backgroundColor: '#f1f5f9', borderRadius: '0.5rem', fontSize: '0.85rem', color: '#475569' }}>
+                            <h3 style={{ fontSize: '1.438rem', fontWeight: 'bold', color: '#1e293b', marginBottom: '0.5rem' }}>서명 위치 확인</h3>
+                            <p style={{ color: '#64748b', fontSize: '1rem', lineHeight: '1.6' }}>현재 설정된 서명 위치가 정확한가요?<br /><b>이 위치가 참석자들에게도 동일하게 적용됩니다.</b></p>
+                            <div style={{ marginTop: '1rem', padding: '0.75rem', backgroundColor: '#f1f5f9', borderRadius: '0.5rem', fontSize: '1rem', color: '#475569' }}>
                                 <div>X 오프셋: <b>{offsetX}px</b></div>
                                 <div>Y 오프셋: <b>{offsetY}px</b></div>
                                 <div>크기: <b>{sigGlobalScale}x</b></div>
@@ -669,7 +669,7 @@ export default function PDFPreview({ file, attendees, onConfirm, meetingId, init
                             <button
                                 onClick={handleConfirmPosition}
                                 disabled={isSavingOffset}
-                                style={{ width: '100%', padding: '1rem', backgroundColor: isSavingOffset ? '#94a3b8' : '#10b981', color: '#fff', border: 'none', borderRadius: '0.75rem', fontSize: '1rem', fontWeight: 'bold', cursor: isSavingOffset ? 'not-allowed' : 'pointer', boxShadow: '0 4px 6px -1px rgba(16, 185, 129, 0.3)', transition: 'all 0.2s' }}
+                                style={{ width: '100%', padding: '1rem', backgroundColor: isSavingOffset ? '#94a3b8' : '#10b981', color: '#fff', border: 'none', borderRadius: '0.75rem', fontSize: '1.125rem', fontWeight: 'bold', cursor: isSavingOffset ? 'not-allowed' : 'pointer', boxShadow: '0 4px 6px -1px rgba(16, 185, 129, 0.3)', transition: 'all 0.2s' }}
                             >
                                 {isSavingOffset ? '저장 중...' : '✓ 예, 정확합니다 (저장)'}
                             </button>
@@ -677,7 +677,7 @@ export default function PDFPreview({ file, attendees, onConfirm, meetingId, init
                             <button
                                 onClick={() => setShowPositionConfirmModal(false)}
                                 disabled={isSavingOffset}
-                                style={{ width: '100%', padding: '0.85rem', backgroundColor: '#f1f5f9', color: '#475569', border: 'none', borderRadius: '0.75rem', fontSize: '0.9rem', fontWeight: '600', cursor: isSavingOffset ? 'not-allowed' : 'pointer' }}
+                                style={{ width: '100%', padding: '0.85rem', backgroundColor: '#f1f5f9', color: '#475569', border: 'none', borderRadius: '0.75rem', fontSize: '1rem', fontWeight: '600', cursor: isSavingOffset ? 'not-allowed' : 'pointer' }}
                             >
                                 아니오, 더 조정하겠습니다
                             </button>

@@ -796,7 +796,7 @@ export default function Home() {
           더 나은 서비스를 위해 현재 시스템 점검을 진행하고 있습니다.<br />
           잠시 후 다시 접속해 주세요. 불편을 드려 죄송합니다.
         </p>
-        <div style={{ marginTop: '30px', padding: '10px 20px', backgroundColor: '#1e293b', borderRadius: '8px', color: '#3b82f6', fontSize: '0.875rem' }}>
+        <div style={{ marginTop: '30px', padding: '10px 20px', backgroundColor: '#1e293b', borderRadius: '8px', color: '#3b82f6', fontSize: '1rem' }}>
           관리자 문의: support@signscheck.com
         </div>
       </div>
@@ -851,23 +851,23 @@ export default function Home() {
           style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', opacity: 0, cursor: 'pointer', zIndex: 1 }}
         />
       )}
-      <div style={{ fontSize: '1.3rem', marginBottom: '0.3rem' }}>📎</div>
+      <div style={{ fontSize: '1.5rem', marginBottom: '0.3rem' }}>📎</div>
       {attachmentFile ? (
         <div style={{ position: 'relative', zIndex: 2 }}>
-          <div style={{ fontSize: '0.8125rem', color: '#60a5fa', fontWeight: 'bold' }}>파일 선택됨</div>
-          <div style={{ fontSize: '0.8125rem', color: '#94a3b8', wordBreak: 'break-all', marginTop: '0.2rem' }}>{attachmentFile.name}</div>
+          <div style={{ fontSize: '1rem', color: '#60a5fa', fontWeight: 'bold' }}>파일 선택됨</div>
+          <div style={{ fontSize: '1rem', color: '#94a3b8', wordBreak: 'break-all', marginTop: '0.2rem' }}>{attachmentFile.name}</div>
           <button
             type="button"
             onClick={(e) => { e.stopPropagation(); e.preventDefault(); handleRemoveAttachment(); }}
-            style={{ marginTop: '0.6rem', padding: '0.25rem 0.7rem', fontSize: '0.8125rem', color: '#fff', backgroundColor: '#ef4444', border: 'none', borderRadius: '0.3rem', fontWeight: 'bold', cursor: 'pointer' }}
+            style={{ marginTop: '0.6rem', padding: '0.25rem 0.7rem', fontSize: '1rem', color: '#fff', backgroundColor: '#ef4444', border: 'none', borderRadius: '0.3rem', fontWeight: 'bold', cursor: 'pointer' }}
           >
             파일 삭제하기
           </button>
         </div>
       ) : (
         <div>
-          <div style={{ fontSize: '0.8125rem', color: '#e2e8f0', marginBottom: '0.2rem' }}>상세안내 파일 첨부</div>
-          <div style={{ fontSize: '0.8125rem', color: '#64748b' }}>여기로 파일을 드래그하거나<br />클릭하여 업로드하세요</div>
+          <div style={{ fontSize: '1rem', color: '#e2e8f0', marginBottom: '0.2rem' }}>상세안내 파일 첨부</div>
+          <div style={{ fontSize: '1rem', color: '#64748b' }}>여기로 파일을 드래그하거나<br />클릭하여 업로드하세요</div>
         </div>
       )}
     </div>
@@ -881,9 +881,9 @@ export default function Home() {
 
       <header style={{ position: 'relative', padding: '0.8rem 2rem', borderBottom: '1px solid hsla(var(--glass-border) / 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', backgroundColor: 'rgba(15, 23, 42, 0.4)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-          <h1 className="title" style={{ fontSize: '1.2rem', margin: 0, background: 'linear-gradient(to right, #60a5fa, #a855f7)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>SignsCheck</h1>
-          <span style={{ fontSize: '0.8125rem', color: '#94a3b8', border: '1px solid #334155', padding: '0.1rem 0.4rem', borderRadius: '12px' }}>PRO</span>
-          <span style={{ fontSize: '0.8125rem', color: '#64748b', marginLeft: '0.5rem' }}>v{process.env.NEXT_PUBLIC_APP_VERSION}{process.env.NEXT_PUBLIC_COMMIT ? ` (${process.env.NEXT_PUBLIC_COMMIT})` : ''}</span>
+          <h1 className="title" style={{ fontSize: '1.375rem', margin: 0, background: 'linear-gradient(to right, #60a5fa, #a855f7)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>SignsCheck</h1>
+          <span style={{ fontSize: '1rem', color: '#94a3b8', border: '1px solid #334155', padding: '0.1rem 0.4rem', borderRadius: '12px' }}>PRO</span>
+          <span style={{ fontSize: '1rem', color: '#64748b', marginLeft: '0.5rem' }}>v{process.env.NEXT_PUBLIC_APP_VERSION}{process.env.NEXT_PUBLIC_COMMIT ? ` (${process.env.NEXT_PUBLIC_COMMIT})` : ''}</span>
 
           {/* 문서 유형 선택: 명렬형 / 회의형 / 학생·보호자 서명.
               파일을 열기 전에는 다음 업로드에 쓸 유형을 고르고, 연 뒤에는 바로 다시 인식한다.
@@ -911,7 +911,7 @@ export default function Home() {
                     border: active ? '1px solid #3b82f6' : '1px solid #475569',
                     background: active ? 'rgba(59, 130, 246, 0.25)' : 'transparent',
                     color: active ? '#93c5fd' : '#cbd5e1',
-                    fontSize: '0.8125rem',
+                    fontSize: '1rem',
                     fontWeight: active ? 700 : 400,
                     whiteSpace: 'nowrap',
                     cursor: isProcessing ? 'default' : 'pointer',
@@ -926,7 +926,7 @@ export default function Home() {
             <a
               href="/forms"
               title="학생과 보호자가 각각 서명하는 서식 (성적 이의신청 포기원, 가정통신문, 결과보고서 등)"
-              style={{ padding: '0.2rem 0.55rem', borderRadius: '0.35rem', border: '1px solid #475569', color: '#cbd5e1', fontSize: '0.8125rem', textDecoration: 'none', whiteSpace: 'nowrap' }}
+              style={{ padding: '0.2rem 0.55rem', borderRadius: '0.35rem', border: '1px solid #475569', color: '#cbd5e1', fontSize: '1rem', textDecoration: 'none', whiteSpace: 'nowrap' }}
             >
               학생·보호자 서명
             </a>
@@ -936,15 +936,15 @@ export default function Home() {
         {/* Center: live preview title (only while a document is open) */}
         {pdfFile && (
           <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)', display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
-            <h2 style={{ fontSize: '0.95rem', color: '#94a3b8', margin: 0 }}>미리보기 (Live Preview)</h2>
-            <button onClick={handleCloseFile} style={{ backgroundColor: '#ef4444', border: 'none', color: '#fff', cursor: 'pointer', fontSize: '0.8125rem', fontWeight: 'bold', padding: '0.35rem 0.9rem', borderRadius: '0.4rem' }}>파일 닫기</button>
+            <h2 style={{ fontSize: '1rem', color: '#94a3b8', margin: 0 }}>미리보기 (Live Preview)</h2>
+            <button onClick={handleCloseFile} style={{ backgroundColor: '#ef4444', border: 'none', color: '#fff', cursor: 'pointer', fontSize: '1rem', fontWeight: 'bold', padding: '0.35rem 0.9rem', borderRadius: '0.4rem' }}>파일 닫기</button>
           </div>
         )}
-        <div style={{ fontSize: '0.8125rem', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '1rem' }}>
+        <div style={{ fontSize: '1rem', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '1rem' }}>
           {user && (
             <>
               <span><strong style={{ color: '#f1f5f9' }}>{user.displayName}</strong></span>
-              <button onClick={signOut} style={{ background: 'none', border: 'none', color: '#64748b', cursor: 'pointer', fontSize: '0.8125rem' }}>(Sign Out)</button>
+              <button onClick={signOut} style={{ background: 'none', border: 'none', color: '#64748b', cursor: 'pointer', fontSize: '1rem' }}>(Sign Out)</button>
             </>
           )}
         </div>
@@ -994,7 +994,7 @@ export default function Home() {
               meetingId && !pdfFile ? (
                 <div style={{ textAlign: 'center', color: '#94a3b8', marginTop: '4rem' }}>
                   <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>📁</div>
-                  <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem', color: '#e2e8f0' }}>회의 기록을 불러왔습니다</h3>
+                  <h3 style={{ fontSize: '1.375rem', marginBottom: '0.5rem', color: '#e2e8f0' }}>회의 기록을 불러왔습니다</h3>
                   <p>참석자 목록 및 서명 상태를 오른쪽에서 확인하세요.<br />PDF 파일은 저장되지 않으므로 미리보기를 할 수 없습니다.</p>
                   <button
                     onClick={handleCloseFile}
@@ -1064,9 +1064,9 @@ export default function Home() {
                   backgroundColor: 'rgba(15, 23, 42, 0.72)', backdropFilter: 'blur(4px)',
                   border: '1px solid rgba(148, 163, 184, 0.25)'
                 }}>
-                  <div style={{ color: '#e2e8f0', fontSize: '0.95rem', fontWeight: 600 }}>{procStage || (scanActive ? '참석자 이름 스캔 중...' : '처리 중...')}</div>
+                  <div style={{ color: '#e2e8f0', fontSize: '1rem', fontWeight: 600 }}>{procStage || (scanActive ? '참석자 이름 스캔 중...' : '처리 중...')}</div>
                   {scanActive ? (
-                    <div style={{ marginTop: '0.3rem', color: '#93c5fd', fontSize: '1.5rem', fontWeight: 700, letterSpacing: '-0.02em' }}>{progress}%</div>
+                    <div style={{ marginTop: '0.3rem', color: '#93c5fd', fontSize: '1.75rem', fontWeight: 700, letterSpacing: '-0.02em' }}>{progress}%</div>
                   ) : (
                     // Upload phase — a real progress bar rather than a bare number.
                     <div style={{

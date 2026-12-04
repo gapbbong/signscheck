@@ -81,7 +81,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
                         padding: '12px 24px',
                         borderRadius: '8px',
                         boxShadow: '0 10px 15px -3px rgba(0, 0, 0, 0.1)',
-                        fontSize: '14px',
+                        fontSize: '16px',
                         fontWeight: 500,
                         animation: 'pop-up 0.3s ease-out',
                         pointerEvents: 'auto',
@@ -105,7 +105,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
             {promptReq && (
                 <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 10000 }}>
                     <div style={{ background: '#1e293b', border: '1px solid #334155', borderRadius: '16px', padding: '24px', maxWidth: '400px', width: '90%', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)', animation: 'pop-in 0.2s ease-out' }}>
-                        <p style={{ color: '#f1f5f9', fontSize: '16px', marginBottom: '16px', textAlign: 'center' }}>{promptReq.message}</p>
+                        <p style={{ color: '#f1f5f9', fontSize: '18px', marginBottom: '16px', textAlign: 'center' }}>{promptReq.message}</p>
                         <input
                             autoFocus
                             value={promptValue}
@@ -169,7 +169,7 @@ function ConfirmDialog({ message, onResponse }: { message: string, onResponse: (
     return (
         <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(4px)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 10000 }}>
             <div style={{ background: '#1e293b', border: '1px solid #334155', borderRadius: '16px', padding: '24px', maxWidth: '400px', width: '90%', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)', animation: 'pop-in 0.2s ease-out' }}>
-                <p style={{ color: '#f1f5f9', fontSize: '16px', marginBottom: '24px', textAlign: 'center', whiteSpace: 'pre-wrap' }}>{message}</p>
+                <p style={{ color: '#f1f5f9', fontSize: '18px', marginBottom: '24px', textAlign: 'center', whiteSpace: 'pre-wrap' }}>{message}</p>
                 <div style={{ display: 'flex', gap: '12px' }}>
                     <button
                         onClick={() => onResponse(false)}

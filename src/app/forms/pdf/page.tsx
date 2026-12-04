@@ -17,9 +17,9 @@ import { takePendingFile } from '@/lib/pending-file';
 import { getWaiverRows, WaiverStudentRow } from '@/lib/waiver-service';
 
 const card: React.CSSProperties = { background: 'rgba(30,41,59,0.7)', border: '1px solid #334155', borderRadius: '0.9rem', padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.8rem' };
-const input: React.CSSProperties = { background: '#0f172a', color: '#ffffff', border: '1px solid #94a3b8', borderRadius: '0.5rem', padding: '0.55rem 0.7rem', fontSize: '0.9rem', width: '100%', boxSizing: 'border-box' };
-const btnPrimary: React.CSSProperties = { background: '#1d4ed8', color: '#fff', border: 'none', borderRadius: '0.6rem', padding: '0.8rem 1.2rem', fontWeight: 700, fontSize: '1rem', cursor: 'pointer' };
-const btnGhost: React.CSSProperties = { background: 'transparent', color: '#ffffff', border: '1px solid #94a3b8', borderRadius: '0.5rem', padding: '0.35rem 0.6rem', fontSize: '0.8125rem', cursor: 'pointer', whiteSpace: 'nowrap' };
+const input: React.CSSProperties = { background: '#0f172a', color: '#ffffff', border: '1px solid #94a3b8', borderRadius: '0.5rem', padding: '0.55rem 0.7rem', fontSize: '1rem', width: '100%', boxSizing: 'border-box' };
+const btnPrimary: React.CSSProperties = { background: '#1d4ed8', color: '#fff', border: 'none', borderRadius: '0.6rem', padding: '0.8rem 1.2rem', fontWeight: 700, fontSize: '1.125rem', cursor: 'pointer' };
+const btnGhost: React.CSSProperties = { background: 'transparent', color: '#ffffff', border: '1px solid #94a3b8', borderRadius: '0.5rem', padding: '0.35rem 0.6rem', fontSize: '1rem', cursor: 'pointer', whiteSpace: 'nowrap' };
 
 interface Analyzed {
     file: File;
@@ -299,8 +299,8 @@ function PdfFormHost() {
     return (
         <div style={{ minHeight: '100vh', color: '#ffffff', background: '#0f172a' }}>
             <header style={{ padding: '0.8rem 1.5rem', borderBottom: '1px solid #334155', display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                <Link href="/forms" style={{ color: '#dbeafe', textDecoration: 'none', fontSize: '0.9rem' }}>← 서식 선택</Link>
-                <h1 style={{ fontSize: '1.1rem', margin: 0 }}>{title}</h1>
+                <Link href="/forms" style={{ color: '#dbeafe', textDecoration: 'none', fontSize: '1rem' }}>← 서식 선택</Link>
+                <h1 style={{ fontSize: '1.25rem', margin: 0 }}>{title}</h1>
             </header>
 
             {!user ? (
@@ -320,7 +320,7 @@ function PdfFormHost() {
                         <>
                             <section style={card}>
                                 <b>1. PDF 올리기</b>
-                                <div style={{ fontSize: '0.8125rem', color: '#ffffff' }}>
+                                <div style={{ fontSize: '1rem', color: '#ffffff' }}>
                                     {mode === 'common'
                                         ? '전체 학생에게 같은 문서를 보낼 때. PDF 1장을 올립니다.'
                                         : '학생마다 내용이 다른 문서일 때. 학생 수만큼의 PDF를 한꺼번에 올립니다. (문서 안의 성명과 학년·반·번호로 학생을 자동으로 찾습니다)'}
@@ -328,13 +328,13 @@ function PdfFormHost() {
                                 </div>
                                 <input ref={fileRef} type="file" accept=".pdf,application/pdf" multiple={mode === 'each'} style={{ display: 'none' }} onChange={e => onPick(e.target.files)} />
                                 <div><button style={btnPrimary} onClick={() => fileRef.current?.click()}>{analyzing ? '분석 중...' : analyzed.length ? 'PDF 다시 선택' : 'PDF 선택'}</button>
-                                    {analyzed.length > 0 && <span style={{ marginLeft: '0.8rem', fontSize: '0.85rem', color: '#ffffff' }}>{analyzed.length}개 파일</span>}</div>
+                                    {analyzed.length > 0 && <span style={{ marginLeft: '0.8rem', fontSize: '1rem', color: '#ffffff' }}>{analyzed.length}개 파일</span>}</div>
                             </section>
 
                             {layout && (
                                 <section style={card}>
                                     <b>2. 서명·표시·글자 위치와 크기 맞추기</b>
-                                    <div style={{ fontSize: '0.9rem', color: '#ffffff', lineHeight: 1.6 }}>
+                                    <div style={{ fontSize: '1rem', color: '#ffffff', lineHeight: 1.6 }}>
                                         ① 왼쪽 미리보기에서 <b>맞추고 싶은 곳을 끌어서</b> 옮기세요. (오른쪽 목록을 눌러도 선택됩니다)<br />
                                         ② 선택하면 파란 점선이 생기고, 오른쪽에서 <b>크기 − / +</b>와 <b>세밀 이동(화살표)</b>을 쓸 수 있습니다. 키보드 화살표는 1pt, Shift와 함께 5pt씩 움직입니다.<br />
                                         <span style={{ color: '#ffffff' }}>예시 이름·표시는 실제로는 학생과 보호자가 서명할 때 들어갑니다. 서명은 이름 오른쪽 칸에 들어갑니다.</span>
@@ -349,19 +349,19 @@ function PdfFormHost() {
                                                 const k = nudges[id]?.k ?? 1;
                                                 return (
                                                     <div key={id} onClick={() => setSel(id)} style={{ border: on ? '2px solid #3b82f6' : '1px solid #334155', borderRadius: '0.6rem', padding: '0.55rem 0.7rem', background: on ? 'rgba(59,130,246,0.12)' : 'transparent', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-                                                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.95rem', fontWeight: 700 }}>
+                                                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '1rem', fontWeight: 700 }}>
                                                             <span>{FIELD_NAME[id] ?? id}</span>
-                                                            <span style={{ color: '#ffffff', fontWeight: 400, fontSize: '0.8125rem' }}>크기 {Math.round(k * 100)}%</span>
+                                                            <span style={{ color: '#ffffff', fontWeight: 400, fontSize: '1rem' }}>크기 {Math.round(k * 100)}%</span>
                                                         </div>
                                                         {on && (
                                                             <>
                                                                 <div style={{ display: 'flex', gap: '0.3rem', alignItems: 'center' }}>
-                                                                    <span style={{ fontSize: '0.8125rem', color: '#ffffff', width: 34 }}>크기</span>
+                                                                    <span style={{ fontSize: '1rem', color: '#ffffff', width: 34 }}>크기</span>
                                                                     <button style={btnGhost} onClick={e => { e.stopPropagation(); resize(id, 1 / 1.1); }}>− 작게</button>
                                                                     <button style={btnGhost} onClick={e => { e.stopPropagation(); resize(id, 1.1); }}>+ 크게</button>
                                                                 </div>
                                                                 <div style={{ display: 'flex', gap: '0.3rem', alignItems: 'center' }}>
-                                                                    <span style={{ fontSize: '0.8125rem', color: '#ffffff', width: 34 }}>이동</span>
+                                                                    <span style={{ fontSize: '1rem', color: '#ffffff', width: 34 }}>이동</span>
                                                                     <button style={btnGhost} onClick={e => { e.stopPropagation(); nudge(id, -1, 0); }} aria-label="왼쪽">←</button>
                                                                     <button style={btnGhost} onClick={e => { e.stopPropagation(); nudge(id, 0, -1); }} aria-label="위">↑</button>
                                                                     <button style={btnGhost} onClick={e => { e.stopPropagation(); nudge(id, 0, 1); }} aria-label="아래">↓</button>
@@ -374,7 +374,7 @@ function PdfFormHost() {
                                                 );
                                             })}
                                             {!layout.fields.some(f => f.kind === 'choice') && (
-                                                <div style={{ fontSize: '0.8125rem', color: '#ffffff' }}>이 서식에는 참여/불참 표가 없어 서명만 받습니다.</div>
+                                                <div style={{ fontSize: '1rem', color: '#ffffff' }}>이 서식에는 참여/불참 표가 없어 서명만 받습니다.</div>
                                             )}
                                         </div>
                                     </div>
@@ -384,15 +384,15 @@ function PdfFormHost() {
                             {analyzed.length > 0 && mode === 'common' && (
                                 <section style={card}>
                                     <b>3. 학생 명단</b>
-                                    <div style={{ fontSize: '0.8125rem', color: '#ffffff' }}>
+                                    <div style={{ fontSize: '1rem', color: '#ffffff' }}>
                                         한 줄에 한 명. 엑셀에서 <b>학년·반·번호·이름</b>을 복사해 붙여넣으세요. 학번·성명 빈칸에 자동으로 들어갑니다.
                                     </div>
                                     <textarea style={{ ...input, minHeight: 140, fontFamily: 'monospace' }} value={rosterText} onChange={e => setRosterText(e.target.value)} placeholder={'3\t4\t8\t박민혁\n3\t4\t9\t김하늘'} />
-                                    <span style={{ fontSize: '0.85rem', color: roster.errors.length ? '#f87171' : '#34d399' }}>
+                                    <span style={{ fontSize: '1rem', color: roster.errors.length ? '#f87171' : '#34d399' }}>
                                         인식 {roster.students.length}명{roster.errors.length ? ` · 오류 ${roster.errors.length}줄` : ''}
                                     </span>
                                     {roster.errors.length > 0 && (
-                                        <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '0.8125rem', color: '#fee2e2' }}>
+                                        <ul style={{ margin: 0, paddingLeft: '1.1rem', fontSize: '1rem', color: '#fee2e2' }}>
                                             {roster.errors.slice(0, 8).map(er => <li key={er.line}>{er.line}번째 줄 “{er.text}” — {er.reason}</li>)}
                                         </ul>
                                     )}
@@ -403,7 +403,7 @@ function PdfFormHost() {
                                 <section style={card}>
                                     <b>3. 학생 확인 ({analyzed.length}개 파일)</b>
                                     <div style={{ overflowX: 'auto' }}>
-                                        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
+                                        <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '1rem' }}>
                                             <thead><tr style={{ color: '#ffffff', textAlign: 'left', borderBottom: '1px solid #334155' }}><th style={{ padding: '0.4rem' }}>파일</th><th>인식한 학생</th><th>서명 칸</th></tr></thead>
                                             <tbody>
                                                 {analyzed.map((a, i) => {

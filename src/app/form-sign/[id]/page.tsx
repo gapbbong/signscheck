@@ -114,7 +114,7 @@ export default function FormSignPage() {
         <div style={page}>
             <style>{`@media print { .no-print { display: none !important; } body { background: #fff !important; } }`}</style>
             <header className="no-print" style={{ padding: '1.1rem', background: '#fff', borderBottom: '1px solid #e2e8f0', textAlign: 'center' }}>
-                <h1 style={{ fontSize: '1.1rem', margin: 0, color: '#1d4ed8' }}>
+                <h1 style={{ fontSize: '1.25rem', margin: 0, color: '#1d4ed8' }}>
                     {student.name} 학생의 성적 이의신청 포기원 · {ROLE_LABEL[role]} 서명
                 </h1>
             </header>
@@ -122,9 +122,9 @@ export default function FormSignPage() {
             <main style={{ flex: 1, padding: '1rem', maxWidth: 820, margin: '0 auto', width: '100%', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 {signed && (
                     <div className="no-print" style={{ background: '#ecfdf5', border: '1px solid #10b981', borderRadius: '0.9rem', padding: '1.1rem', textAlign: 'center' }}>
-                        <div style={{ fontSize: '1.8rem' }}>✅</div>
+                        <div style={{ fontSize: '2.063rem' }}>✅</div>
                         <b style={{ color: '#064e3b' }}>{ROLE_LABEL[role]} 서명이 제출되었습니다.</b>
-                        <div style={{ fontSize: '0.88rem', color: '#064e3b', marginTop: '0.3rem' }}>
+                        <div style={{ fontSize: '1rem', color: '#064e3b', marginTop: '0.3rem' }}>
                             {role === 'student' ? '이제 보호자님께 보호자용 링크를 전달해 주세요.' : '아래에서 서명 위치를 확인하고 창을 닫아 주세요.'}
                         </div>
                         <button onClick={() => window.print()} style={{ marginTop: '0.6rem', padding: '0.5rem 0.9rem', borderRadius: '0.5rem', border: '1px solid #10b981', background: '#fff', color: '#064e3b', fontWeight: 700, cursor: 'pointer' }}>
@@ -141,7 +141,7 @@ export default function FormSignPage() {
                 )}
 
                 {!signed && !waitingForStudent && (
-                    <div className="no-print" style={{ fontSize: '0.88rem', color: '#0f172a', textAlign: 'center' }}>
+                    <div className="no-print" style={{ fontSize: '1rem', color: '#0f172a', textAlign: 'center' }}>
                         내용을 읽고, 초록 점선 칸({ROLE_LABEL[role]} 서명란)에 서명이 들어갑니다.
                     </div>
                 )}
@@ -158,7 +158,7 @@ export default function FormSignPage() {
 
             {!signed && !waitingForStudent && (
                 <footer className="no-print" style={{ position: 'sticky', bottom: 0, padding: '1rem', background: '#fff', borderTop: '1px solid #e2e8f0' }}>
-                    <button onClick={() => setShowPad(true)} style={{ display: 'block', width: '100%', maxWidth: 820, margin: '0 auto', padding: '1rem', background: '#1d4ed8', color: '#fff', border: 'none', borderRadius: '0.75rem', fontSize: '1.05rem', fontWeight: 700, cursor: 'pointer' }}>
+                    <button onClick={() => setShowPad(true)} style={{ display: 'block', width: '100%', maxWidth: 820, margin: '0 auto', padding: '1rem', background: '#1d4ed8', color: '#fff', border: 'none', borderRadius: '0.75rem', fontSize: '1.188rem', fontWeight: 700, cursor: 'pointer' }}>
                         ✔ 내용을 확인했습니다 · 서명하기
                     </button>
                 </footer>
@@ -169,16 +169,16 @@ export default function FormSignPage() {
                     <div style={{ background: '#fff', borderRadius: '1rem', padding: '1.25rem', width: 'min(520px, 94vw)', display: 'flex', flexDirection: 'column', gap: '0.9rem' }} onClick={e => e.stopPropagation()}>
                         <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                             <h3 style={{ margin: 0, color: '#1e3a8a' }}>{ROLE_LABEL[role]} 서명</h3>
-                            <button onClick={() => setShowPad(false)} aria-label="닫기" style={{ background: 'none', border: 'none', fontSize: '1.4rem', color: '#0f172a', cursor: 'pointer' }}>×</button>
+                            <button onClick={() => setShowPad(false)} aria-label="닫기" style={{ background: 'none', border: 'none', fontSize: '1.625rem', color: '#0f172a', cursor: 'pointer' }}>×</button>
                         </div>
                         {needsName && (
-                            <label style={{ fontSize: '0.85rem', color: '#0f172a', display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
+                            <label style={{ fontSize: '1rem', color: '#0f172a', display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
                                 보호자 성명
-                                <input value={guardianName} onChange={e => setGuardianName(e.target.value)} placeholder="예: 박OO" style={{ padding: '0.7rem', border: '1px solid #cbd5e1', borderRadius: '0.5rem', fontSize: '1rem' }} />
+                                <input value={guardianName} onChange={e => setGuardianName(e.target.value)} placeholder="예: 박OO" style={{ padding: '0.7rem', border: '1px solid #cbd5e1', borderRadius: '0.5rem', fontSize: '1.125rem' }} />
                             </label>
                         )}
                         <SignaturePad onChange={setSig} />
-                        <button onClick={submit} disabled={!canSubmit} style={{ padding: '0.95rem', background: canSubmit ? '#1d4ed8' : '#475569', color: '#fff', border: 'none', borderRadius: '0.75rem', fontSize: '1rem', fontWeight: 700, cursor: canSubmit ? 'pointer' : 'not-allowed' }}>
+                        <button onClick={submit} disabled={!canSubmit} style={{ padding: '0.95rem', background: canSubmit ? '#1d4ed8' : '#475569', color: '#fff', border: 'none', borderRadius: '0.75rem', fontSize: '1.125rem', fontWeight: 700, cursor: canSubmit ? 'pointer' : 'not-allowed' }}>
                             {submitting ? '제출 중...' : '서명 제출하기'}
                         </button>
                     </div>

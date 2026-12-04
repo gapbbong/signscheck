@@ -29,7 +29,7 @@ export default function ActionBar({ onSend, count = 0, config }: Props) {
                 style={{
                     width: '100%',
                     maxWidth: '600px',
-                    fontSize: '1.2rem',
+                    fontSize: '1.375rem',
                     padding: '1rem',
                     opacity: (count === 0 || isNewMeetingDisabled) ? 0.5 : 1,
                     cursor: (count === 0 || isNewMeetingDisabled) ? 'not-allowed' : 'pointer'

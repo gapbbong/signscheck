@@ -60,7 +60,7 @@ export default function SimulationModal({ isOpen, onClose, links }: SimulationMo
                     boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5)'
                 }}
             >
-                <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <h2 style={{ fontSize: '1.75rem', fontWeight: 'bold', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                     🚀 전송 완료! (Simulation)
                 </h2>
                 <p style={{ color: '#94a3b8', marginBottom: '1.5rem' }}>
@@ -76,7 +76,7 @@ export default function SimulationModal({ isOpen, onClose, links }: SimulationMo
                     overflowY: 'auto',
                     border: '1px solid #334155',
                     fontFamily: 'monospace',
-                    fontSize: '0.9rem'
+                    fontSize: '1rem'
                 }}>
                     {links.map((link, index) => (
                         <div key={index} style={{ marginBottom: '0.8rem', paddingBottom: '0.8rem', borderBottom: '1px solid #1e293b' }}>
@@ -109,7 +109,7 @@ export default function SimulationModal({ isOpen, onClose, links }: SimulationMo
                                         padding: '0.3rem 0.8rem',
                                         borderRadius: '0.3rem',
                                         cursor: 'pointer',
-                                        fontSize: '0.8125rem'
+                                        fontSize: '1rem'
                                     }}
                                 >
                                     Copy
@@ -154,7 +154,7 @@ export default function SimulationModal({ isOpen, onClose, links }: SimulationMo
                             padding: '0.8rem 1.5rem',
                             borderRadius: '0.5rem',
                             cursor: 'pointer',
-                            fontSize: '0.9rem',
+                            fontSize: '1rem',
                             fontWeight: 'bold',
                             display: 'flex',
                             alignItems: 'center',

@@ -58,13 +58,13 @@ export default function UploadZone({ onFileSelected, currentStep = 1 }: Props) {
             >
                 {file ? (
                     <div>
-                        <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem', color: '#10b981' }}>파일 준비 완료!</h3>
+                        <h3 style={{ fontSize: '1.375rem', marginBottom: '0.5rem', color: '#10b981' }}>파일 준비 완료!</h3>
                         <p style={{ color: '#ffffff' }}>{file.name}</p>
-                        <p style={{ fontSize: '0.8125rem', color: '#64748b' }}>{(file.size / 1024 / 1024).toFixed(2)} MB</p>
+                        <p style={{ fontSize: '1rem', color: '#64748b' }}>{(file.size / 1024 / 1024).toFixed(2)} MB</p>
                     </div>
                 ) : (
                     <div>
-                        <h3 style={{ fontSize: '1.2rem', marginBottom: '0.5rem', color: '#fff' }}>회의록 PDF를 이곳에 드래그하세요</h3>
+                        <h3 style={{ fontSize: '1.375rem', marginBottom: '0.5rem', color: '#fff' }}>회의록 PDF를 이곳에 드래그하세요</h3>
                         <p style={{ color: '#94a3b8', marginBottom: '1.5rem' }}>또는 클릭해서 파일을 선택하세요</p>
                         <label className="btn-primary" style={{ maxWidth: '200px', margin: '0 auto', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '8px', animation: currentStep === 1 ? 'pulse-blue 0.9s steps(1, end) infinite' : 'none' }}>
                             <style>{`
@@ -83,8 +83,8 @@ export default function UploadZone({ onFileSelected, currentStep = 1 }: Props) {
 
             {/* [New] Usage Guide Section */}
             <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.03)', borderRadius: '1rem', padding: '1.5rem', border: '1px solid rgba(255, 255, 255, 0.05)' }}>
-                <h4 style={{ color: '#60a5fa', fontSize: '1rem', marginBottom: '1.2rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <span style={{ fontSize: '1.2rem' }}>📝</span> SignsCheck 사용법 안내
+                <h4 style={{ color: '#60a5fa', fontSize: '1.125rem', marginBottom: '1.2rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                    <span style={{ fontSize: '1.375rem' }}>📝</span> SignsCheck 사용법 안내
                 </h4>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem', textAlign: 'left' }}>
@@ -156,7 +156,7 @@ const stepBadgeStyle: React.CSSProperties = {
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    fontSize: '0.8125rem',
+    fontSize: '1rem',
     fontWeight: 'bold',
     flexShrink: 0,
     marginTop: '2px'
@@ -164,13 +164,13 @@ const stepBadgeStyle: React.CSSProperties = {
 
 const stepTitleStyle: React.CSSProperties = {
     color: '#e2e8f0',
-    fontSize: '0.9rem',
+    fontSize: '1rem',
     fontWeight: 'bold',
     marginBottom: '0.3rem'
 };
 
 const stepDescStyle: React.CSSProperties = {
     color: '#94a3b8',
-    fontSize: '0.8125rem',
+    fontSize: '1rem',
     lineHeight: '1.4'
 };
